@@ -22,6 +22,7 @@ class App {
 
         // Ensure role/portal schema exists (idempotent runtime migration)
         $this->ensureRoleSchema();
+        $this->ensureLapsSchema();
 
         // Clean expired sessions (random chance to avoid overhead)
         if (rand(1, 100) <= 5) {
@@ -150,6 +151,28 @@ class App {
         $this->router->get('/leads/{id}/delete', 'LeadController@delete', ['staff']);
         $this->router->post('/leads/{id}/activity', 'LeadController@addActivity', ['staff']);
         $this->router->get('/leads/followup', 'LeadController@followup', ['staff']);
+
+        // LAPS Sales Engine (Daniel Priestley Methodology)
+        $this->router->get('/laps', 'LapsController@index', ['staff']);
+        $this->router->post('/laps/stage/{id}', 'LapsController@updateStage', ['staff']);
+        $this->router->get('/laps/pitch/{id}', 'LapsController@hookPitch', ['staff']);
+        $this->router->post('/laps/pitch/{id}', 'LapsController@saveHookPitch', ['staff']);
+        $this->router->get('/laps/studio', 'LapsController@presentationStudioIndex', ['staff']);
+        $this->router->get('/laps/studio/{id}', 'LapsController@presentationStudio', ['staff']);
+        $this->router->post('/laps/studio/{id}', 'LapsController@savePresentation', ['staff']);
+        $this->router->get('/laps/golf-bag', 'LapsController@golfBag', ['staff']);
+        $this->router->post('/laps/golf-bag', 'LapsController@storeGolfBagItem', ['staff']);
+        $this->router->post('/laps/golf-bag/{id}/delete', 'LapsController@deleteGolfBagItem', ['staff']);
+        $this->router->get('/laps/followups', 'LapsController@followups', ['staff']);
+        $this->router->post('/laps/followups/{id}/touch', 'LapsController@recordTouch', ['staff']);
+        $this->router->post('/laps/followups/{id}/reactivate', 'LapsController@sendReactivation', ['staff']);
+        $this->router->post('/laps/ai/analyze', 'LapsController@aiAnalyze', ['staff']);
+
+        // ScoreApp-style Signals of Interest (Diagnostic Scorecards)
+        $this->router->get('/assessment/{slug}', 'AssessmentController@show');
+        $this->router->post('/assessment/{slug}/submit', 'AssessmentController@submit');
+        $this->router->get('/assessments', 'AssessmentController@manage', ['staff']);
+        $this->router->get('/assessments/{id}/responses', 'AssessmentController@responses', ['staff']);
 
         // Customers
         $this->router->get('/customers', 'CustomerController@index', ['staff']);
@@ -392,6 +415,169 @@ class App {
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
         } catch (\Throwable $e) {
             error_log('ensureRoleSchema: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Idempotent runtime migration for LAPS Sales Engine and Scorecard schema (Daniel Priestley Sales Framework)
+     */
+    private function ensureLapsSchema() {
+        try {
+            $db = Database::getInstance();
+        } catch (\Throwable $e) {
+            return;
+        }
+
+        try {
+            // Check leads table columns
+            $cols = $db->fetchAll("SHOW COLUMNS FROM `leads`");
+            $names = array_column($cols, 'Field');
+
+            if (!in_array('laps_stage', $names)) {
+                $db->execute("ALTER TABLE `leads` ADD COLUMN `laps_stage` ENUM('lead','appointment','presentation','sale','lost','nurture') DEFAULT 'lead' AFTER `status`");
+            }
+            if (!in_array('signal_type', $names)) {
+                $db->execute("ALTER TABLE `leads` ADD COLUMN `signal_type` VARCHAR(50) DEFAULT 'form' AFTER `laps_stage`");
+            }
+            if (!in_array('assessment_score', $names)) {
+                $db->execute("ALTER TABLE `leads` ADD COLUMN `assessment_score` INT DEFAULT NULL AFTER `signal_type`");
+            }
+            if (!in_array('hook_pitch', $names)) {
+                $db->execute("ALTER TABLE `leads` ADD COLUMN `hook_pitch` TEXT DEFAULT NULL AFTER `notes`");
+            }
+            if (!in_array('present_situation', $names)) {
+                $db->execute("ALTER TABLE `leads` ADD COLUMN `present_situation` TEXT DEFAULT NULL AFTER `hook_pitch`");
+            }
+            if (!in_array('prize_outcome', $names)) {
+                $db->execute("ALTER TABLE `leads` ADD COLUMN `prize_outcome` TEXT DEFAULT NULL AFTER `present_situation`");
+            }
+            if (!in_array('problem_criteria', $names)) {
+                $db->execute("ALTER TABLE `leads` ADD COLUMN `problem_criteria` TEXT DEFAULT NULL AFTER `prize_outcome`");
+            }
+            if (!in_array('package_offered', $names)) {
+                $db->execute("ALTER TABLE `leads` ADD COLUMN `package_offered` ENUM('bronze','silver','gold') DEFAULT NULL AFTER `problem_criteria`");
+            }
+            if (!in_array('objections_notes', $names)) {
+                $db->execute("ALTER TABLE `leads` ADD COLUMN `objections_notes` TEXT DEFAULT NULL AFTER `package_offered`");
+            }
+            if (!in_array('followup_count', $names)) {
+                $db->execute("ALTER TABLE `leads` ADD COLUMN `followup_count` INT DEFAULT 0 AFTER `next_followup`");
+            }
+            if (!in_array('reactivation_status', $names)) {
+                $db->execute("ALTER TABLE `leads` ADD COLUMN `reactivation_status` ENUM('active','nurture','reactivation_sent','reengaged','given_up') DEFAULT 'active' AFTER `followup_count`");
+            }
+
+            // Tables
+            $db->execute("CREATE TABLE IF NOT EXISTS `sales_golf_bag` (
+                `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                `title` VARCHAR(255) NOT NULL,
+                `type` ENUM('insight','method','case_study','objection_handler') NOT NULL DEFAULT 'insight',
+                `category` VARCHAR(100) DEFAULT 'general',
+                `summary` TEXT NOT NULL,
+                `talking_points` TEXT NOT NULL,
+                `example_script` TEXT DEFAULT NULL,
+                `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                PRIMARY KEY (`id`),
+                KEY `type` (`type`),
+                KEY `category` (`category`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+            $db->execute("CREATE TABLE IF NOT EXISTS `assessments` (
+                `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                `title` VARCHAR(255) NOT NULL,
+                `slug` VARCHAR(100) NOT NULL,
+                `subtitle` VARCHAR(255) DEFAULT NULL,
+                `description` TEXT DEFAULT NULL,
+                `target_audience` VARCHAR(255) DEFAULT NULL,
+                `status` ENUM('active','inactive') DEFAULT 'active',
+                `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `slug` (`slug`),
+                KEY `status` (`status`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+            $db->execute("CREATE TABLE IF NOT EXISTS `assessment_questions` (
+                `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                `assessment_id` INT UNSIGNED NOT NULL,
+                `question_text` TEXT NOT NULL,
+                `basket` ENUM('situation','prize','problem','solution') NOT NULL DEFAULT 'situation',
+                `sort_order` INT DEFAULT 0,
+                PRIMARY KEY (`id`),
+                KEY `assessment_id` (`assessment_id`),
+                KEY `basket` (`basket`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+            $db->execute("CREATE TABLE IF NOT EXISTS `assessment_options` (
+                `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                `question_id` INT UNSIGNED NOT NULL,
+                `option_text` VARCHAR(255) NOT NULL,
+                `score` INT DEFAULT 1,
+                `insight_hint` VARCHAR(255) DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                KEY `question_id` (`question_id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+            $db->execute("CREATE TABLE IF NOT EXISTS `assessment_submissions` (
+                `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                `assessment_id` INT UNSIGNED NOT NULL,
+                `lead_id` INT UNSIGNED DEFAULT NULL,
+                `name` VARCHAR(100) NOT NULL,
+                `email` VARCHAR(100) NOT NULL,
+                `phone` VARCHAR(30) DEFAULT NULL,
+                `company` VARCHAR(100) DEFAULT NULL,
+                `score_percentage` INT DEFAULT 0,
+                `answers_json` TEXT DEFAULT NULL,
+                `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (`id`),
+                KEY `assessment_id` (`assessment_id`),
+                KEY `lead_id` (`lead_id`),
+                KEY `email` (`email`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+            // Seed default Golf Bag items if empty
+            $gbCount = (int)$db->fetchColumn("SELECT COUNT(*) FROM `sales_golf_bag`");
+            if ($gbCount === 0) {
+                $db->execute("INSERT INTO `sales_golf_bag` (`title`, `type`, `category`, `summary`, `talking_points`, `example_script`) VALUES
+                ('Founder-Led Growth & The Entrepreneurial Journey', 'insight', 'scaling', 'Moving from $500k to $5M requires transitioning from personal hustle to systemized founder authority where current revenue becomes smaller than future profit.', '- Businesses stall when they skip big-picture insights and jump straight to selling products.\n- Founder-led growth aligns personal influence with scalable assets.\n- Predictable rhythm beats seasonal sporadic spikes every time.', 'When we look at founder-led growth, the reason companies stall at the $500k mark is not lack of effort; it is that their current operational model cannot convert attention into repeatable pipeline without the founder manually touching every deal.'),
+                ('The 5 Ps to Becoming a Key Person of Influence', 'method', 'authority', 'The 5-step framework to establish market dominance: Pitch, Publish, Product, Profile, and Partnerships.', '- Pitch: Communicate value with a 30-second hook pitch (Name, Same, Fame, Pain, Aim, Game).\n- Publish: Long-form content, books, and diagnostic reports to clock 2-7 hours of trust.\n- Product: Turn skills into Bronze, Silver, Gold structured packages.\n- Profile: Consistent social visibility (11 touches in 90 days).\n- Partnerships: Collaborations with non-competing complementary brands.', 'To break through noise, you do not just run ads. You execute the 5 Ps: Craft a sharp hook pitch, publish long-form assets that build deep trust, productize into 3 tiers, raise your public profile, and form strategic partnerships.'),
+                ('The 11 Touches in 90 Days Visibility Law', 'insight', 'marketing', 'Research proves people only notice you for the 1st time when they have seen you for the 11th time. The clock resets every 90 days.', '- Posting once a week means prospects never reach the 11-touch threshold before the 90-day clock resets.\n- Daily or frequent short-form content drives traffic into high-converting long-form content.\n- Consistency builds familiarity and authority.', 'The harsh reality is that prospects only register your brand after seeing you 11 times within a rolling 90-day window. If you go quiet, the counter resets to zero and you leave money on the table.'),
+                ('The 2-to-7 Hours Trust Threshold (Robin Dunbar)', 'insight', 'trust', 'Prospects require between 2 and 7 hours of content consumption before feeling authentic trust and readiness to buy high-ticket services.', '- Short-form (1-3 min) hooks attention.\n- Long-form (10 min to 2 hr workshops, webinars, podcasts, books) clocks the necessary 2-7 hours.\n- Signals of interest occur naturally once this threshold is crossed.', 'According to research by Professor Robin Dunbar, trust requires between 2 and 7 hours of meaningful exposure. Short-form reels get you noticed; long-form deep dives build the trust required to sign contracts.'),
+                ('The 3 Baskets Discovery Framework', 'method', 'sales_call', 'In every sales presentation, fill three baskets completely before pitching any product: Present Situation, The Prize, and The Problems/Criteria.', '- Basket 1: Present Situation - Current state, limitations, and operational friction.\n- Basket 2: The Prize - The desired outcome and movie they play in their mind.\n- Basket 3: The Problem - Obstacles, past failures, and decision criteria.\n- Never reveal your solution until all three baskets are full to the brim.', 'Before we look at software or architectures, I want to make sure I completely understand where you are today, the exact prize and milestone you envision achieving, and what specific roadblocks have stood in your way.'),
+                ('Gold, Silver & Bronze Solution Packaging', 'method', 'pricing', 'Package solutions into three tiers anchored by visual brochures or decks to align with different buyer appetites.', '- Bronze: Entry-level foundation or self-service.\n- Silver: Comprehensive growth package with hands-on implementation.\n- Gold: All-in high-touch transformation with VIP speed and dedicated architecture.\n- 50%+ of human brain processes visual information: always use a visual deck/aid.', 'We structure our engagements in Bronze, Silver, and Gold tiers. Bronze gets you up and running; Silver gives you the complete managed system; and Gold gives you enterprise-grade full-scale acceleration with dedicated architects.'),
+                ('The Ball-Boy Technique for Objections', 'objection_handler', 'objections', 'Never play conversational tennis. Instead, act like a ball-boy: catch each objection, write it down, ask if there is anything else, and answer in batch.', '- Stop conversational tennis: It exhausts the prospect and creates defensive tension.\n- Catch and acknowledge: Note down price, timing, scope, or team buy-in without arguing.\n- Confirm: Is there anything else beside these?\n- Address all bundled concerns holistically with clarity.', 'That is a very fair point regarding timing. Let me make a note of that alongside price and scope. Is there anything else on your mind before we address the whole picture together?'),
+                ('The \"Have You Given Up on [X]?\" Reactivation Email', 'objection_handler', 'reactivation', 'High-response reactivation email for stale leads that gently provokes a decision while inviting them to retake a diagnostic scorecard.', '- 9-word style provocation: Have you given up on [achieving X]?\n- Unsubscribes uncommitted leads cleanly and reactivates warm prospects.\n- Directs them to a diagnostic assessment or calculator to restart the LAPS cycle.', 'Subject: Have you given up on [Business Growth / Scaling Systems]?\nHi [Name],\nWe haven\'t connected in a while. Are you still focused on solving this, or has this project taken a back seat? If you\'re still exploring solutions, take 2 minutes to complete our updated Growth Scorecard here: [Link]. Otherwise, let me know and I will stop following up.')");
+            }
+
+            // Seed assessment if empty
+            $aCount = (int)$db->fetchColumn("SELECT COUNT(*) FROM `assessments`");
+            if ($aCount === 0) {
+                $db->execute("INSERT INTO `assessments` (`id`, `title`, `slug`, `subtitle`, `description`, `target_audience`, `status`) VALUES
+                (1, 'Business Growth & Sales Readiness Scorecard', 'growth-readiness', 'Discover Your Sales Pipeline & Systems Bottlenecks in 2 Minutes', 'Benchmark your lead generation, sales presentation, and follow-up rhythm against high-performing companies using the LAPS methodology.', 'Founders, Executives, Sales Leaders, and Business Owners', 'active')");
+
+                $db->execute("INSERT INTO `assessment_questions` (`id`, `assessment_id`, `question_text`, `basket`, `sort_order`) VALUES
+                (1, 1, 'Which statement best describes your current lead generation consistency?', 'situation', 1),
+                (2, 1, 'What is your primary desired outcome (your prize) for the next 12 months?', 'prize', 2),
+                (3, 1, 'What is the biggest roadblock preventing your sales conversions right now?', 'problem', 3),
+                (4, 1, 'How structured is your sales presentation and follow-up process today?', 'solution', 4)");
+
+                $db->execute("INSERT INTO `assessment_options` (`question_id`, `option_text`, `score`, `insight_hint`) VALUES
+                (1, 'Sporadic: We rely on occasional word-of-mouth with no predictable rhythm.', 3, 'Needs 11 Touches in 90 Days visibility system.'),
+                (1, 'Moderate: We post content occasionally, but few leads book appointments.', 6, 'Needs Signal of Interest landing pages & scorecards.'),
+                (1, 'Consistent: We generate predictable weekly leads into our sales pipeline.', 10, 'Strong lead foundation, ready for presentation optimization.'),
+                (2, 'Stabilize cash flow and reach baseline profitability.', 5, 'Focus on rapid 1-minute speed-to-lead and hook pitching.'),
+                (2, 'Double our annual revenue and scale into multi-tier high-ticket services.', 9, 'Target Founder-Led Growth & 3-tier Gold/Silver/Bronze packaging.'),
+                (2, 'Build an autonomous, asset-driven virtual enterprise that operates without founder burnout.', 10, 'Ready for full systems automation & Key Person of Influence status.'),
+                (3, 'Prospects stall, delay decisions, or disappear after receiving our proposal.', 4, 'Lack of 3 Baskets discovery and 48-hour 7-touch cadence.'),
+                (3, 'We experience price resistance and get stuck in conversational tennis.', 5, 'Apply the Ball-Boy technique & Gold/Silver/Bronze anchoring.'),
+                (3, 'Our pipeline drops off because our follow-up is ad-hoc or feels uncomfortable.', 4, 'Automate the 7-touch follow-up and reactivation sequence.'),
+                (4, 'No formal script: We just chat with prospects and wing our meetings.', 2, 'Implement the 10-Step Sales Presentation framework immediately.'),
+                (4, 'We have a pitch deck, but close rates are unpredictable.', 6, 'Upgrade from Product pitch to Insight -> Method -> Solution model.'),
+                (4, 'Fully documented 10-step process with structured objection handling.', 10, 'Optimized presentation rhythm, focus on weekly LAPS metrics.')");
+            }
+        } catch (\Throwable $e) {
+            error_log('ensureLapsSchema: ' . $e->getMessage());
         }
     }
 }

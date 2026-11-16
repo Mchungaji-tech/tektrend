@@ -6,6 +6,7 @@ A comprehensive PHP-based virtual company management platform with CRM, finance,
 
 - **Authentication & Security**: Login, registration, password reset, rate limiting, CSRF protection, audit logging
 - **Dashboard**: Real-time stats, online user tracking, work status, upcoming events, tasks
+- **LAPS Sales Engine**: Daniel Priestley sales methodology featuring weekly LAPS rhythm tracking (Leads -> Appointments -> Presentations -> Sales), ScoreApp diagnostic scorecards, 30s Hook Pitch (Name, Same, Fame, Pain, Aim, Game), 10-step Sales Presentation Studio with 3 Baskets discovery & Golf Bag of Insights, 7-Touch follow-up cadence, and AI call intelligence
 - **CRM/Leads**: Lead management, follow-ups, activities, pipeline tracking
 - **Finances**: Transactions, budgets, taxes, financial reporting
 - **Customers & Invoices**: Customer management, invoicing, payments, PDF generation

@@ -292,4 +292,83 @@ INSERT INTO portfolio_demos (id, title, category, short_description, icon, demo_
 (12, 'Casa Sala · Boutique Heritage Hotel', 'Hospitality & Travel', 'Editorial hotel storysite with wipe-in ritual rows, pinned suite carousel, destination walk-times, marquee bands and direct booking strip.', 'fas fa-hotel', 'local', '/live_demo/hotel.html', 'Turnkey Template', 'HTML5, MM Motion Engine, Scroll-Pin, Warm Editorial CSS', 'https://images.unsplash.com/photo-1564501049405-7bbd324bf842?auto=format&fit=crop&w=800&q=80', 'Travel Aesthetic Award', 59.00, 1, 12, NOW())
 ON DUPLICATE KEY UPDATE title = VALUES(title), price = VALUES(price);
 
+-- ============================================================
+-- LAPS SALES METHODOLOGY (GOLF BAG & DEFAULT SCORECARD)
+-- ============================================================
+
+INSERT INTO sales_golf_bag (id, title, type, category, summary, talking_points, example_script) VALUES
+(1, 'Founder-Led Growth & The Entrepreneurial Journey', 'insight', 'scaling', 
+ 'Moving from $500k to $5M requires transitioning from personal hustle to systemized founder authority where current revenue becomes smaller than future profit.',
+ '- Businesses stall when they skip big-picture insights and jump straight to selling products.\n- Founder-led growth aligns personal influence with scalable assets.\n- Predictable rhythm beats seasonal sporadic spikes every time.',
+ 'When we look at founder-led growth, the reason companies stall at the $500k mark is not lack of effort; it is that their current operational model cannot convert attention into repeatable pipeline without the founder manually touching every deal.'),
+
+(2, 'The 5 Ps to Becoming a Key Person of Influence', 'method', 'authority', 
+ 'The 5-step framework to establish market dominance: Pitch, Publish, Product, Profile, and Partnerships.',
+ '- Pitch: Communicate value with a 30-second hook pitch (Name, Same, Fame, Pain, Aim, Game).\n- Publish: Long-form content, books, and diagnostic reports to clock 2-7 hours of trust.\n- Product: Turn skills into Bronze, Silver, Gold structured packages.\n- Profile: Consistent social visibility (11 touches in 90 days).\n- Partnerships: Collaborations with non-competing complementary brands.',
+ 'To break through noise, you do not just run ads. You execute the 5 Ps: Craft a sharp hook pitch, publish long-form assets that build deep trust, productize into 3 tiers, raise your public profile, and form strategic partnerships.'),
+
+(3, 'The 11 Touches in 90 Days Visibility Law', 'insight', 'marketing', 
+ 'Research proves people only notice you for the 1st time when they have seen you for the 11th time. The clock resets every 90 days.',
+ '- Posting once a week means prospects never reach the 11-touch threshold before the 90-day clock resets.\n- Daily or frequent short-form content drives traffic into high-converting long-form content.\n- Consistency builds familiarity and authority.',
+ 'The harsh reality is that prospects only register your brand after seeing you 11 times within a rolling 90-day window. If you go quiet, the counter resets to zero and you leave money on the table.'),
+
+(4, 'The 2-to-7 Hours Trust Threshold (Robin Dunbar)', 'insight', 'trust', 
+ 'Prospects require between 2 and 7 hours of content consumption before feeling authentic trust and readiness to buy high-ticket services.',
+ '- Short-form (1-3 min) hooks attention.\n- Long-form (10 min to 2 hr workshops, webinars, podcasts, books) clocks the necessary 2-7 hours.\n- Signals of interest occur naturally once this threshold is crossed.',
+ 'According to research by Professor Robin Dunbar, trust requires between 2 and 7 hours of meaningful exposure. Short-form reels get you noticed; long-form deep dives build the trust required to sign contracts.'),
+
+(5, 'The 3 Baskets Discovery Framework', 'method', 'sales_call', 
+ 'In every sales presentation, fill three baskets completely before pitching any product: Present Situation, The Prize, and The Problems/Criteria.',
+ '- Basket 1: Present Situation - Current state, limitations, and operational friction.\n- Basket 2: The Prize - The desired outcome and movie they play in their mind.\n- Basket 3: The Problem - Obstacles, past failures, and decision criteria.\n- Never reveal your solution until all three baskets are full to the brim.',
+ 'Before we look at software or architectures, I want to make sure I completely understand where you are today, the exact prize and milestone you envision achieving, and what specific roadblocks have stood in your way.'),
+
+(6, 'Gold, Silver & Bronze Solution Packaging', 'method', 'pricing', 
+ 'Package solutions into three tiers anchored by visual brochures or decks to align with different buyer appetites.',
+ '- Bronze: Entry-level foundation or self-service.\n- Silver: Comprehensive growth package with hands-on implementation.\n- Gold: All-in high-touch transformation with VIP speed and dedicated architecture.\n- 50%+ of human brain processes visual information: always use a visual deck/aid.',
+ 'We structure our engagements in Bronze, Silver, and Gold tiers. Bronze gets you up and running; Silver gives you the complete managed system; and Gold gives you enterprise-grade full-scale acceleration with dedicated architects.'),
+
+(7, 'The Ball-Boy Technique for Objections', 'objection_handler', 'objections', 
+ 'Never play conversational tennis (volleying answers back and forth). Instead, act like a ball-boy: catch each objection, write it down, ask if there is anything else, and answer in batch.',
+ '- Stop conversational tennis: It exhausts the prospect and creates defensive tension.\n- Catch and acknowledge: Note down price, timing, scope, or team buy-in without arguing.\n- Confirm: "Is there anything else beside these?"\n- Address all bundled concerns holistically with clarity.',
+ 'That is a very fair point regarding timing. Let me make a note of that alongside price and scope. Is there anything else on your mind before we address the whole picture together?'),
+
+(8, 'The "Have You Given Up on [X]?" Reactivation Email', 'objection_handler', 'reactivation', 
+ 'High-response reactivation email for stale leads that gently provokes a decision while inviting them to retake a diagnostic scorecard.',
+ '- 9-word style provocation: "Have you given up on [achieving X]?"\n- Unsubscribes uncommitted leads cleanly and reactivates warm prospects.\n- Directs them to a diagnostic assessment or calculator to restart the LAPS cycle.',
+ 'Subject: Have you given up on [Business Growth / Scaling Systems]?\nHi [Name],\nWe haven\'t connected in a while. Are you still focused on solving this, or has this project taken a back seat? If you\'re still exploring solutions, take 2 minutes to complete our updated Growth Scorecard here: [Link]. Otherwise, let me know and I will stop following up.')
+ON DUPLICATE KEY UPDATE title = VALUES(title), summary = VALUES(summary);
+
+-- Default ScoreApp-Style Diagnostic Assessment
+INSERT INTO assessments (id, title, slug, subtitle, description, target_audience, status, created_at) VALUES
+(1, 'Business Growth & Sales Readiness Scorecard', 'growth-readiness', 
+ 'Discover Your Sales Pipeline & Systems Bottlenecks in 2 Minutes',
+ 'Benchmark your lead generation, sales presentation, and follow-up rhythm against high-performing companies using the LAPS methodology.',
+ 'Founders, Executives, Sales Leaders, and Business Owners', 'active', NOW())
+ON DUPLICATE KEY UPDATE title = VALUES(title), subtitle = VALUES(subtitle);
+
+INSERT INTO assessment_questions (id, assessment_id, question_text, basket, sort_order) VALUES
+(1, 1, 'Which statement best describes your current lead generation consistency?', 'situation', 1),
+(2, 1, 'What is your primary desired outcome (your prize) for the next 12 months?', 'prize', 2),
+(3, 1, 'What is the biggest roadblock preventing your sales conversions right now?', 'problem', 3),
+(4, 1, 'How structured is your sales presentation and follow-up process today?', 'solution', 4)
+ON DUPLICATE KEY UPDATE question_text = VALUES(question_text);
+
+INSERT INTO assessment_options (id, question_id, option_text, score, insight_hint) VALUES
+(1, 1, 'Sporadic: We rely on occasional word-of-mouth with no predictable rhythm.', 3, 'Needs 11 Touches in 90 Days visibility system.'),
+(2, 1, 'Moderate: We post content occasionally, but few leads book appointments.', 6, 'Needs Signal of Interest landing pages & scorecards.'),
+(3, 1, 'Consistent: We generate predictable weekly leads into our sales pipeline.', 10, 'Strong lead foundation, ready for presentation optimization.'),
+
+(4, 2, 'Stabilize cash flow and reach baseline profitability.', 5, 'Focus on rapid 1-minute speed-to-lead and hook pitching.'),
+(5, 2, 'Double our annual revenue and scale into multi-tier high-ticket services.', 9, 'Target Founder-Led Growth & 3-tier Gold/Silver/Bronze packaging.'),
+(6, 2, 'Build an autonomous, asset-driven virtual enterprise that operates without founder burnout.', 10, 'Ready for full systems automation & Key Person of Influence status.'),
+
+(7, 3, 'Prospects stall, delay decisions, or disappear after receiving our proposal.', 4, 'Lack of 3 Baskets discovery and 48-hour 7-touch cadence.'),
+(8, 3, 'We experience price resistance and get stuck in conversational tennis.', 5, 'Apply the Ball-Boy technique & Gold/Silver/Bronze anchoring.'),
+(9, 3, 'Our pipeline drops off because our follow-up is ad-hoc or feels uncomfortable.', 4, 'Automate the 7-touch follow-up and reactivation sequence.'),
+
+(10, 4, 'No formal script: We just chat with prospects and wing our meetings.', 2, 'Implement the 10-Step Sales Presentation framework immediately.'),
+(11, 4, 'We have a pitch deck, but close rates are unpredictable.', 6, 'Upgrade from Product pitch to Insight -> Method -> Solution model.'),
+(12, 4, 'Fully documented 10-step process with structured objection handling.', 10, 'Optimized presentation rhythm, focus on weekly LAPS metrics.')
+ON DUPLICATE KEY UPDATE option_text = VALUES(option_text), score = VALUES(score);
+
 SET FOREIGN_KEY_CHECKS = 1;

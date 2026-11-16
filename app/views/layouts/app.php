@@ -592,6 +592,23 @@
                     <i class="fas fa-bullseye"></i> Leads & CRM
                 </a>
 
+                <div class="nav-group-title">LAPS Sales Engine</div>
+                <a href="<?= eurl('/laps') ?>" class="nav-link <?= ($currentPage ?? '') === 'laps' ? 'active' : '' ?>">
+                    <i class="fas fa-chart-line" style="color: #3b82f6;"></i> LAPS Dashboard <span class="nav-badge" style="background: rgba(59,130,246,0.2); color: #3b82f6;">Rhythm</span>
+                </a>
+                <a href="<?= eurl('/laps/studio') ?>" class="nav-link <?= ($currentPage ?? '') === 'laps_studio' ? 'active' : '' ?>">
+                    <i class="fas fa-chalkboard-teacher" style="color: #f59e0b;"></i> Presentation Studio <span class="nav-badge" style="background: rgba(245,158,11,0.2); color: #f59e0b;">10-Step</span>
+                </a>
+                <a href="<?= eurl('/laps/golf-bag') ?>" class="nav-link <?= ($currentPage ?? '') === 'golf_bag' ? 'active' : '' ?>">
+                    <i class="fas fa-golf-ball" style="color: #10b981;"></i> Golf Bag Insights <span class="nav-badge" style="background: rgba(16,185,129,0.2); color: #10b981;">Assets</span>
+                </a>
+                <a href="<?= eurl('/laps/followups') ?>" class="nav-link <?= ($currentPage ?? '') === 'laps_followups' ? 'active' : '' ?>">
+                    <i class="fas fa-redo-alt" style="color: #ec4899;"></i> 7-Touch &amp; Reactivation <span class="nav-badge" style="background: rgba(236,72,153,0.2); color: #ec4899;">48h Window</span>
+                </a>
+                <a href="<?= eurl('/assessments') ?>" class="nav-link <?= ($currentPage ?? '') === 'assessments' ? 'active' : '' ?>">
+                    <i class="fas fa-clipboard-check" style="color: #8b5cf6;"></i> Signals &amp; Scorecards <span class="nav-badge" style="background: rgba(139,92,246,0.2); color: #8b5cf6;">ScoreApp</span>
+                </a>
+
                 <div class="nav-group-title">Contracts & Clients</div>
                 <a href="<?= eurl('/contracts') ?>" class="nav-link <?= ($currentPage ?? '') === 'contracts' ? 'active' : '' ?>">
                     <i class="fas fa-file-contract"></i> Contracts

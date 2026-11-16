@@ -801,4 +801,76 @@ CREATE TABLE IF NOT EXISTS `investments` (
     KEY `status` (`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- ============================================================
+-- LAPS SALES METHODOLOGY & SCORECARD ENGINE (DANIEL PRIESTLEY)
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS `sales_golf_bag` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `title` VARCHAR(255) NOT NULL,
+    `type` ENUM('insight','method','case_study','objection_handler') NOT NULL DEFAULT 'insight',
+    `category` VARCHAR(100) DEFAULT 'general',
+    `summary` TEXT NOT NULL,
+    `talking_points` TEXT NOT NULL,
+    `example_script` TEXT DEFAULT NULL,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `type` (`type`),
+    KEY `category` (`category`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `assessments` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `title` VARCHAR(255) NOT NULL,
+    `slug` VARCHAR(100) NOT NULL,
+    `subtitle` VARCHAR(255) DEFAULT NULL,
+    `description` TEXT DEFAULT NULL,
+    `target_audience` VARCHAR(255) DEFAULT NULL,
+    `status` ENUM('active','inactive') DEFAULT 'active',
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `slug` (`slug`),
+    KEY `status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `assessment_questions` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `assessment_id` INT UNSIGNED NOT NULL,
+    `question_text` TEXT NOT NULL,
+    `basket` ENUM('situation','prize','problem','solution') NOT NULL DEFAULT 'situation',
+    `sort_order` INT DEFAULT 0,
+    PRIMARY KEY (`id`),
+    KEY `assessment_id` (`assessment_id`),
+    KEY `basket` (`basket`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `assessment_options` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `question_id` INT UNSIGNED NOT NULL,
+    `option_text` VARCHAR(255) NOT NULL,
+    `score` INT DEFAULT 1,
+    `insight_hint` VARCHAR(255) DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    KEY `question_id` (`question_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `assessment_submissions` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `assessment_id` INT UNSIGNED NOT NULL,
+    `lead_id` INT UNSIGNED DEFAULT NULL,
+    `name` VARCHAR(100) NOT NULL,
+    `email` VARCHAR(100) NOT NULL,
+    `phone` VARCHAR(30) DEFAULT NULL,
+    `company` VARCHAR(100) DEFAULT NULL,
+    `score_percentage` INT DEFAULT 0,
+    `answers_json` TEXT DEFAULT NULL,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `assessment_id` (`assessment_id`),
+    KEY `lead_id` (`lead_id`),
+    KEY `email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET FOREIGN_KEY_CHECKS = 1;

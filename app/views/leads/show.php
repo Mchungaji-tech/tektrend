@@ -8,10 +8,26 @@
                     <?= sanitize($lead['first_name'] . ' ' . $lead['last_name']) ?>
                 </h2>
                 <span class="badge <?= sanitize($lead['status']) ?>"><?= ucfirst(str_replace('_', ' ', sanitize($lead['status']))) ?></span>
+                <?php if (!empty($lead['laps_stage'])): ?>
+                <span class="badge" style="background: rgba(59,130,246,0.15); color: #2563eb; font-weight: 700; border: 1px solid rgba(59,130,246,0.3);">
+                    LAPS: <?= strtoupper(sanitize($lead['laps_stage'])) ?>
+                </span>
+                <?php endif; ?>
+                <?php if (!empty($lead['assessment_score'])): ?>
+                <span class="badge" style="background: rgba(16,185,129,0.15); color: #10b981; font-weight: 700;">
+                    Scorecard: <?= (int)$lead['assessment_score'] ?>%
+                </span>
+                <?php endif; ?>
             </div>
             <p style="color: var(--text-muted); font-size: 0.85rem;">Company: <strong><?= sanitize($lead['company'] ?? 'Independent Client') ?></strong> · Value: <strong style="color: var(--primary);"><?= formatCurrency($lead['value']) ?></strong></p>
         </div>
-        <div style="display: flex; gap: 0.5rem;">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <a href="<?= eurl('/laps/pitch/' . $lead['id']) ?>" class="btn btn-outline" style="border-color: #2563eb; color: #2563eb;">
+                <i class="fas fa-bullhorn"></i> 30s Hook Pitch
+            </a>
+            <a href="<?= eurl('/laps/studio/' . $lead['id']) ?>" class="btn btn-primary" style="background: #f59e0b; border-color: #f59e0b; color: #000; font-weight: 700;">
+                <i class="fas fa-chalkboard-teacher"></i> 10-Step Studio
+            </a>
             <a href="<?= eurl('/leads/' . $lead['id'] . '/edit') ?>" class="btn btn-outline">
                 <i class="fas fa-edit"></i> Edit Lead
             </a>
@@ -21,6 +37,32 @@
         </div>
     </div>
 </div>
+
+<!-- Daniel Priestley 3 Baskets & LAPS Summary -->
+<?php if (!empty($lead['present_situation']) || !empty($lead['prize_outcome']) || !empty($lead['problem_criteria'])): ?>
+<div class="card mb-4" style="border-left: 4px solid #f59e0b;">
+    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 class="card-title" style="color: #b45309;"><i class="fas fa-shopping-basket me-2"></i> The 3 Baskets Discovery (Daniel Priestley Sales Framework)</h3>
+        <?php if (!empty($lead['package_offered'])): ?>
+        <span class="badge bg-warning text-dark text-uppercase"><?= sanitize($lead['package_offered']) ?> Tier Offered</span>
+        <?php endif; ?>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; padding: 1rem;">
+        <div style="background: var(--bg-surface, #f8fafc); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
+            <strong style="color: #2563eb; display: block; margin-bottom: 0.25rem;">Basket 1: Present Situation</strong>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-main); white-space: pre-line;"><?= sanitize($lead['present_situation'] ?? 'Not yet documented') ?></p>
+        </div>
+        <div style="background: var(--bg-surface, #f8fafc); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
+            <strong style="color: #10b981; display: block; margin-bottom: 0.25rem;">Basket 2: The Prize (Desired Outcome)</strong>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-main); white-space: pre-line;"><?= sanitize($lead['prize_outcome'] ?? 'Not yet documented') ?></p>
+        </div>
+        <div style="background: var(--bg-surface, #f8fafc); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
+            <strong style="color: #ef4444; display: block; margin-bottom: 0.25rem;">Basket 3: Problem & Criteria</strong>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-main); white-space: pre-line;"><?= sanitize($lead['problem_criteria'] ?? 'Not yet documented') ?></p>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
 
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
     <!-- Left: Details -->

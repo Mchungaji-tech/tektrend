@@ -924,9 +924,14 @@ if (!empty($portfolioDemos)) {
         <p><?= sanitize(cms('consult_desc', 'Discuss your enterprise software scope, cloud automation needs, or turnkey prototype deployment directly with our Principal Solutions Architect.')) ?></p>
       </div>
 
-      <button type="button" class="akar-consult-btn" onclick="document.getElementById('consultFormModal').style.display='flex'">
-        <?= sanitize(cms('consult_btn_text', 'Schedule Video Consultation')) ?> <i class="fas fa-calendar-check" style="margin-left: 0.6rem;"></i>
-      </button>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="<?= eurl('/assessment/growth-readiness') ?>" class="akar-consult-btn" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: #fff; text-decoration: none; display: inline-flex; align-items: center;">
+          Take Growth Scorecard <i class="fas fa-clipboard-check" style="margin-left: 0.6rem;"></i>
+        </a>
+        <button type="button" class="akar-consult-btn" onclick="document.getElementById('consultFormModal').style.display='flex'">
+          <?= sanitize(cms('consult_btn_text', 'Schedule Video Consultation')) ?> <i class="fas fa-calendar-check" style="margin-left: 0.6rem;"></i>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -1006,6 +1011,7 @@ if (!empty($portfolioDemos)) {
           <li><a href="<?= eurl('/faq') ?>">FAQ</a></li>
           <li><a href="<?= eurl('/privacy') ?>">Privacy Policy</a></li>
           <li><a href="<?= eurl('/blog') ?>">Blog &amp; Insights</a></li>
+          <li><a href="<?= eurl('/assessment/growth-readiness') ?>">Growth Scorecard (LAPS)</a></li>
           <li><a href="<?= eurl('/#consultation') ?>">Consultation</a></li>
           <li><a href="<?= eurl(isset($_SESSION['user_id']) ? '/dashboard' : '/login') ?>">Sign In</a></li>
         </ul>
