@@ -51,7 +51,7 @@ $canonicalUrl = url('/live-demos');
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Design System Stylesheet -->
-  <link rel="stylesheet" href="<?= eurl('/assets/css/main.css') ?>">
+  <link rel="stylesheet" href="<?= eurl('/assets/css/main.css?v=' . @filemtime(BASE_PATH . '/assets/css/main.css')) ?>">
 
   <!-- Lenis Smooth Inertia Scroll (Akaru Physics) -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -1045,6 +1045,6 @@ $canonicalUrl = url('/live-demos');
   </script>
 
   <!-- Platform Engine JS -->
-  <script src="<?= eurl('/assets/js/main.js') ?>"></script>
+  <script src="<?= eurl('/assets/js/main.js?v=' . @filemtime(BASE_PATH . '/assets/js/main.js')) ?>"></script>
 </body>
 </html>

@@ -210,7 +210,7 @@ if (!empty($portfolioDemos)) {
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Design System Stylesheet -->
-  <link rel="stylesheet" href="<?= eurl('/assets/css/main.css') ?>">
+  <link rel="stylesheet" href="<?= eurl('/assets/css/main.css?v=' . @filemtime(BASE_PATH . '/assets/css/main.css')) ?>">
 
   <!-- Lenis Smooth Inertia Scroll (Akaru Physics) -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -842,7 +842,7 @@ if (!empty($portfolioDemos)) {
     </div>
 
     <div class="akar-services-list">
-      <div class="akar-service-row" data-img="<?= htmlspecialchars(cms_img('service_1_image', url('/assets/img/nav/service-1.svg')), ENT_QUOTES, 'UTF-8') ?>">
+      <div class="akar-service-row" data-img="<?= eurl('/assets/img/nav/service-1.svg') ?>">
         <div class="akar-service-num"><?= sanitize(cms('service_1_num', '00')) ?></div>
         <div class="akar-service-main">
           <h3><?= sanitize(cms('service_1_title', 'Enterprise Software Architecture')) ?></h3>
@@ -853,7 +853,7 @@ if (!empty($portfolioDemos)) {
         </div>
       </div>
 
-      <div class="akar-service-row" data-img="<?= htmlspecialchars(cms_img('service_2_image', url('/assets/img/nav/service-2.svg')), ENT_QUOTES, 'UTF-8') ?>">
+      <div class="akar-service-row" data-img="<?= eurl('/assets/img/nav/service-2.svg') ?>">
         <div class="akar-service-num"><?= sanitize(cms('service_2_num', '01')) ?></div>
         <div class="akar-service-main">
           <h3><?= sanitize(cms('service_2_title', 'Google Workspace & Cloud Automation')) ?></h3>
@@ -864,7 +864,7 @@ if (!empty($portfolioDemos)) {
         </div>
       </div>
 
-      <div class="akar-service-row" data-img="<?= htmlspecialchars(cms_img('service_3_image', url('/assets/img/nav/service-3.svg')), ENT_QUOTES, 'UTF-8') ?>">
+      <div class="akar-service-row" data-img="<?= eurl('/assets/img/nav/service-3.svg') ?>">
         <div class="akar-service-num"><?= sanitize(cms('service_3_num', '02')) ?></div>
         <div class="akar-service-main">
           <h3><?= sanitize(cms('service_3_title', 'Real-time Dashboards & School Systems')) ?></h3>
@@ -875,7 +875,7 @@ if (!empty($portfolioDemos)) {
         </div>
       </div>
 
-      <div class="akar-service-row" data-img="<?= htmlspecialchars(cms_img('service_4_image', url('/assets/img/nav/service-4.svg')), ENT_QUOTES, 'UTF-8') ?>">
+      <div class="akar-service-row" data-img="<?= eurl('/assets/img/nav/service-4.svg') ?>">
         <div class="akar-service-num"><?= sanitize(cms('service_4_num', '03')) ?></div>
         <div class="akar-service-main">
           <h3><?= sanitize(cms('service_4_title', 'Turnkey Web Templates & Source Code')) ?></h3>
@@ -1051,6 +1051,6 @@ if (!empty($portfolioDemos)) {
   <?php require_once BASE_PATH . '/app/views/partials/ai_chat.php'; ?>
 
   <!-- Platform Engine JS -->
-  <script src="<?= eurl('/assets/js/main.js') ?>"></script>
+  <script src="<?= eurl('/assets/js/main.js?v=' . @filemtime(BASE_PATH . '/assets/js/main.js')) ?>"></script>
 </body>
 </html>

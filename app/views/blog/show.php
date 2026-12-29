@@ -51,7 +51,7 @@ $pageImage         = $post['cover_image'] ?? '';
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="<?= eurl('/assets/css/main.css') ?>">
+  <link rel="stylesheet" href="<?= eurl('/assets/css/main.css?v=' . @filemtime(BASE_PATH . '/assets/css/main.css')) ?>">
 
   <?php
   // JSON-LD: BlogPosting/Article + BreadcrumbList
@@ -151,6 +151,6 @@ $pageImage         = $post['cover_image'] ?? '';
     </div>
   </footer>
 
-  <script src="<?= eurl('/assets/js/main.js') ?>"></script>
+  <script src="<?= eurl('/assets/js/main.js?v=' . @filemtime(BASE_PATH . '/assets/js/main.js')) ?>"></script>
 </body>
 </html>
