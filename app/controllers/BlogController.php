@@ -284,7 +284,7 @@ class BlogController extends Controller {
         if (!empty($_POST['cover_image'])) {
             return trim($_POST['cover_image']);
         }
-        return $existing ?: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=85';
+        return $existing ?: '/assets/img/nav/nav-blog.svg';
     }
 
     private function uniqueSlug($seed, $ignoreId = 0) {
@@ -331,7 +331,7 @@ class BlogController extends Controller {
                 'category' => 'Software Architecture',
                 'excerpt' => 'A transparent pricing guide for custom web systems, cloud dashboards and turnkey platforms in Kenya. Understand what drives cost from KSh 150,000 to KSh 850,000 and how to scope your project.',
                 'body' => "<p>One of the most common questions founders and operations managers ask us is: <strong>how much does custom software actually cost?</strong> The honest answer is that it depends on scope, integrations and scale — but here is a practical breakdown so you can budget with confidence.</p>\n\n<h2>What drives the price of a custom system</h2>\n<p>Cost is determined by four levers: the complexity of your business logic, the number of user roles and permissions, third-party integrations (payments, SMS, Google Workspace, ERP), and the quality of the reporting/dashboard layer. A basic CRUD app sits at the low end, while a multi-tenant platform with real-time analytics sits at the high end.</p>\n\n<h2>Typical ranges we deliver</h2>\n<ul>\n  <li><strong>Turnkey templates & prototypes:</strong> from KSh 65,000 — production-ready codebases you can deploy instantly.</li>\n  <li><strong>Custom enterprise web apps:</strong> KSh 150,000 – KSh 850,000 depending on complexity.</li>\n  <li><strong>Consulting retainers:</strong> from KSh 120,000/month for ongoing architecture & support.</li>\n</ul>\n\n<h2>Why custom beats off-the-shelf</h2>\n<p>Subscription SaaS feels cheap until per-seat pricing and feature caps compound. A bespoke PHP 8 MVC system removes monthly licensing, scales on your terms, and becomes a company asset rather than a recurring expense.</p>\n\n<p>Want an accurate number for your project? Book a free 45-minute Zoom architectural scoping session and we will map your scope to a fixed quote.</p>",
-                'cover_image' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
+                'cover_image' => '/assets/img/nav/nav-projects.png',
                 'meta_title' => 'Custom Enterprise Software Cost in Kenya (2026 Pricing Guide) | Tektrend Softwares',
                 'meta_description' => 'Transparent pricing for custom web systems, cloud dashboards & turnkey platforms in Kenya. See real cost ranges from KSh 150K to 850K and how to scope your project.',
                 'tags' => 'software cost kenya, custom software development, enterprise software pricing',
@@ -343,7 +343,7 @@ class BlogController extends Controller {
                 'category' => 'Engineering',
                 'excerpt' => 'Modern PHP 8 with a clean MVC architecture delivers speed, security and low hosting cost. Here is why we still choose it for production enterprise systems.',
                 'body' => "<p>Despite the constant churn of JavaScript frameworks, <strong>PHP 8 with a disciplined MVC architecture</strong> remains one of the smartest choices for production business systems. Here is why.</p>\n\n<h2>Raw performance</h2>\n<p>PHP 8's JIT compiler, improved OPcache and lower memory footprint mean pages render fast without heavy client-side bundles. For data-driven dashboards and admin portals this translates directly into faster load times and better Core Web Vitals.</p>\n\n<h2>Security by architecture</h2>\n<p>A clean MVC separation keeps validation, prepared statements (PDO) and permission checks in the model layer — not scattered across views. Combined with CSRF tokens and hardened sessions, the attack surface stays small and auditable.</p>\n\n<h2>Cost efficiency</h2>\n<p>PHP runs on the cheapest, most ubiquitous hosting on earth. There is no Node process manager to babysit and no memory-hungry build server. For a company that needs to keep running costs lean, this is decisive.</p>\n\n<p>Every Tektrend system is built this way: zero-bloat, modular REST APIs, and turnkey source code you own outright.</p>",
-                'cover_image' => 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85',
+                'cover_image' => '/assets/img/nav/nav-services.png',
                 'meta_title' => 'Why PHP 8 MVC Still Powers High-Performance Enterprise Apps | Tektrend',
                 'meta_description' => 'Performance, security and hosting cost — why modern PHP 8 MVC is still the smart choice for production enterprise web systems in 2026.',
                 'tags' => 'php 8, mvc architecture, web development, performance',
@@ -355,7 +355,7 @@ class BlogController extends Controller {
                 'category' => 'Cloud Automation',
                 'excerpt' => 'Google Apps Script can transform Sheets and Docs into automated reporting, invoicing and outreach pipelines — with zero maintenance cloud workflows.',
                 'body' => "<p>Many teams already live inside Google Workspace but never unlock its automation potential. With <strong>Google Apps Script</strong> we turn ordinary Sheets into lightweight, zero-maintenance business systems.</p>\n\n<h2>Automated document generation</h2>\n<p>Invoices, offer letters and contracts can be generated from a template and emailed automatically the moment a row is added — no manual copy-paste, no typos.</p>\n\n<h2>Reporting pipelines</h2>\n<p>Script can pull live data, calculate KPIs, and email a formatted PDF report to management every Monday at 8am. Decision-making stops being a bottleneck.</p>\n\n<h2>When to graduate beyond Sheets</h2>\n<p>Sheets-based automation is perfect for validation and small teams. When you need roles, audit logs and high concurrency, we migrate the logic into a robust PHP/MySQL backend — keeping your data intact.</p>",
-                'cover_image' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
+                'cover_image' => '/assets/img/nav/service-3.svg',
                 'meta_title' => 'Google Workspace Automation: Turn Sheets Into a Real ERP | Tektrend',
                 'meta_description' => 'Use Google Apps Script to automate invoicing, reporting and outreach — building zero-maintenance cloud workflows that scale into real ERP systems.',
                 'tags' => 'google apps script, google workspace, automation, erp',

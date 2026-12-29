@@ -45,7 +45,7 @@
         <div class="card client-shop-item" data-category="<?= $filterTag ?>" style="display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem; border-radius: var(--radius-md);">
             <div>
                 <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 1.25rem; background: #111;">
-                    <img src="<?= eurl($item['preview_image'] ?: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80') ?>" alt="<?= sanitize($item['title']) ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                    <img src="<?= eurl($item['preview_image'] ?: '/assets/img/nav/nav-projects.png') ?>" alt="<?= sanitize($item['title']) ?>" style="width: 100%; height: 100%; object-fit: cover;">
                     <span style="position: absolute; top: 0.75rem; right: 0.75rem; background: rgba(0,0,0,0.85); color: #fff; font-weight: 800; font-size: 0.95rem; padding: 0.35rem 0.75rem; border-radius: 20rem; border: 1px solid rgba(255,255,255,0.2);">
                         $<?= number_format($price, 0) ?>
                     </span>

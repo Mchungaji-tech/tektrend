@@ -33,7 +33,7 @@
                 <label style="font-weight: 700; margin-bottom: 0.5rem; display: block;"><i class="fas fa-image" style="color: var(--primary);"></i> Image Photo Preview</label>
                 <div style="display: grid; grid-template-columns: 140px 1fr; gap: 1.25rem; align-items: center;">
                     <div style="width: 140px; height: 100px; border-radius: var(--radius-sm); overflow: hidden; background: #000; border: 1px solid var(--border);">
-                        <img id="singleEditPreview" src="<?= sanitize($content['content']) ?>" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80'">
+                        <img id="singleEditPreview" src="<?= sanitize($content['content']) ?>" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='/assets/img/nav/nav-home.png'">
                     </div>
                     <div>
                         <div style="margin-bottom: 0.5rem;">

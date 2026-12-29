@@ -51,7 +51,7 @@ class MarketplaceController extends Controller {
         $buyNowPrice = (float)$val['data']['buy_now_price'];
 
         // Handle Image File Upload
-        $image = 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80';
+        $image = '/assets/img/nav/service-3.svg';
         if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
             $upload = uploadFile($_FILES['image_file'], 'marketplace');
             if ($upload['success']) {

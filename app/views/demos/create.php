@@ -108,7 +108,7 @@
 
             <!-- Optional URL Fallback (Hidden by default) -->
             <div id="urlInputContainer" style="display: none; margin-top: 0.75rem;">
-                <input type="text" name="preview_image" id="preview_image_url" class="form-control" placeholder="https://images.unsplash.com/photo-..." value="">
+                <input type="text" name="preview_image" id="preview_image_url" class="form-control" placeholder="/assets/img/nav/nav-home.png" value="">
                 <small style="color: var(--text-muted); font-size: 0.75rem;">Paste direct image URL if you are hosting the screenshot on a CDN or cloud storage.</small>
             </div>
         </div>

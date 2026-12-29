@@ -142,12 +142,12 @@ function getCmsVal($key, $contentMap, $defaultContent) {
                     
                     <div style="display: grid; grid-template-columns: 140px 1fr; gap: 1.25rem; align-items: center;">
                         <div class="photo-preview-box" id="preview_hero_image_wrap" style="width: 140px; height: 100px; border-radius: var(--radius-sm); overflow: hidden; background: #000; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;">
-                            <img id="preview_hero_image" src="<?= sanitize(getCmsVal('hero_image', $contentMap, $defaultContent)) ?>" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80'">
+                            <img id="preview_hero_image" src="<?= sanitize(getCmsVal('hero_image', $contentMap, $defaultContent)) ?>" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='/assets/img/nav/nav-home.png'">
                         </div>
                         <div>
                             <div style="margin-bottom: 0.5rem;">
                                 <label style="font-size: 0.8rem; color: var(--text-muted);">Option A: Image Web URL</label>
-                                <input type="text" name="content[hero_image]" id="input_hero_image" class="form-control" value="<?= sanitize(getCmsVal('hero_image', $contentMap, $defaultContent)) ?>" oninput="updatePhotoPreview('input_hero_image', 'preview_hero_image')" placeholder="https://images.unsplash.com/...">
+                                <input type="text" name="content[hero_image]" id="input_hero_image" class="form-control" value="<?= sanitize(getCmsVal('hero_image', $contentMap, $defaultContent)) ?>" oninput="updatePhotoPreview('input_hero_image', 'preview_hero_image')" placeholder="/assets/img/nav/nav-home.png">
                             </div>
                             <div>
                                 <label style="font-size: 0.8rem; color: var(--text-muted);">Option B: Upload New Photo from Device</label>
@@ -242,7 +242,7 @@ function getCmsVal($key, $contentMap, $defaultContent) {
                             </label>
                             <div style="display: grid; grid-template-columns: 120px 1fr; gap: 1rem; align-items: center;">
                                 <div style="width: 120px; height: 80px; border-radius: 6px; overflow: hidden; background: #000; border: 1px solid var(--border);">
-                                    <img id="preview_<?= $imgKey ?>" src="<?= sanitize(getCmsVal($imgKey, $contentMap, $defaultContent)) ?>" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80'">
+                                    <img id="preview_<?= $imgKey ?>" src="<?= sanitize(getCmsVal($imgKey, $contentMap, $defaultContent)) ?>" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='/assets/img/nav/nav-projects.png'">
                                 </div>
                                 <div>
                                     <div style="margin-bottom: 0.4rem;">
@@ -297,7 +297,7 @@ function getCmsVal($key, $contentMap, $defaultContent) {
                             </div>
 
                             <div style="width: 100%; height: 160px; border-radius: var(--radius-sm); overflow: hidden; background: #000; border: 1px solid var(--border); margin-bottom: 0.85rem; position: relative;">
-                                <img id="preview_tab_<?= $fKey ?>" src="<?= sanitize($currImg) ?>" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80'">
+                                <img id="preview_tab_<?= $fKey ?>" src="<?= sanitize($currImg) ?>" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='/assets/img/nav/nav-home.png'">
                                 <div style="position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.65rem; padding: 2px 6px; border-radius: 4px;">
                                     Live Preview
                                 </div>
@@ -624,7 +624,7 @@ function getCmsVal($key, $contentMap, $defaultContent) {
                     </label>
                     <div style="display: grid; grid-template-columns: 140px 1fr; gap: 1rem; align-items: center;">
                         <div style="width: 140px; height: 90px; border-radius: var(--radius-sm); overflow: hidden; background: #000; border: 1px solid var(--border);">
-                            <img id="preview_og_image" src="<?= sanitize(getCmsVal('og_image', $contentMap, $defaultContent)) ?>" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85'">
+                            <img id="preview_og_image" src="<?= sanitize(getCmsVal('og_image', $contentMap, $defaultContent)) ?>" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='/assets/img/nav/nav-home.png'">
                         </div>
                         <div>
                             <div style="margin-bottom: 0.4rem;">

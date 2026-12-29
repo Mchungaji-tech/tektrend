@@ -29,7 +29,7 @@ $canonicalUrl = url('/live-demos');
   <meta property="og:url" content="<?= eurl('/live-demos') ?>">
   <meta property="og:title" content="Tektrend Softwares · Eldoret, Kenya · We are Tektrend Softwares">
   <meta property="og:description" content="Explore real production HTML prototypes, interactive web architectures, and turnkey source code templates by Tektrend Softwares.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop">
+  <meta property="og:image" content="<?= eurl('/assets/img/nav/nav-demos.png') ?>">
   <meta property="og:locale" content="en_US">
 
   <!-- Anti-flicker Theme & Palette Script -->
@@ -487,7 +487,7 @@ $canonicalUrl = url('/live-demos');
   </div>
 
   <!-- FULLSCREEN CLIP-PATH NAVIGATION OVERLAY -->
-  <div class="akar-nav-overlay" id="akarNavOverlay">
+  <div class="akar-nav-overlay" id="akarNavOverlay" data-assets="<?= eurl('/assets/img/nav/') ?>">
     <div class="akar-nav-top">
       <ul class="akar-nav-menu-list">
         <li class="akar-nav-item" data-teaser="home">
@@ -539,7 +539,7 @@ $canonicalUrl = url('/live-demos');
       </ul>
 
       <div class="akar-nav-teaser-box">
-        <img src="https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=800&q=80" id="akarTeaserImg" alt="Teaser">
+        <img src="<?= eurl('/assets/img/nav/nav-demos.png') ?>" id="akarTeaserImg" alt="Menu preview">
         <div class="akar-teaser-badge" id="akarTeaserBadge">All Production Prototypes</div>
       </div>
     </div>

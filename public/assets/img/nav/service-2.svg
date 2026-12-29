@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <radialGradient id="bg" cx="60%" cy="30%" r="95%">
+      <stop offset="0%" stop-color="#262a30"/>
+      <stop offset="100%" stop-color="#0e0e10"/>
+    </radialGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7efe2"/>
+      <stop offset="100%" stop-color="#c9b699"/>
+    </linearGradient>
+    <linearGradient id="terra" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0a97d"/>
+      <stop offset="100%" stop-color="#b85f33"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="130" cy="120" r="150" fill="#8bb4c9" opacity="0.1"/>
+  <path d="M265 270 a72 72 0 0 1 8 -143 a95 95 0 0 1 182 -12 a78 78 0 0 1 80 155 z" fill="url(#cloud)"/>
+  <g transform="translate(500 270)">
+    <circle r="52" fill="none" stroke="url(#terra)" stroke-width="14" stroke-dasharray="60 24"/>
+    <circle r="20" fill="url(#terra)"/>
+  </g>
+  <g stroke="#f0a97d" stroke-width="4" fill="none" opacity="0.85">
+    <path d="M250 300 v70 h-80"/>
+    <path d="M400 300 v70 h80"/>
+    <path d="M325 300 v110"/>
+  </g>
+  <g fill="#1d1a18" stroke="#f0a97d" stroke-width="3">
+    <rect x="110" y="346" width="64" height="50" rx="10"/>
+    <rect x="293" y="380" width="64" height="50" rx="10"/>
+    <rect x="430" y="346" width="64" height="50" rx="10"/>
+  </g>
+  <g fill="#8bb4c9">
+    <circle cx="142" cy="371" r="6"/>
+    <circle cx="325" cy="405" r="6"/>
+    <circle cx="462" cy="371" r="6"/>
+  </g>
+  <circle cx="680" cy="140" r="10" fill="#f5ecdf" opacity="0.6"/>
+  <circle cx="650" cy="400" r="16" fill="#798e7b" opacity="0.7"/>
+</svg>

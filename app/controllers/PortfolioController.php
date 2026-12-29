@@ -172,7 +172,7 @@ class PortfolioController extends Controller {
         $data = $validation['data'];
 
         // Handle Preview Image Upload (Uploaded file takes priority)
-        $previewImage = 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80';
+        $previewImage = '/assets/img/nav/nav-projects.png';
         if (isset($_FILES['preview_image_file']) && $_FILES['preview_image_file']['error'] === UPLOAD_ERR_OK) {
             $upload = uploadFile($_FILES['preview_image_file'], 'demos');
             if ($upload['success']) {
@@ -345,7 +345,7 @@ class PortfolioController extends Controller {
                 'demo_url' => 'https://pandarealty.co.ke',
                 'hosting_domain' => 'Completed Client Project',
                 'tech_stack' => 'PHP, MySQL, Modern CSS, Leaflet Maps, Property CRM',
-                'preview_image' => 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-projects.png',
                 'award_badge' => 'Client Production',
                 'price' => 0.00,
                 'is_featured' => 1,
@@ -361,7 +361,7 @@ class PortfolioController extends Controller {
                 'demo_url' => '/live_demo/graphic.html',
                 'hosting_domain' => 'Turnkey Template',
                 'tech_stack' => 'HTML5, CSS3, GSAP, Responsive',
-                'preview_image' => 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-home.png',
                 'award_badge' => 'Site of the Day',
                 'price' => 49.00,
                 'is_featured' => 1,
@@ -377,7 +377,7 @@ class PortfolioController extends Controller {
                 'demo_url' => '/live_demo/digital_markting.html',
                 'hosting_domain' => 'Turnkey Template',
                 'tech_stack' => 'HTML5, Bootstrap, CSS3, Chart.js',
-                'preview_image' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-projects.png',
                 'award_badge' => 'Top Conversion',
                 'price' => 59.00,
                 'is_featured' => 1
@@ -392,7 +392,7 @@ class PortfolioController extends Controller {
                 'demo_url' => '/live_demo/e-commerce.html',
                 'hosting_domain' => 'Turnkey Template',
                 'tech_stack' => 'HTML5, CSS3, JavaScript, eCommerce UI',
-                'preview_image' => 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-demos.png',
                 'award_badge' => 'Best Architecture',
                 'price' => 79.00,
                 'is_featured' => 1
@@ -407,7 +407,7 @@ class PortfolioController extends Controller {
                 'demo_url' => '/live_demo/law_firm.html',
                 'hosting_domain' => 'Turnkey Template',
                 'tech_stack' => 'HTML5, Modern CSS, JavaScript, Legal Portal',
-                'preview_image' => 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-portal.svg',
                 'award_badge' => 'Corporate Elite',
                 'price' => 69.00,
                 'is_featured' => 1
@@ -422,7 +422,7 @@ class PortfolioController extends Controller {
                 'demo_url' => '/live_demo/church.html',
                 'hosting_domain' => 'Turnkey Template',
                 'tech_stack' => 'HTML5, CSS3, Audio Stream UI, Grid',
-                'preview_image' => 'https://images.unsplash.com/photo-1548625361-195b0662d083?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-faq.svg',
                 'award_badge' => 'Community Choice',
                 'price' => 39.00,
                 'is_featured' => 1
@@ -437,7 +437,7 @@ class PortfolioController extends Controller {
                 'demo_url' => '/live_demo/engineering.html',
                 'hosting_domain' => 'Turnkey Template',
                 'tech_stack' => 'HTML5, Canvas, WebGL, Industrial CSS',
-                'preview_image' => 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-services.png',
                 'award_badge' => 'Industry Benchmark',
                 'price' => 79.00,
                 'is_featured' => 1
@@ -452,7 +452,7 @@ class PortfolioController extends Controller {
                 'demo_url' => '/live_demo/restaurant.html',
                 'hosting_domain' => 'Turnkey Template',
                 'tech_stack' => 'HTML5, Playfair Display, CSS Animations',
-                'preview_image' => 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-consultation.svg',
                 'award_badge' => 'Michelin Aesthetic',
                 'price' => 49.00,
                 'is_featured' => 1
@@ -467,7 +467,7 @@ class PortfolioController extends Controller {
                 'demo_url' => '/live_demo/magazine.html',
                 'hosting_domain' => 'Turnkey Template',
                 'tech_stack' => 'HTML5, Modern Typography, Responsive Grid',
-                'preview_image' => 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-blog.svg',
                 'award_badge' => 'Editorial Pick',
                 'price' => 39.00,
                 'is_featured' => 1
@@ -482,7 +482,7 @@ class PortfolioController extends Controller {
                 'demo_url' => '/live_demo/nexus.html',
                 'hosting_domain' => 'Turnkey Template',
                 'tech_stack' => 'HTML5, CSS3, Inter Font, SaaS UI',
-                'preview_image' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-projects.png',
                 'award_badge' => 'Developer Award',
                 'price' => 89.00,
                 'is_featured' => 1
@@ -497,7 +497,7 @@ class PortfolioController extends Controller {
                 'demo_url' => '/live_demo/agency.html',
                 'hosting_domain' => 'Turnkey Template',
                 'tech_stack' => 'HTML5, MM Motion Engine, Scroll Pinning, Editorial Type',
-                'preview_image' => 'https://images.unsplash.com/photo-1618005182384-a81a0e104d95?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-home.png',
                 'award_badge' => 'Awwwards Aesthetic',
                 'price' => 69.00,
                 'is_featured' => 1,
@@ -513,7 +513,7 @@ class PortfolioController extends Controller {
                 'demo_url' => '/live_demo/residence.html',
                 'hosting_domain' => 'Turnkey Template',
                 'tech_stack' => 'HTML5, MM Motion Engine, Parallax Layers, Scroll Counters',
-                'preview_image' => 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-projects.png',
                 'award_badge' => 'Design Award Nominee',
                 'price' => 79.00,
                 'is_featured' => 1,
@@ -529,7 +529,7 @@ class PortfolioController extends Controller {
                 'demo_url' => '/live_demo/hotel.html',
                 'hosting_domain' => 'Turnkey Template',
                 'tech_stack' => 'HTML5, MM Motion Engine, Scroll-Pin, Warm Editorial CSS',
-                'preview_image' => 'https://images.unsplash.com/photo-1564501049405-7bbd324bf842?auto=format&fit=crop&w=800&q=80',
+                'preview_image' => '/assets/img/nav/nav-shop.png',
                 'award_badge' => 'Travel Aesthetic Award',
                 'price' => 59.00,
                 'is_featured' => 1,

@@ -8,7 +8,7 @@ $siteCanonicalUrl = url('/');
 $metaTitle = cms('meta_title', 'Tektrend Softwares · Eldoret, Kenya · Software Architecture & Creative Studio');
 $metaDescription = cms('meta_description', "Tektrend Softwares · Enterprise software architecture, digital innovation, cloud dashboards, and turnkey production platforms based in Eldoret, Kenya. We are Tektrend Softwares.");
 $metaKeywords = cms('meta_keywords', 'Tektrend Softwares, Tektrend Softwares Eldoret Kenya, We are Tektrend Softwares, software architecture, web development, custom software, PHP 8 MVC, Google Apps Script, dashboards, Eldoret, Kenya, creative agency');
-$ogImage = cms_img('og_image', 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85');
+$ogImage = cms_img('og_image', url('/assets/img/nav/nav-home.png'));
 
 // Dynamic showcase from database portfolio demos if available, or fallback to default curated
 if (!empty($portfolioDemos)) {
@@ -43,7 +43,7 @@ if (!empty($portfolioDemos)) {
             'color' => 'terra',
             'year' => '2026',
             'short_desc' => 'High-performance cloud management system with real-time financial tracking, multi-tenant RBAC, and executive reporting suite.',
-            'image' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
+            'image' => eurl('/assets/img/nav/nav-projects.png'),
             'demo_url' => url('/live_demo/nexus.html'),
             'tech' => 'PHP 8.2, MySQL 8, Redis, Chart.js, Tailwind MVC',
             'price' => 89.00
@@ -55,7 +55,7 @@ if (!empty($portfolioDemos)) {
             'color' => 'green',
             'year' => '2026',
             'short_desc' => 'Industrial equipment telemetry and blueprint management platform featuring interactive 3D technical viewer and procurement RFQ pipelines.',
-            'image' => 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85',
+            'image' => eurl('/assets/img/nav/nav-services.png'),
             'demo_url' => url('/live_demo/engineering.html'),
             'tech' => 'HTML5 Canvas, WebGL, Modern CSS, REST APIs',
             'price' => 79.00
@@ -67,7 +67,7 @@ if (!empty($portfolioDemos)) {
             'color' => 'pink',
             'year' => '2025',
             'short_desc' => 'Ultra-fast headless commerce platform with instantaneous client filtering, dynamic cart drawer, multi-currency pricing, and M-Pesa readiness.',
-            'image' => 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=85',
+            'image' => eurl('/assets/img/nav/nav-demos.png'),
             'demo_url' => url('/live_demo/e-commerce.html'),
             'tech' => 'JavaScript ES6+, Modern CSS Grid, Checkout Engine',
             'price' => 79.00
@@ -79,7 +79,7 @@ if (!empty($portfolioDemos)) {
             'color' => 'blue',
             'year' => '2025',
             'short_desc' => 'High-trust corporate legal portal featuring confidential case study archives, attorney directory, and encrypted consultation scheduling vaults.',
-            'image' => 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=85',
+            'image' => eurl('/assets/img/nav/nav-portal.svg'),
             'demo_url' => url('/live_demo/law_firm.html'),
             'tech' => 'Semantic HTML5, CSS3 Variables, Booking Vault',
             'price' => 69.00
@@ -91,7 +91,7 @@ if (!empty($portfolioDemos)) {
             'color' => 'terra',
             'year' => '2026',
             'short_desc' => 'Growth-driven marketing agency portal with live campaign tracking, interactive ROI calculation models, and automated lead capture funnel.',
-            'image' => 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85',
+            'image' => eurl('/assets/img/nav/service-3.svg'),
             'demo_url' => url('/live_demo/digital_markting.html'),
             'tech' => 'Chart.js, GSAP Animations, Responsive Grid',
             'price' => 59.00
@@ -103,7 +103,7 @@ if (!empty($portfolioDemos)) {
             'color' => 'green',
             'year' => '2025',
             'short_desc' => 'Atmospheric culinary experience portal with seasonal degustation menu showcases, wine pairing guides, and real-time reservation desk.',
-            'image' => 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85',
+            'image' => eurl('/assets/img/nav/nav-consultation.svg'),
             'demo_url' => url('/live_demo/restaurant.html'),
             'tech' => 'Playfair Typography, CSS Motion, Booking Form',
             'price' => 49.00
@@ -115,7 +115,7 @@ if (!empty($portfolioDemos)) {
             'color' => 'pink',
             'year' => '2026',
             'short_desc' => 'Award-site inspired studio portfolio with inertia scrolling, split-text reveals, pinned horizontal galleries and cursor-following case studies.',
-            'image' => 'https://images.unsplash.com/photo-1618005182384-a81a0e104d95?auto=format&fit=crop&w=1200&q=85',
+            'image' => eurl('/assets/img/nav/nav-home.png'),
             'demo_url' => url('/live_demo/agency.html'),
             'tech' => 'MM Motion Engine, CSS Scroll Pinning, Editorial Type',
             'price' => 69.00
@@ -127,7 +127,7 @@ if (!empty($portfolioDemos)) {
             'color' => 'blue',
             'year' => '2026',
             'short_desc' => 'Cinematic property experience with Ken Burns hero, sticky manifesto, full-bleed parallax image breaks and horizontal typology showcase.',
-            'image' => 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+            'image' => eurl('/assets/img/nav/nav-projects.png'),
             'demo_url' => url('/live_demo/residence.html'),
             'tech' => 'MM Motion Engine, Parallax Layers, Scroll Counters',
             'price' => 79.00
@@ -139,7 +139,7 @@ if (!empty($portfolioDemos)) {
             'color' => 'terra',
             'year' => '2026',
             'short_desc' => 'Boutique hotel storysite with wipe-in ritual rows, pinned suite carousel, destination walk-times and a direct-booking strip.',
-            'image' => 'https://images.unsplash.com/photo-1564501049405-7bbd324bf842?auto=format&fit=crop&w=1200&q=85',
+            'image' => eurl('/assets/img/nav/nav-shop.png'),
             'demo_url' => url('/live_demo/hotel.html'),
             'tech' => 'MM Motion Engine, Scroll-Pin, Warm Editorial CSS',
             'price' => 59.00
@@ -557,7 +557,7 @@ if (!empty($portfolioDemos)) {
   </div>
 
   <!-- FULLSCREEN CLIP-PATH NAVIGATION OVERLAY -->
-  <div class="akar-nav-overlay" id="akarNavOverlay">
+  <div class="akar-nav-overlay" id="akarNavOverlay" data-assets="<?= eurl('/assets/img/nav/') ?>">
     <div class="akar-nav-top">
       <!-- Nav Menu List -->
       <ul class="akar-nav-menu-list">
@@ -610,8 +610,8 @@ if (!empty($portfolioDemos)) {
 
       <!-- Interactive Project Teaser Window -->
       <div class="akar-nav-teaser-box">
-        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80" id="akarTeaserImg" alt="Project Teaser">
-        <div class="akar-teaser-badge" id="akarTeaserBadge">Nexus Commercial ERP</div>
+        <img src="<?= eurl('/assets/img/nav/nav-home.png') ?>" id="akarTeaserImg" alt="Menu preview">
+        <div class="akar-teaser-badge" id="akarTeaserBadge">Home · Tektrend Softwares</div>
       </div>
     </div>
 
@@ -842,7 +842,7 @@ if (!empty($portfolioDemos)) {
     </div>
 
     <div class="akar-services-list">
-      <div class="akar-service-row" data-img="<?= htmlspecialchars(cms_img('service_1_image', 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80'), ENT_QUOTES, 'UTF-8') ?>">
+      <div class="akar-service-row" data-img="<?= htmlspecialchars(cms_img('service_1_image', url('/assets/img/nav/service-1.svg')), ENT_QUOTES, 'UTF-8') ?>">
         <div class="akar-service-num"><?= sanitize(cms('service_1_num', '00')) ?></div>
         <div class="akar-service-main">
           <h3><?= sanitize(cms('service_1_title', 'Enterprise Software Architecture')) ?></h3>
@@ -853,7 +853,7 @@ if (!empty($portfolioDemos)) {
         </div>
       </div>
 
-      <div class="akar-service-row" data-img="<?= htmlspecialchars(cms_img('service_2_image', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80'), ENT_QUOTES, 'UTF-8') ?>">
+      <div class="akar-service-row" data-img="<?= htmlspecialchars(cms_img('service_2_image', url('/assets/img/nav/service-2.svg')), ENT_QUOTES, 'UTF-8') ?>">
         <div class="akar-service-num"><?= sanitize(cms('service_2_num', '01')) ?></div>
         <div class="akar-service-main">
           <h3><?= sanitize(cms('service_2_title', 'Google Workspace & Cloud Automation')) ?></h3>
@@ -864,7 +864,7 @@ if (!empty($portfolioDemos)) {
         </div>
       </div>
 
-      <div class="akar-service-row" data-img="<?= htmlspecialchars(cms_img('service_3_image', 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80'), ENT_QUOTES, 'UTF-8') ?>">
+      <div class="akar-service-row" data-img="<?= htmlspecialchars(cms_img('service_3_image', url('/assets/img/nav/service-3.svg')), ENT_QUOTES, 'UTF-8') ?>">
         <div class="akar-service-num"><?= sanitize(cms('service_3_num', '02')) ?></div>
         <div class="akar-service-main">
           <h3><?= sanitize(cms('service_3_title', 'Real-time Dashboards & School Systems')) ?></h3>
@@ -875,7 +875,7 @@ if (!empty($portfolioDemos)) {
         </div>
       </div>
 
-      <div class="akar-service-row" data-img="<?= htmlspecialchars(cms_img('service_4_image', 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80'), ENT_QUOTES, 'UTF-8') ?>">
+      <div class="akar-service-row" data-img="<?= htmlspecialchars(cms_img('service_4_image', url('/assets/img/nav/service-4.svg')), ENT_QUOTES, 'UTF-8') ?>">
         <div class="akar-service-num"><?= sanitize(cms('service_4_num', '03')) ?></div>
         <div class="akar-service-main">
           <h3><?= sanitize(cms('service_4_title', 'Turnkey Web Templates & Source Code')) ?></h3>

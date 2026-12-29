@@ -380,23 +380,42 @@
       });
     });
 
-    // Dynamic Teaser Updates on Hovering Menu Items
+    // Dynamic Teaser Updates on Hovering Menu Items (own artwork, one per menu item)
+    const assetBase = navOverlay.getAttribute('data-assets') || '/assets/img/nav/';
     const menuTeasers = {
-      'home': { img: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80', badge: 'Nexus Commercial ERP' },
-      'projects': { img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80', badge: 'Selected Architectures' },
-      'services': { img: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80', badge: 'Systems Capabilities' },
-      'demos': { img: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=800&q=80', badge: 'LuxeCart E-Commerce' },
-      'consultation': { img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80', badge: 'Book Free Consultation 45-Min' },
-      'portal': { img: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80', badge: 'Virtual Headquarters' }
+      'home': { img: assetBase + 'nav-home.png', badge: 'Home · Tektrend Softwares' },
+      'projects': { img: assetBase + 'nav-projects.png', badge: 'Selected Architectures' },
+      'services': { img: assetBase + 'nav-services.png', badge: 'Systems Capabilities' },
+      'demos': { img: assetBase + 'nav-demos.png', badge: 'Works & Live Demos' },
+      'shop': { img: assetBase + 'nav-shop.png', badge: 'Software Store' },
+      'blog': { img: assetBase + 'nav-blog.svg', badge: 'Insights & Blog' },
+      'faq': { img: assetBase + 'nav-faq.svg', badge: 'Questions & Answers' },
+      'consultation': { img: assetBase + 'nav-consultation.svg', badge: 'Book Free Consultation 45-Min' },
+      'portal': { img: assetBase + 'nav-portal.svg', badge: 'Virtual Headquarters' }
     };
+
+    const applyTeaser = (key) => {
+      if (!menuTeasers[key] || !teaserImg || !teaserBadge) return;
+      teaserImg.src = menuTeasers[key].img;
+      teaserBadge.textContent = menuTeasers[key].badge;
+    };
+
+    // Show a picture for the first item as soon as the menu opens
+    burgerBtn.addEventListener('click', () => {
+      if (navOverlay.classList.contains('--open')) {
+        const active = navOverlay.querySelector('[data-teaser].--active') || navOverlay.querySelector('[data-teaser]');
+        if (active) applyTeaser(active.getAttribute('data-teaser'));
+      }
+    });
 
     navOverlay.querySelectorAll('[data-teaser]').forEach((el) => {
       el.addEventListener('mouseenter', () => {
-        const key = el.getAttribute('data-teaser');
-        if (menuTeasers[key] && teaserImg && teaserBadge) {
-          teaserImg.src = menuTeasers[key].img;
-          teaserBadge.textContent = menuTeasers[key].badge;
-        }
+        navOverlay.querySelectorAll('[data-teaser]').forEach((i) => i.classList.remove('--active'));
+        el.classList.add('--active');
+        applyTeaser(el.getAttribute('data-teaser'));
+      });
+      el.addEventListener('focusin', () => {
+        applyTeaser(el.getAttribute('data-teaser'));
       });
     });
   }

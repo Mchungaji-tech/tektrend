@@ -262,7 +262,7 @@
     if ((!useParallax && !useSkew) || !enabled) return;
     var sel = OPT.parallaxSelector || 'img';
     document.querySelectorAll(sel).forEach(function (img) {
-      if (img.closest('.mm-preload')) return;
+      if (img.closest('.mm-preload, [data-mm-slider], [data-mm-carousel], .mm-ba')) return;
       if (img.offsetWidth < 140 && img.clientHeight < 140) return;
       if (img.dataset.mmNoPar) return;
       img.classList.add('mm-par');
@@ -494,6 +494,485 @@
     setTimeout(finish, 5000);
   }
 
+  /* ================= Image mask reveal ================================ */
+  /* Usage: <div data-mm-mask><img src="..."></div>  or  <img data-mm-mask> */
+  function initMaskReveal() {
+    if (!enabled) return;
+    var els = document.querySelectorAll('[data-mm-mask]');
+    if (!els.length) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('mm-in');
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) {
+      el.classList.add('mm-mask-init');
+      io.observe(el);
+    });
+  }
+
+  /* ================= Sticky headings ================================== */
+  /* Usage: <h2 data-mm-sticky>Title</h2> inside a two-column section      */
+  function initStickyHeadings() {
+    var els = document.querySelectorAll('[data-mm-sticky]');
+    if (!els.length) return;
+    var nav = document.querySelector('.navbar, header.mm-autohide, [data-mm-nav]');
+    var navH = 0;
+    if (nav && getComputedStyle(nav).position === 'fixed') navH = nav.offsetHeight;
+    var top = Math.round(navH + 28);
+    els.forEach(function (el) {
+      el.classList.add('mm-sticky');
+      if (!el.style.getPropertyValue('--mm-sticky-top')) el.style.setProperty('--mm-sticky-top', top + 'px');
+    });
+  }
+
+  /* ================= Hover tilt ======================================= */
+  /* Usage: <div data-mm-tilt data-mm-tilt-max="8">card</div>             */
+  function initTilt() {
+    if (!enabled || touch) return;
+    document.querySelectorAll('[data-mm-tilt]').forEach(function (el) {
+      if (el.dataset.mmTilt === '1') return;
+      el.dataset.mmTilt = '1';
+      var max = parseFloat(el.getAttribute('data-mm-tilt-max') || 9);
+      if (!(max > 0)) max = 9;
+      var rx = 0, ry = 0, raf = 0;
+      function paint() {
+        raf = 0;
+        el.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      }
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        ry = (px - 0.5) * max * 2;
+        rx = (0.5 - py) * max * 2;
+        el.style.setProperty('--mm-tilt-x', (px * 100).toFixed(1) + '%');
+        el.style.setProperty('--mm-tilt-y', (py * 100).toFixed(1) + '%');
+        el.style.transitionDuration = '.12s';
+        el.classList.add('is-tilting');
+        if (!raf) raf = requestAnimationFrame(paint);
+      });
+      el.addEventListener('mouseleave', function () {
+        el.classList.remove('is-tilting');
+        el.style.transitionDuration = '';
+        el.style.transform = '';
+        rx = ry = 0;
+      });
+    });
+  }
+
+  /* ================= FAQ accordion ==================================== */
+  /* Usage:
+     <div data-mm-faq data-mm-single>
+       <div class="mm-faq__item is-open">
+         <button class="mm-faq__q" type="button">Question</button>
+         <div class="mm-faq__a"><div>Answer</div></div>
+       </div>
+     </div>
+     Add data-mm-single (or data-mm-faq="single") to close others on open.  */
+  function initFaq() {
+    var uid = 0;
+    document.querySelectorAll('[data-mm-faq]').forEach(function (root) {
+      if (root.dataset.mmFaqDone === '1') return;
+      root.dataset.mmFaqDone = '1';
+      var single = root.hasAttribute('data-mm-single') || root.getAttribute('data-mm-faq') === 'single';
+      var items = Array.prototype.slice.call(root.querySelectorAll('.mm-faq__item'));
+      items.forEach(function (item) {
+        var q = item.querySelector('.mm-faq__q');
+        var a = item.querySelector('.mm-faq__a');
+        if (!q || !a) return;
+        if (q.tagName === 'BUTTON' && !q.getAttribute('type')) q.setAttribute('type', 'button');
+        if (!a.id) a.id = 'mm-faq-a-' + (++uid);
+        q.setAttribute('aria-controls', a.id);
+        a.setAttribute('role', 'region');
+        function setOpen(open) {
+          item.classList.toggle('is-open', open);
+          q.setAttribute('aria-expanded', open ? 'true' : 'false');
+          clearTimeout(a._mmFaqT);
+          if (!enabled) {
+            a.style.maxHeight = open ? 'none' : '0px';
+            return;
+          }
+          if (open) {
+            a.style.maxHeight = a.scrollHeight + 'px';
+            a._mmFaqT = setTimeout(function () {
+              if (item.classList.contains('is-open')) a.style.maxHeight = 'none';
+            }, 600);
+          } else {
+            if (!a.style.maxHeight || a.style.maxHeight === 'none') {
+              a.style.maxHeight = a.scrollHeight + 'px';
+              void a.offsetHeight;
+            }
+            a.style.maxHeight = '0px';
+          }
+        }
+        var startOpen = item.classList.contains('is-open');
+        a.style.maxHeight = startOpen ? 'none' : '0px';
+        q.setAttribute('aria-expanded', startOpen ? 'true' : 'false');
+        q.addEventListener('click', function () {
+          var open = !item.classList.contains('is-open');
+          if (open && single) {
+            items.forEach(function (other) {
+              if (other === item) return;
+              var oq = other.querySelector('.mm-faq__q');
+              var oa = other.querySelector('.mm-faq__a');
+              if (!oq || !oa) return;
+              oq.setAttribute('aria-expanded', 'false');
+              other.classList.remove('is-open');
+              oa.style.maxHeight = '0px';
+            });
+          }
+          setOpen(open);
+        });
+      });
+    });
+  }
+
+  /* ================= Testimonial slider ============================== */
+  /* Usage:
+     <div data-mm-slider data-mm-autoplay="5000">
+       <div class="mm-slider__viewport">
+         <div class="mm-slider__track" data-mm-slider-track>
+           <div class="mm-slider__slide">...</div> ...
+         </div>
+       </div>
+       <div class="mm-slider__controls">
+         <button type="button" data-mm-slider-prev>Prev</button>
+         <div data-mm-slider-dots></div>
+         <button type="button" data-mm-slider-next>Next</button>
+       </div>
+     </div>
+     Optional: data-mm-start="0" for the first slide.                        */
+  function initSliders() {
+    document.querySelectorAll('[data-mm-slider]').forEach(function (root) {
+      if (root.dataset.mmSliderDone === '1') return;
+      var track = root.querySelector('[data-mm-slider-track]');
+      if (!track) return;
+      var slides = Array.prototype.slice.call(track.children);
+      if (!slides.length) return;
+      root.dataset.mmSliderDone = '1';
+      var vp = track.parentNode || root;
+      var prev = root.querySelector('[data-mm-slider-prev]');
+      var next = root.querySelector('[data-mm-slider-next]');
+      var dotsBox = root.querySelector('[data-mm-slider-dots]');
+      var autoplay = parseInt(root.getAttribute('data-mm-autoplay') || '0', 10);
+      var index = parseInt(root.getAttribute('data-mm-start') || '0', 10);
+      if (!(index >= 0 && index < slides.length)) index = 0;
+      var dots = [];
+      var drag = null, moved = false, suppressClick = false;
+      var timer = null, hovered = false;
+      slides.forEach(function (s, i) {
+        s.setAttribute('role', 'group');
+        s.setAttribute('aria-roledescription', 'slide');
+        s.setAttribute('aria-label', (i + 1) + ' of ' + slides.length);
+      });
+      if (dotsBox) {
+        dotsBox.textContent = '';
+        slides.forEach(function (s, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mm-slider__dot';
+          b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+          b.addEventListener('click', function () { go(i, true); });
+          dotsBox.appendChild(b);
+          dots.push(b);
+        });
+      }
+      function paint(px) {
+        track.style.transform = 'translate3d(calc(' + (-index * 100) + '% + ' + (px || 0).toFixed(1) + 'px),0,0)';
+      }
+      function updateDots() {
+        dots.forEach(function (d, i) {
+          d.classList.toggle('is-active', i === index);
+          if (i === index) d.setAttribute('aria-current', 'true');
+          else d.removeAttribute('aria-current');
+        });
+      }
+      function stopAuto() {
+        if (timer) { clearInterval(timer); timer = null; }
+      }
+      function startAuto() {
+        stopAuto();
+        if (!(autoplay > 0) || !enabled || hovered || slides.length < 2) return;
+        timer = setInterval(function () {
+          if (document.hidden || drag) return;
+          go(index + 1, false);
+        }, autoplay);
+      }
+      function pauseAuto() { hovered = true; stopAuto(); }
+      function restartAuto() { hovered = false; startAuto(); }
+      function go(i, user) {
+        index = ((i % slides.length) + slides.length) % slides.length;
+        track.style.transition = '';
+        paint(0);
+        updateDots();
+        if (user) restartAuto();
+      }
+      if (prev) prev.addEventListener('click', function () { go(index - 1, true); });
+      if (next) next.addEventListener('click', function () { go(index + 1, true); });
+      root.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { go(index - 1, true); e.preventDefault(); }
+        else if (e.key === 'ArrowRight') { go(index + 1, true); e.preventDefault(); }
+      });
+      track.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        drag = { x: e.clientX, dx: 0 };
+        moved = false;
+        track.style.transition = 'none';
+        if (track.setPointerCapture) { try { track.setPointerCapture(e.pointerId); } catch (err) {} }
+        pauseAuto();
+      });
+      track.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        drag.dx = e.clientX - drag.x;
+        if (Math.abs(drag.dx) > 6) moved = true;
+        if (!moved) return;
+        var dx = drag.dx;
+        if ((index === 0 && dx > 0) || (index === slides.length - 1 && dx < 0)) dx *= 0.35;
+        track.classList.add('is-dragging');
+        paint(dx);
+      });
+      function endDrag() {
+        if (!drag) return;
+        var dx = drag.dx;
+        drag = null;
+        track.classList.remove('is-dragging');
+        var w = vp.clientWidth || 1;
+        if (moved) {
+          suppressClick = true;
+          setTimeout(function () { suppressClick = false; }, 80);
+        }
+        if (Math.abs(dx) > Math.min(90, w * 0.18)) {
+          track.style.transition = '';
+          go(index + (dx < 0 ? 1 : -1), true);
+        } else {
+          track.style.transition = '';
+          paint(0);
+          restartAuto();
+        }
+      }
+      track.addEventListener('pointerup', endDrag);
+      track.addEventListener('pointercancel', endDrag);
+      track.addEventListener('click', function (e) {
+        if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+      root.addEventListener('mouseenter', pauseAuto);
+      root.addEventListener('mouseleave', restartAuto);
+      root.addEventListener('focusin', pauseAuto);
+      root.addEventListener('focusout', function (e) {
+        if (!root.contains(e.relatedTarget)) restartAuto();
+      });
+      go(index, false);
+      startAuto();
+    });
+  }
+
+  /* ================= Drag carousel ==================================== */
+  /* Usage:
+     <div data-mm-carousel>
+       <div class="mm-carousel__viewport">
+         <div class="mm-carousel__track" data-mm-carousel-track>
+           <div class="mm-carousel__item">...</div> ...
+         </div>
+       </div>
+       <button type="button" data-mm-carousel-prev>Prev</button>
+       <button type="button" data-mm-carousel-next>Next</button>
+     </div>
+     Tune the gap with --mm-carousel-gap.                                      */
+  function initCarousels() {
+    document.querySelectorAll('[data-mm-carousel]').forEach(function (root) {
+      if (root.dataset.mmCarouselDone === '1') return;
+      var track = root.querySelector('[data-mm-carousel-track]');
+      if (!track) return;
+      var items = Array.prototype.slice.call(track.children);
+      if (!items.length) return;
+      root.dataset.mmCarouselDone = '1';
+      var vp = track.parentNode || root;
+      var prev = root.querySelector('[data-mm-carousel-prev]');
+      var next = root.querySelector('[data-mm-carousel-next]');
+      var snaps = [], snapIdx = 0, cur = 0, max = 0;
+      var drag = null, moved = false, suppressClick = false;
+      function nearest(v) {
+        var best = 0, bd = Infinity;
+        snaps.forEach(function (s, i) {
+          var d = Math.abs(s - v);
+          if (d < bd) { bd = d; best = i; }
+        });
+        return best;
+      }
+      function apply(px) {
+        cur = px;
+        track.style.transform = 'translate3d(' + (-px).toFixed(1) + 'px,0,0)';
+      }
+      function setArrows() {
+        if (prev) {
+          var pOff = snapIdx <= 0;
+          prev.disabled = pOff;
+          prev.setAttribute('aria-disabled', pOff ? 'true' : 'false');
+        }
+        if (next) {
+          var nOff = snapIdx >= snaps.length - 1;
+          next.disabled = nOff;
+          next.setAttribute('aria-disabled', nOff ? 'true' : 'false');
+        }
+      }
+      function goTo(i) {
+        if (!snaps.length) return;
+        snapIdx = Math.max(0, Math.min(snaps.length - 1, i));
+        track.style.transition = '';
+        apply(snaps[snapIdx]);
+        setArrows();
+      }
+      function measure() {
+        max = Math.max(0, track.scrollWidth - vp.clientWidth);
+        snaps = items.map(function (it) { return Math.min(max, Math.max(0, it.offsetLeft)); });
+        snaps = snaps.filter(function (v, i, a) { return i === 0 || v !== a[i - 1]; });
+        if (snaps.indexOf(max) === -1) snaps.push(max);
+        snaps.sort(function (a, b) { return a - b; });
+        goTo(Math.min(snapIdx, snaps.length - 1));
+      }
+      if (prev) prev.addEventListener('click', function () { goTo(snapIdx - 1); });
+      if (next) next.addEventListener('click', function () { goTo(snapIdx + 1); });
+      track.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        drag = { x: e.clientX, start: cur, dx: 0 };
+        moved = false;
+        if (track.setPointerCapture) { try { track.setPointerCapture(e.pointerId); } catch (err) {} }
+      });
+      track.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        drag.dx = e.clientX - drag.x;
+        if (Math.abs(drag.dx) > 6) moved = true;
+        if (!moved) return;
+        var v = drag.start - drag.dx;
+        if (v < 0) v *= 0.35;
+        else if (v > max) v = max + (v - max) * 0.35;
+        track.classList.add('is-dragging');
+        apply(v);
+      });
+      function endDrag() {
+        if (!drag) return;
+        drag = null;
+        track.classList.remove('is-dragging');
+        if (moved) {
+          suppressClick = true;
+          setTimeout(function () { suppressClick = false; }, 80);
+          goTo(nearest(cur));
+        }
+      }
+      track.addEventListener('pointerup', endDrag);
+      track.addEventListener('pointercancel', endDrag);
+      track.addEventListener('click', function (e) {
+        if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+      window.addEventListener('resize', measure);
+      window.addEventListener('load', measure);
+      measure();
+    });
+  }
+
+  /* ================= Before / after slider ============================ */
+  /* Usage:
+     <div data-mm-beforeafter data-mm-start="50">
+       <img src="before.jpg" alt="Before">
+       <img src="after.jpg" alt="After">
+     </div>
+     The first two children must be images. Drag, click or use arrow keys.  */
+  function initBeforeAfter() {
+    document.querySelectorAll('[data-mm-beforeafter]').forEach(function (root) {
+      if (root.dataset.mmBaDone === '1') return;
+      var before = root.children[0];
+      var after = root.children[1];
+      if (!before || !after || before.tagName !== 'IMG' || after.tagName !== 'IMG') return;
+      root.dataset.mmBaDone = '1';
+      root.classList.add('mm-ba');
+      before.classList.add('mm-ba__before');
+      after.classList.add('mm-ba__after');
+      before.setAttribute('data-mm-no-par', '');
+      after.setAttribute('data-mm-no-par', '');
+      before.setAttribute('draggable', 'false');
+      after.setAttribute('draggable', 'false');
+      if (!after.hasAttribute('alt')) after.setAttribute('alt', '');
+      var handle = document.createElement('div');
+      handle.className = 'mm-ba__handle';
+      handle.setAttribute('role', 'slider');
+      handle.setAttribute('tabindex', '0');
+      handle.setAttribute('aria-label', 'Compare before and after');
+      handle.setAttribute('aria-valuemin', '0');
+      handle.setAttribute('aria-valuemax', '100');
+      handle.innerHTML = '<span class="mm-ba__knob" aria-hidden="true"></span>';
+      root.appendChild(handle);
+      var pos = parseFloat(root.getAttribute('data-mm-start') || '50');
+      if (isNaN(pos)) pos = 50;
+      var grabbing = false, grabDX = 0;
+      function setPos(p) {
+        pos = clamp(p, 0, 100);
+        root.style.setProperty('--mm-ba', pos.toFixed(1) + '%');
+        handle.setAttribute('aria-valuenow', Math.round(pos));
+      }
+      function percent(e) {
+        var r = root.getBoundingClientRect();
+        return r.width ? (e.clientX - r.left) / r.width * 100 : pos;
+      }
+      root.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        grabbing = true;
+        if (root.setPointerCapture) { try { root.setPointerCapture(e.pointerId); } catch (err) {} }
+        var p = percent(e);
+        grabDX = (e.target === handle || handle.contains(e.target)) ? p - pos : 0;
+        setPos(p - grabDX);
+        e.preventDefault();
+      });
+      root.addEventListener('pointermove', function (e) {
+        if (!grabbing) return;
+        setPos(percent(e) - grabDX);
+      });
+      function stop() { grabbing = false; }
+      root.addEventListener('pointerup', stop);
+      root.addEventListener('pointercancel', stop);
+      handle.addEventListener('keydown', function (e) {
+        var step = e.shiftKey ? 10 : 2;
+        if (e.key === 'ArrowLeft') { setPos(pos - step); e.preventDefault(); }
+        else if (e.key === 'ArrowRight') { setPos(pos + step); e.preventDefault(); }
+        else if (e.key === 'Home') { setPos(0); e.preventDefault(); }
+        else if (e.key === 'End') { setPos(100); e.preventDefault(); }
+      });
+      setPos(pos);
+    });
+  }
+
+  /* ================= Section counter ================================== */
+  /* Add data-mm-section-counter to every counted section.                 */
+  /* Optional: data-mm-section-name="Services" for a small label.          */
+  function initSectionCounter() {
+    var secs = Array.prototype.slice.call(document.querySelectorAll('[data-mm-section-counter]'));
+    if (!secs.length || document.querySelector('.mm-section-counter')) return;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    var box = document.createElement('div');
+    box.className = 'mm-section-counter';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<b>' + pad(1) + '</b><span class="mm-section-counter__sep">/</span><span>' + pad(secs.length) + '</span><em></em>';
+    document.body.appendChild(box);
+    var num = box.querySelector('b');
+    var label = box.querySelector('em');
+    var last = -1;
+    rafs.push(function () {
+      var y = window.pageYOffset || 0;
+      var mid = y + (window.innerHeight || 0) * 0.45;
+      var idx = 0;
+      for (var i = 0; i < secs.length; i++) {
+        if (secs[i].getBoundingClientRect().top + y <= mid) idx = i;
+      }
+      if (idx === last) return;
+      last = idx;
+      num.textContent = pad(idx + 1);
+      label.textContent = secs[idx].getAttribute('data-mm-section-name') || '';
+    });
+  }
+
   /* ================= boot ============================================== */
   function boot() {
     if (OPT.accent) html.style.setProperty('--mm-accent', OPT.accent);
@@ -502,6 +981,14 @@
     initFallbackTicker();
     initSplit();
     initReveals();
+    initMaskReveal();
+    initStickyHeadings();
+    initFaq();
+    initSliders();
+    initCarousels();
+    initBeforeAfter();
+    initSectionCounter();
+    initTilt();
     initMarquee();
     initParallax();
     initMagnetic();

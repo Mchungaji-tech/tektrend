@@ -266,10 +266,291 @@ html.mm-loaded .mm-hero-rise:nth-child(3) { animation-delay: .24s; }
 }
 .mm-link:hover::after { transform: scaleX(1); transform-origin: left; }
 
+/* ---------- Image mask reveal ---------- */
+[data-mm-mask] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.25s cubic-bezier(.77, 0, .18, 1);
+  will-change: clip-path;
+}
+[data-mm-mask].mm-mask-init { clip-path: inset(0 0 100% 0); }
+[data-mm-mask].mm-mask-init.mm-in { clip-path: inset(0 0 0 0); }
+[data-mm-mask].mm-mask-init > img,
+[data-mm-mask].mm-mask-init img[data-mm-mask] {
+  transform: scale(1.14);
+  transition: transform 1.7s cubic-bezier(.23, 1, .32, 1);
+}
+[data-mm-mask].mm-mask-init.mm-in > img,
+[data-mm-mask].mm-mask-init.mm-in img[data-mm-mask] { transform: scale(1); }
+img[data-mm-mask].mm-mask-init {
+  transform: scale(1.14);
+  transition: transform 1.7s cubic-bezier(.23, 1, .32, 1);
+}
+img[data-mm-mask].mm-mask-init.mm-in { transform: scale(1); }
+
+/* ---------- Sticky headings ---------- */
+.mm-sticky {
+  position: sticky;
+  top: var(--mm-sticky-top, 6.5rem);
+  align-self: flex-start;
+}
+
+/* ---------- Hover tilt ---------- */
+:where([data-mm-tilt]) { position: relative; }
+[data-mm-tilt] {
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.23, 1, .32, 1);
+}
+[data-mm-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--mm-tilt-x, 50%) var(--mm-tilt-y, 50%), rgba(255, 255, 255, .3), transparent 62%);
+  opacity: 0;
+  transition: opacity .35s;
+  z-index: 2;
+}
+[data-mm-tilt].is-tilting::after { opacity: 1; }
+
+/* ---------- FAQ accordion ---------- */
+.mm-faq__item { border-bottom: 1px solid rgba(128, 128, 128, .28); }
+.mm-faq__q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1em 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.mm-faq__q::after {
+  content: '+';
+  flex-shrink: 0;
+  font-size: 1.5em;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--mm-accent);
+  transition: transform .45s cubic-bezier(.23, 1, .32, 1);
+}
+.mm-faq__item.is-open .mm-faq__q::after { transform: rotate(45deg); }
+.mm-faq__a {
+  overflow: hidden;
+  max-height: 0;
+  box-sizing: border-box;
+  transition: max-height .55s cubic-bezier(.23, 1, .32, 1);
+}
+.mm-faq__a > :first-child { margin-top: 0; }
+.mm-faq__a > :last-child { margin-bottom: 1.2em; }
+
+/* ---------- Testimonial slider ---------- */
+.mm-slider { position: relative; }
+.mm-slider__viewport { overflow: hidden; }
+.mm-slider__track {
+  display: flex;
+  transition: transform .7s cubic-bezier(.23, 1, .32, 1);
+  will-change: transform;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.mm-slider__track.is-dragging { cursor: grabbing; }
+.mm-slider__slide { flex: 0 0 100%; min-width: 100%; }
+.mm-slider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .9rem;
+  margin-top: 1.5rem;
+}
+[data-mm-slider-dots] {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.mm-slider__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(128, 128, 128, .45);
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+.mm-slider__dot.is-active { background: var(--mm-accent); transform: scale(1.35); }
+:where([data-mm-slider-prev], [data-mm-slider-next], .mm-slider__btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 42px;
+  padding: .4rem .9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, .4);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+  transition: background .3s, color .3s, border-color .3s;
+}
+:where([data-mm-slider-prev], [data-mm-slider-next], .mm-slider__btn):hover {
+  background: var(--mm-accent);
+  border-color: var(--mm-accent);
+  color: #141414;
+}
+
+/* ---------- Drag carousel ---------- */
+.mm-carousel { position: relative; }
+.mm-carousel__viewport { overflow: hidden; }
+.mm-carousel__track {
+  position: relative;
+  display: flex;
+  gap: var(--mm-carousel-gap, 1.5rem);
+  transition: transform .8s cubic-bezier(.23, 1, .32, 1);
+  will-change: transform;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mm-carousel__track.is-dragging { cursor: grabbing; }
+.mm-carousel__track > * { flex: 0 0 auto; }
+:where([data-mm-carousel-prev], [data-mm-carousel-next]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 42px;
+  padding: .4rem .9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, .4);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+  transition: opacity .3s, background .3s, color .3s, border-color .3s;
+}
+:where([data-mm-carousel-prev], [data-mm-carousel-next]):hover {
+  background: var(--mm-accent);
+  border-color: var(--mm-accent);
+  color: #141414;
+}
+[data-mm-carousel-prev][aria-disabled="true"],
+[data-mm-carousel-next][aria-disabled="true"] { opacity: .35; pointer-events: none; }
+
+/* ---------- Before / after slider ---------- */
+.mm-ba {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: ew-resize;
+}
+.mm-ba img { -webkit-user-drag: none; user-select: none; }
+.mm-ba__before { display: block; width: 100%; height: auto; }
+.mm-ba__after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 0 0 var(--mm-ba, 50%));
+}
+.mm-ba__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--mm-ba, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  cursor: ew-resize;
+  z-index: 3;
+  touch-action: none;
+}
+.mm-ba__knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: #fff;
+  color: #141414;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 1.1rem;
+  line-height: 1;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+}
+.mm-ba__knob::before { content: '‹'; }
+.mm-ba__knob::after { content: '›'; }
+.mm-ba__handle:focus-visible { outline: none; }
+.mm-ba__handle:focus-visible .mm-ba__knob {
+  outline: 2px solid var(--mm-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Section counter ---------- */
+.mm-section-counter {
+  position: fixed;
+  right: clamp(14px, 3vw, 34px);
+  bottom: clamp(14px, 3vw, 30px);
+  z-index: 9990;
+  display: flex;
+  align-items: baseline;
+  gap: .35em;
+  padding: .5em .9em;
+  border-radius: 999px;
+  background: var(--mm-bg);
+  color: var(--mm-fg);
+  border: 1px solid rgba(128, 128, 128, .35);
+  font-family: 'Inter', sans-serif;
+  font-size: .66rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  opacity: .92;
+}
+.mm-section-counter b {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--mm-accent);
+}
+.mm-section-counter em {
+  font-style: normal;
+  opacity: .65;
+  margin-left: .35em;
+}
+.mm-section-counter em:empty { display: none; }
+
 /* ---------- Reduced motion / small screens ---------- */
 @media (prefers-reduced-motion: reduce) {
   .mm-word__i, [data-mm-reveal], [data-mm-stagger] > * { transition: none !important; transform: none !important; opacity: 1 !important; }
   .mm-marquee__inner { animation: none !important; }
+  [data-mm-mask], [data-mm-mask].mm-mask-init { clip-path: none !important; }
+  [data-mm-mask].mm-mask-init > img,
+  [data-mm-mask].mm-mask-init img[data-mm-mask],
+  img[data-mm-mask].mm-mask-init { transform: none !important; transition: none !important; }
+  .mm-faq__a, .mm-faq__q::after,
+  .mm-slider__track, .mm-carousel__track { transition: none !important; }
+  [data-mm-tilt]::after { display: none !important; }
   .mm-grain, .mm-preload { display: none; }
 }
 @media (max-width: 768px) {

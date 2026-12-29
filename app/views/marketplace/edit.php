@@ -108,7 +108,7 @@
             </div>
 
             <div id="marketUrlContainer" style="display: none; margin-top: 0.75rem;">
-                <input type="url" name="image" id="market_image_url" class="form-control" value="<?= sanitize($item['image']) ?>" placeholder="https://images.unsplash.com/...">
+                <input type="url" name="image" id="market_image_url" class="form-control" value="<?= sanitize($item['image']) ?>" placeholder="/assets/img/nav/nav-home.png">
                 <small style="color: var(--text-muted); font-size: 0.75rem;">Direct image URL if hosted on a CDN.</small>
             </div>
         </div>

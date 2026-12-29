@@ -16,7 +16,7 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: #0b0d0f; color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .auth-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat; filter: brightness(0.4) saturate(1.1); z-index: 0; }
+        .auth-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: url('/assets/img/nav/nav-services.png') center/cover no-repeat; filter: brightness(0.4) saturate(1.1); z-index: 0; }
         .auth-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: radial-gradient(circle at 30% 40%, rgba(40,50,80,0.4) 0%, rgba(10,12,18,0.85) 90%); z-index: 1; }
         .auth-container { position: relative; z-index: 10; width: 100%; max-width: 420px; }
         .auth-card { background: rgba(18,22,28,0.6); backdrop-filter: blur(12px); border-radius: 30px; padding: 3rem; border: 1px solid rgba(255,215,150,0.06); box-shadow: 0 40px 80px -12px rgba(0,0,0,0.7); }

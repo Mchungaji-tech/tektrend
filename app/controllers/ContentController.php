@@ -17,7 +17,7 @@ class ContentController extends Controller {
         'hero_headline' => ['title' => 'Hero Main Headline Paragraph', 'type' => 'text', 'section' => 'hero', 'content' => 'We are Tektrend Softwares. We architect world-class web systems, cloud dashboards, and turnkey production platforms based in Eldoret, Kenya.'],
         'hero_featured_btn_text' => ['title' => 'Hero Featured Project Button Text', 'type' => 'text', 'section' => 'hero', 'content' => '01 / Featured Project'],
         'hero_explore_btn_text' => ['title' => 'Hero Explore Works Button Text', 'type' => 'text', 'section' => 'hero', 'content' => 'Explore Works'],
-        'hero_image' => ['title' => 'Hero Showcase Photo', 'type' => 'image', 'section' => 'hero', 'content' => 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85'],
+        'hero_image' => ['title' => 'Hero Showcase Photo', 'type' => 'image', 'section' => 'hero', 'content' => '/assets/img/nav/nav-home.png'],
         'hero_discipline_1' => ['title' => 'Hero Discipline #1', 'type' => 'text', 'section' => 'hero', 'content' => 'PHP 8 MVC Architecture'],
         'hero_discipline_2' => ['title' => 'Hero Discipline #2', 'type' => 'text', 'section' => 'hero', 'content' => 'Google Workspace ERP'],
         'hero_discipline_3' => ['title' => 'Hero Discipline #3', 'type' => 'text', 'section' => 'hero', 'content' => 'Real-time Dashboards'],
@@ -31,22 +31,22 @@ class ContentController extends Controller {
         'service_1_num' => ['title' => 'Service 1 Number', 'type' => 'text', 'section' => 'services', 'content' => '00'],
         'service_1_title' => ['title' => 'Service 1 Title', 'type' => 'text', 'section' => 'services', 'content' => 'Enterprise Software Architecture'],
         'service_1_desc' => ['title' => 'Service 1 Description', 'type' => 'text', 'section' => 'services', 'content' => 'Custom PHP 8.x MVC backends, relational schema design, role hierarchies, audit logging, and resilient micro-framework foundations.'],
-        'service_1_image' => ['title' => 'Service 1 Preview Photo', 'type' => 'image', 'section' => 'services', 'content' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80'],
+        'service_1_image' => ['title' => 'Service 1 Preview Photo', 'type' => 'image', 'section' => 'services', 'content' => '/assets/img/nav/service-1.svg'],
 
         'service_2_num' => ['title' => 'Service 2 Number', 'type' => 'text', 'section' => 'services', 'content' => '01'],
         'service_2_title' => ['title' => 'Service 2 Title', 'type' => 'text', 'section' => 'services', 'content' => 'Google Workspace & Cloud Automation'],
         'service_2_desc' => ['title' => 'Service 2 Description', 'type' => 'text', 'section' => 'services', 'content' => 'Google Apps Script enterprise ERPs, automated Sheets-to-Docs reporting, Gmail outreach pipelines, and zero-maintenance cloud workflows.'],
-        'service_2_image' => ['title' => 'Service 2 Preview Photo', 'type' => 'image', 'section' => 'services', 'content' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80'],
+        'service_2_image' => ['title' => 'Service 2 Preview Photo', 'type' => 'image', 'section' => 'services', 'content' => '/assets/img/nav/service-2.svg'],
 
         'service_3_num' => ['title' => 'Service 3 Number', 'type' => 'text', 'section' => 'services', 'content' => '02'],
         'service_3_title' => ['title' => 'Service 3 Title', 'type' => 'text', 'section' => 'services', 'content' => 'Real-time Dashboards & School Systems'],
         'service_3_desc' => ['title' => 'Service 3 Description', 'type' => 'text', 'section' => 'services', 'content' => 'Interactive metric suites with Chart.js, attendance tracking, automated grading pipelines, financial ledgers, and teleconferencing.'],
-        'service_3_image' => ['title' => 'Service 3 Preview Photo', 'type' => 'image', 'section' => 'services', 'content' => 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80'],
+        'service_3_image' => ['title' => 'Service 3 Preview Photo', 'type' => 'image', 'section' => 'services', 'content' => '/assets/img/nav/service-3.svg'],
 
         'service_4_num' => ['title' => 'Service 4 Number', 'type' => 'text', 'section' => 'services', 'content' => '03'],
         'service_4_title' => ['title' => 'Service 4 Title', 'type' => 'text', 'section' => 'services', 'content' => 'Turnkey Web Templates & Source Code'],
         'service_4_desc' => ['title' => 'Service 4 Description', 'type' => 'text', 'section' => 'services', 'content' => 'Award-caliber HTML5/CSS3 prototypes, accessible typography, fluid scroll physics, and instant deployment packs for founders and businesses.'],
-        'service_4_image' => ['title' => 'Service 4 Preview Photo', 'type' => 'image', 'section' => 'services', 'content' => 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80'],
+        'service_4_image' => ['title' => 'Service 4 Preview Photo', 'type' => 'image', 'section' => 'services', 'content' => '/assets/img/nav/service-4.svg'],
 
         // Trust Metrics
         'metric_1_val' => ['title' => 'Metric 1 Value', 'type' => 'text', 'section' => 'metrics', 'content' => '99.9%'],
@@ -85,14 +85,14 @@ class ContentController extends Controller {
         'footer_copyright' => ['title' => 'Footer Copyright Line', 'type' => 'text', 'section' => 'footer', 'content' => 'Tektrend Softwares · Eldoret, Kenya · We are Tektrend Softwares'],
 
         // Navigation Teaser
-        'nav_teaser_img' => ['title' => 'Nav Drawer Teaser Photo', 'type' => 'image', 'section' => 'navigation', 'content' => 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80'],
+        'nav_teaser_img' => ['title' => 'Nav Drawer Teaser Photo', 'type' => 'image', 'section' => 'navigation', 'content' => '/assets/img/nav/nav-home.png'],
         'nav_teaser_title' => ['title' => 'Nav Drawer Teaser Title', 'type' => 'text', 'section' => 'navigation', 'content' => 'Nexus Commercial ERP'],
 
         // SEO & Social
         'meta_title' => ['title' => 'Browser Title Tag', 'type' => 'text', 'section' => 'seo', 'content' => 'Tektrend Softwares · Eldoret, Kenya · Software Architecture & Creative Studio'],
         'meta_description' => ['title' => 'Meta Description Tag', 'type' => 'text', 'section' => 'seo', 'content' => 'Tektrend Softwares · Enterprise software architecture, digital innovation, cloud dashboards, and turnkey production platforms based in Eldoret, Kenya. We are Tektrend Softwares.'],
         'meta_keywords' => ['title' => 'Meta Keywords Tag', 'type' => 'text', 'section' => 'seo', 'content' => 'Tektrend Softwares, Tektrend Softwares Eldoret Kenya, We are Tektrend Softwares, software architecture, web development, custom software, PHP 8 MVC, Google Apps Script, dashboards, Eldoret, Kenya, creative agency'],
-        'og_image' => ['title' => 'OpenGraph Sharing Photo', 'type' => 'image', 'section' => 'seo', 'content' => 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85'],
+        'og_image' => ['title' => 'OpenGraph Sharing Photo', 'type' => 'image', 'section' => 'seo', 'content' => '/assets/img/nav/nav-home.png'],
     ];
 
     /**
