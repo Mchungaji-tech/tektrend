@@ -568,8 +568,8 @@
     </style>
   <!-- MM Motion Engine — award-style scroll & hover motion -->
   <script>window.MM_OPTIONS = { accent: '#d4a84a' };</script>
-  <link rel="stylesheet" href="enhance.css">
-  <script src="enhance.js"></script>
+  <link rel="stylesheet" href="enhance.css?v=3">
+  <script src="enhance.js?v=3"></script>
 </head>
 <body>
 
@@ -609,26 +609,26 @@
     <div class="mm-strip mm-marquee" data-mm-duration="24"><span>Precision<i>✦</i>Telemetry<i>✦</i>Automation<i>✦</i>Industrial IoT<i>✦</i></span></div>
 
     <!-- Products -->
-    <section class="section" id="products">
+    <section class="section" id="products" data-mm-section-counter data-mm-section-name="Range">
         <div class="section-header reveal">
             <span class="sub"><i class="fas fa-cogs"></i> Our Range</span>
             <h2>Precision <span>Engineering</span></h2>
             <p>From studio monitors to high-end consumer audio, we deliver uncompromising quality.</p>
         </div>
         <div class="product-grid">
-            <div class="product-card reveal">
+            <div class="product-card reveal" data-mm-tilt data-mm-tilt-max="6">
                 <span class="icon"><i class="fas fa-microphone"></i></span>
                 <h4>Studio Series</h4>
                 <p>Reference-grade monitors for professionals who demand absolute accuracy.</p>
                 <a href="#" class="learn-more">Learn More →</a>
             </div>
-            <div class="product-card reveal">
+            <div class="product-card reveal" data-mm-tilt data-mm-tilt-max="6">
                 <span class="icon"><i class="fas fa-headphones"></i></span>
                 <h4>Signature Series</h4>
                 <p>Premium headphones crafted for the discerning listener who appreciates detail.</p>
                 <a href="#" class="learn-more">Learn More →</a>
             </div>
-            <div class="product-card reveal">
+            <div class="product-card reveal" data-mm-tilt data-mm-tilt-max="6">
                 <span class="icon"><i class="fas fa-music"></i></span>
                 <h4>Wireless Collection</h4>
                 <p>Cutting-edge wireless audio without compromise — freedom meets fidelity.</p>
@@ -638,7 +638,7 @@
     </section>
 
     <!-- Specialty (Sound, Design, Innovation) -->
-    <section class="section" id="specialty" style="border-top: 1px solid rgba(245,240,235,0.02); border-bottom: 1px solid rgba(245,240,235,0.02);">
+    <section class="section" id="specialty" data-mm-section-counter data-mm-section-name="Philosophy" style="border-top: 1px solid rgba(245,240,235,0.02); border-bottom: 1px solid rgba(245,240,235,0.02);">
         <div class="section-header reveal">
             <span class="sub"><i class="fas fa-star"></i> Our Philosophy</span>
             <h2>Sound · Design · <span>Innovation</span></h2>
@@ -663,8 +663,21 @@
         </div>
     </section>
 
+    <!-- Before / After -->
+    <section class="section" id="compare" data-mm-section-counter data-mm-section-name="Compare">
+        <div class="section-header reveal">
+            <span class="sub"><i class="fas fa-sliders"></i> Craft</span>
+            <h2>Raw Room to <span>Reference Sound</span></h2>
+            <p>Drag the handle to compare an untreated room with a tuned studio.</p>
+        </div>
+        <div data-mm-beforeafter data-mm-start="52" style="max-width: 960px; margin: 0 auto; border-radius: 20px;">
+            <img src="ba-before.svg" alt="Untreated room">
+            <img src="ba-after.svg" alt="Tuned studio">
+        </div>
+    </section>
+
     <!-- Testimonials -->
-    <section class="testimonials" id="testimonials">
+    <section class="testimonials" id="testimonials" data-mm-section-counter data-mm-section-name="Testimonials">
         <div class="section-header reveal">
             <span class="sub"><i class="fas fa-star"></i> Testimonials</span>
             <h2>What Our <span>Listeners Say</span></h2>
@@ -699,7 +712,7 @@
     </section>
 
     <!-- Approach -->
-    <section class="section" id="approach">
+    <section class="section" id="approach" data-mm-section-counter data-mm-section-name="Approach">
         <div class="section-header reveal">
             <span class="sub"><i class="fas fa-bullseye"></i> Our Approach</span>
             <h2>Technology · Craft · <span>Passion</span></h2>

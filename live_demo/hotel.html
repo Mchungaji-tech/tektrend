@@ -199,8 +199,8 @@
   </style>
   <!-- MM Motion Engine — award-style scroll & hover motion -->
   <script>window.MM_OPTIONS = { accent: '#b0876a', brand: 'CASA SALA' };</script>
-  <link rel="stylesheet" href="enhance.css">
-  <script src="enhance.js"></script>
+  <link rel="stylesheet" href="enhance.css?v=3">
+  <script src="enhance.js?v=3"></script>
 </head>
 <body>
 
@@ -247,7 +247,7 @@
   </div>
 
   <!-- SUITES: PINNED HORIZONTAL -->
-  <section class="suites wrap" id="suites">
+  <section class="suites wrap" id="suites" data-mm-section-counter data-mm-section-name="Suites">
     <div class="suites-head">
       <h2>The <span class="ital">suites</span></h2>
       <span>Drag through the house</span>
@@ -279,7 +279,7 @@
   </section>
 
   <!-- RITUALS -->
-  <section class="rituals wrap" id="rituals">
+  <section class="rituals wrap" id="rituals" data-mm-section-counter data-mm-section-name="Rituals">
     <h2 data-mm-reveal>Daily <span class="ital">rituals</span></h2>
     <div class="ritual-row" data-mm-reveal>
       <i class="far fa-mug-hot"></i>
@@ -304,14 +304,14 @@
   </section>
 
   <!-- DESTINATION -->
-  <section class="destination wrap" id="destination">
+  <section class="destination wrap" id="destination" data-mm-section-counter data-mm-section-name="Destination">
     <div class="dest-grid">
-      <div class="dest-media" data-mm-reveal="scale">
+      <div class="dest-media" data-mm-mask>
         <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22800%22%20viewBox%3D%220%200%201200%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237a6a55%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cdbda3%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22864%22%20cy%3D%22256%22%20r%3D%22272%22%20fill%3D%22rgba(255%2C255%2C255%2C0.10)%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22640%22%20r%3D%22176%22%20fill%3D%22rgba(0%2C0%2C0%2C0.10)%22%2F%3E%3Cpath%20d%3D%22M0%20800%20L1200%200%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.08)%22%20stroke-width%3D%2216%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22720%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2240%22%20fill%3D%22rgba(255%2C255%2C255%2C0.9)%22%3E%26%239670%3B%20Casa%20Sala%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Old harbour at golden hour" data-mm-speed="0.1">
       </div>
       <div class="dest-copy">
         <p class="eyebrow" data-mm-reveal>The neighbourhood</p>
-        <h2 data-mm-reveal>Everything worth walking to, within <span class="ital">nine hundred seconds</span></h2>
+        <h2 data-mm-reveal data-mm-sticky>Everything worth walking to, within <span class="ital">nine hundred seconds</span></h2>
         <p data-mm-reveal>The old town unfolds exactly as a hotel lobby should not — crooked, loud, fragrant. Here is what guests find outside our door.</p>
         <ul class="dest-list" data-mm-stagger>
           <li>Playa de la Sala — sand &amp; chiringuitos <span>3 min walk</span></li>

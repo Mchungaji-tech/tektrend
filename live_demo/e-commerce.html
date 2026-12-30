@@ -524,8 +524,9 @@
   </style>
   <!-- MM Motion Engine — award-style scroll & hover motion -->
   <script>window.MM_OPTIONS = { accent: '#d4a574' };</script>
-  <link rel="stylesheet" href="enhance.css">
-  <script src="enhance.js"></script>
+  <link rel="stylesheet" href="enhance.css?v=3">
+  <script src="enhance.js?v=3"></script>
+  <style>.mm-carousel__track .product-card { flex: 0 0 280px; width: 280px; }</style>
 </head>
 <body>
 
@@ -566,7 +567,7 @@
   <div class="mm-strip mm-marquee" data-mm-duration="22" data-mm-reverse><span>Free Shipping<i>✦</i>New Drops Weekly<i>✦</i>M-Pesa Ready<i>✦</i>Easy Returns<i>✦</i></span></div>
 
   <!-- Categories -->
-  <section class="categories">
+  <section class="categories" data-mm-section-counter data-mm-section-name="Categories">
     <div class="section-header reveal">
       <span class="sub"><i class="fas fa-th-large"></i> Shop by</span>
       <h2>Explore <span>Categories</span></h2>
@@ -597,40 +598,62 @@
   </section>
 
   <!-- Featured Products -->
-  <section class="products">
+  <section class="products" data-mm-section-counter data-mm-section-name="Products">
     <div class="section-header reveal">
       <span class="sub"><i class="fas fa-star"></i> Best Sellers</span>
       <h2>Featured <span>Products</span></h2>
       <p>Our most loved pieces, curated just for you.</p>
     </div>
-    <div class="product-grid">
-      <div class="product-card reveal">
-        <div class="image"><span class="product-icon"><i class="fas fa-tshirt"></i></span></div>
-        <h4>Classic White Tee</h4>
-        <div class="desc">Premium cotton, relaxed fit</div>
-        <div class="price">$49</div>
-        <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+    <div class="mm-carousel" data-mm-carousel style="--mm-carousel-gap: 2rem;">
+      <div class="mm-carousel__viewport">
+        <div class="mm-carousel__track" data-mm-carousel-track>
+          <div class="product-card" data-mm-tilt data-mm-tilt-max="7">
+            <div class="image"><span class="product-icon"><i class="fas fa-tshirt"></i></span></div>
+            <h4>Classic White Tee</h4>
+            <div class="desc">Premium cotton, relaxed fit</div>
+            <div class="price">$49</div>
+            <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+          </div>
+          <div class="product-card" data-mm-tilt data-mm-tilt-max="7">
+            <div class="image"><span class="product-icon"><i class="fas fa-shoe-prints"></i></span></div>
+            <h4>Leather Sneakers</h4>
+            <div class="desc">Handcrafted, full-grain leather</div>
+            <div class="price">$129</div>
+            <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+          </div>
+          <div class="product-card" data-mm-tilt data-mm-tilt-max="7">
+            <div class="image"><span class="product-icon"><i class="fas fa-watch"></i></span></div>
+            <h4>Minimal Watch</h4>
+            <div class="desc">Japanese movement, stainless steel</div>
+            <div class="price">$199</div>
+            <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+          </div>
+          <div class="product-card" data-mm-tilt data-mm-tilt-max="7">
+            <div class="image"><span class="product-icon"><i class="fas fa-glasses"></i></span></div>
+            <h4>Sun Glasses</h4>
+            <div class="desc">Polarized, UV protection</div>
+            <div class="price">$89</div>
+            <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+          </div>
+          <div class="product-card" data-mm-tilt data-mm-tilt-max="7">
+            <div class="image"><span class="product-icon"><i class="fas fa-briefcase"></i></span></div>
+            <h4>Canvas Backpack</h4>
+            <div class="desc">Waxed canvas, leather trim</div>
+            <div class="price">$149</div>
+            <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+          </div>
+          <div class="product-card" data-mm-tilt data-mm-tilt-max="7">
+            <div class="image"><span class="product-icon"><i class="fas fa-shirt"></i></span></div>
+            <h4>Linen Shirt</h4>
+            <div class="desc">Breathable, natural dye</div>
+            <div class="price">$79</div>
+            <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+          </div>
+        </div>
       </div>
-      <div class="product-card reveal">
-        <div class="image"><span class="product-icon"><i class="fas fa-shoe-prints"></i></span></div>
-        <h4>Leather Sneakers</h4>
-        <div class="desc">Handcrafted, full-grain leather</div>
-        <div class="price">$129</div>
-        <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
-      </div>
-      <div class="product-card reveal">
-        <div class="image"><span class="product-icon"><i class="fas fa-watch"></i></span></div>
-        <h4>Minimal Watch</h4>
-        <div class="desc">Japanese movement, stainless steel</div>
-        <div class="price">$199</div>
-        <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
-      </div>
-      <div class="product-card reveal">
-        <div class="image"><span class="product-icon"><i class="fas fa-glasses"></i></span></div>
-        <h4>Sun Glasses</h4>
-        <div class="desc">Polarized, UV protection</div>
-        <div class="price">$89</div>
-        <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+      <div style="display: flex; gap: 0.8rem; justify-content: center; margin-top: 2rem;">
+        <button type="button" class="mm-slider__btn" data-mm-carousel-prev aria-label="Previous products">Prev</button>
+        <button type="button" class="mm-slider__btn" data-mm-carousel-next aria-label="Next products">Next</button>
       </div>
     </div>
   </section>

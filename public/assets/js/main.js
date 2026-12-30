@@ -33,6 +33,17 @@
 
     // Provide global access so other interactions can pause/resume scroll
     window.tektrendLenis = lenis;
+
+    // Keep Lenis in sync after any native hash jump (menu links, header links,
+    // page load with #hash). Otherwise the wheel can stop working.
+    window.syncTektLenis = function () {
+      lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+    };
+    window.addEventListener('hashchange', function () {
+      requestAnimationFrame(window.syncTektLenis);
+      window.setTimeout(window.syncTektLenis, 120);
+    });
+    if (location.hash) requestAnimationFrame(window.syncTektLenis);
   }
 
   // ==========================================================================
@@ -372,11 +383,30 @@
 
     // Close menu when clicking any overlay link
     navOverlay.querySelectorAll('.akar-nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
+      link.addEventListener('click', (e) => {
         navOverlay.classList.remove('--open');
         burgerBtn.classList.remove('--open');
         document.body.style.overflow = '';
         if (lenis) lenis.start();
+
+        // Same-page hash link: the browser jumps to the section, then we put
+        // Lenis on the new scroll position. Without this, Lenis stays at the
+        // old position and the wheel stops working.
+        const href = link.getAttribute('href') || '';
+        let samePageHash = false;
+        try {
+          const url = new URL(href, location.href);
+          samePageHash = url.origin === location.origin &&
+              url.pathname === location.pathname &&
+              url.search === location.search &&
+              url.hash.length > 1;
+        } catch (err) { /* ignore invalid URL */ }
+
+        if (samePageHash && window.syncTektLenis) {
+          requestAnimationFrame(window.syncTektLenis);
+          window.setTimeout(window.syncTektLenis, 120);
+          window.setTimeout(window.syncTektLenis, 400);
+        }
       });
     });
 

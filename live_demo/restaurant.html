@@ -514,8 +514,8 @@
   </style>
   <!-- MM Motion Engine — award-style scroll & hover motion -->
   <script>window.MM_OPTIONS = { accent: '#b48a7a' };</script>
-  <link rel="stylesheet" href="enhance.css">
-  <script src="enhance.js"></script>
+  <link rel="stylesheet" href="enhance.css?v=3">
+  <script src="enhance.js?v=3"></script>
 </head>
 <body>
 
@@ -555,7 +555,7 @@
   <div class="mm-strip mm-marquee" data-mm-duration="26"><span>Seasonal Menu<i>✦</i>Wine Pairing<i>✦</i>Chef's Table<i>✦</i>Degustation<i>✦</i></span></div>
 
   <!-- Story -->
-  <section class="story">
+  <section class="story" data-mm-section-counter data-mm-section-name="Story">
     <div class="story-image reveal-left"></div>
     <div class="story-content reveal-right">
       <span class="sub"><i class="fas fa-leaf"></i> Our Story</span>
@@ -567,32 +567,32 @@
   </section>
 
   <!-- Menu -->
-  <section class="menu-section">
+  <section class="menu-section" data-mm-section-counter data-mm-section-name="Menu">
     <div class="section-header reveal">
       <span class="sub"><i class="fas fa-book-open"></i> Seasonal Selection</span>
       <h2>Our <span>Menu</span></h2>
       <p>Fresh, locally sourced ingredients transformed into unforgettable dishes.</p>
     </div>
-    <div class="menu-grid">
-      <div class="menu-card reveal">
+    <div class="menu-grid" data-mm-reveal>
+      <div class="menu-card" data-mm-tilt data-mm-tilt-max="7">
         <div class="icon"><i class="fas fa-fish"></i></div>
         <h4>Seared Salmon</h4>
         <div class="desc">With citrus beurre blanc, asparagus, and herb oil.</div>
         <div class="price">$38</div>
       </div>
-      <div class="menu-card reveal">
+      <div class="menu-card" data-mm-tilt data-mm-tilt-max="7">
         <div class="icon"><i class="fas fa-drumstick-bite"></i></div>
         <h4>Wagyu Steak</h4>
         <div class="desc">A5 Wagyu, truffle mash, grilled vegetables, red wine jus.</div>
         <div class="price">$62</div>
       </div>
-      <div class="menu-card reveal">
+      <div class="menu-card" data-mm-tilt data-mm-tilt-max="7">
         <div class="icon"><i class="fas fa-leaf"></i></div>
         <h4>Garden Risotto</h4>
         <div class="desc">Creamy Arborio rice, wild mushrooms, parmesan, truffle oil.</div>
         <div class="price">$32</div>
       </div>
-      <div class="menu-card reveal">
+      <div class="menu-card" data-mm-tilt data-mm-tilt-max="7">
         <div class="icon"><i class="fas fa-cake"></i></div>
         <h4>Chocolate Fondant</h4>
         <div class="desc">Dark chocolate, salted caramel, vanilla bean ice cream.</div>
@@ -602,25 +602,44 @@
   </section>
 
   <!-- Gallery -->
-  <section class="gallery">
+  <section class="gallery" data-mm-section-counter data-mm-section-name="Gallery">
     <div class="section-header reveal">
       <span class="sub"><i class="fas fa-images"></i> Ambiance</span>
       <h2>In the <span>heart</span> of the city</h2>
     </div>
     <div class="gallery-grid">
-      <div class="gallery-item reveal-scale"></div>
-      <div class="gallery-item reveal-scale"></div>
-      <div class="gallery-item reveal-scale"></div>
-      <div class="gallery-item reveal-scale"></div>
+      <div class="gallery-item" data-mm-mask></div>
+      <div class="gallery-item" data-mm-mask></div>
+      <div class="gallery-item" data-mm-mask></div>
+      <div class="gallery-item" data-mm-mask></div>
     </div>
   </section>
 
-  <!-- Testimonial -->
-  <section class="testimonial">
-    <blockquote class="reveal">
-      An extraordinary dining experience. The flavors, the atmosphere, the service — everything was impeccable.
-    </blockquote>
-    <div class="author">— <strong>Sophie Laurent</strong> · Food Critic, Paris Eats</div>
+  <!-- Testimonials slider -->
+  <section class="testimonial" data-mm-section-counter data-mm-section-name="Reviews">
+    <div data-mm-slider data-mm-autoplay="5600" style="max-width: 900px; margin: 0 auto;">
+      <div class="mm-slider__viewport">
+        <div class="mm-slider__track" data-mm-slider-track>
+          <div class="mm-slider__slide">
+            <blockquote>An extraordinary dining experience. The flavors, the atmosphere, the service — everything was impeccable.</blockquote>
+            <div class="author">— <strong>Sophie Laurent</strong> · Food Critic, Paris Eats</div>
+          </div>
+          <div class="mm-slider__slide">
+            <blockquote>The tasting menu tells a story from the first bite to the last. The wine pairing was spot on.</blockquote>
+            <div class="author">— <strong>Marcus Reid</strong> · Guest, London</div>
+          </div>
+          <div class="mm-slider__slide">
+            <blockquote>Warm, calm, and full of care. We came for an anniversary dinner and left planning the next visit.</blockquote>
+            <div class="author">— <strong>Chiamaka Obi</strong> · Guest, Lagos</div>
+          </div>
+        </div>
+      </div>
+      <div class="mm-slider__controls">
+        <button type="button" data-mm-slider-prev aria-label="Previous review">Prev</button>
+        <div data-mm-slider-dots></div>
+        <button type="button" data-mm-slider-next aria-label="Next review">Next</button>
+      </div>
+    </div>
   </section>
 
   <!-- Footer -->

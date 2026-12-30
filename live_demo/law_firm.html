@@ -598,8 +598,8 @@
   </style>
   <!-- MM Motion Engine — award-style scroll & hover motion -->
   <script>window.MM_OPTIONS = { accent: '#b8943c' };</script>
-  <link rel="stylesheet" href="enhance.css">
-  <script src="enhance.js"></script>
+  <link rel="stylesheet" href="enhance.css?v=3">
+  <script src="enhance.js?v=3"></script>
 </head>
 <body>
 
@@ -654,39 +654,39 @@
   <div class="mm-strip mm-marquee" data-mm-duration="26"><span>Corporate Law<i>✦</i>Litigation<i>✦</i>IP &amp; Contracts<i>✦</i>Arbitration<i>✦</i></span></div>
 
   <!-- Practice Areas -->
-  <section class="practice-areas">
+  <section class="practice-areas" data-mm-section-counter data-mm-section-name="Practice">
     <div class="section-header reveal">
       <span class="sub"><i class="fas fa-star"></i> Expertise</span>
       <h2>Practice <span>Areas</span></h2>
       <p>Comprehensive legal services tailored to your needs with precision and care.</p>
     </div>
     <div class="areas-grid">
-      <div class="area-card reveal">
+      <div class="area-card reveal" data-mm-tilt data-mm-tilt-max="6">
         <div class="icon"><i class="fas fa-gavel"></i></div>
         <h4>Criminal Defense</h4>
         <p>Aggressive representation for state and federal criminal charges.</p>
       </div>
-      <div class="area-card reveal">
+      <div class="area-card reveal" data-mm-tilt data-mm-tilt-max="6">
         <div class="icon"><i class="fas fa-handshake"></i></div>
         <h4>Corporate Law</h4>
         <p>Business formation, contracts, mergers, and compliance.</p>
       </div>
-      <div class="area-card reveal">
+      <div class="area-card reveal" data-mm-tilt data-mm-tilt-max="6">
         <div class="icon"><i class="fas fa-family"></i></div>
         <h4>Family Law</h4>
         <p>Divorce, custody, child support, and mediation services.</p>
       </div>
-      <div class="area-card reveal">
+      <div class="area-card reveal" data-mm-tilt data-mm-tilt-max="6">
         <div class="icon"><i class="fas fa-file-contract"></i></div>
         <h4>Real Estate</h4>
         <p>Property transactions, leases, disputes, and zoning matters.</p>
       </div>
-      <div class="area-card reveal">
+      <div class="area-card reveal" data-mm-tilt data-mm-tilt-max="6">
         <div class="icon"><i class="fas fa-user-injured"></i></div>
         <h4>Personal Injury</h4>
         <p>Compensation for accidents, negligence, and wrongful death.</p>
       </div>
-      <div class="area-card reveal">
+      <div class="area-card reveal" data-mm-tilt data-mm-tilt-max="6">
         <div class="icon"><i class="fas fa-balance-scale"></i></div>
         <h4>Civil Litigation</h4>
         <p>Complex commercial and civil disputes resolved efficiently.</p>
@@ -695,7 +695,7 @@
   </section>
 
   <!-- Attorneys -->
-  <section class="attorneys">
+  <section class="attorneys" data-mm-section-counter data-mm-section-name="Team">
     <div class="section-header reveal">
       <span class="sub"><i class="fas fa-user-tie"></i> Team</span>
       <h2>Our <span>Attorneys</span></h2>
@@ -729,8 +729,35 @@
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section class="practice-areas" id="faq" data-mm-section-counter data-mm-section-name="FAQ">
+    <div class="section-header reveal">
+      <span class="sub"><i class="fas fa-comments"></i> FAQ</span>
+      <h2>Common <span>Questions</span></h2>
+      <p>Clear answers before you book a first consultation.</p>
+    </div>
+    <div data-mm-faq data-mm-single style="max-width: 860px; margin: 0 auto;">
+      <div class="mm-faq__item is-open">
+        <button class="mm-faq__q" type="button">How does the first consultation work?</button>
+        <div class="mm-faq__a"><div><p>We listen to your situation, review your documents, and explain your options in plain language. You leave with a clear next step, not a sales pitch.</p></div></div>
+      </div>
+      <div class="mm-faq__item">
+        <button class="mm-faq__q" type="button">What documents should I bring?</button>
+        <div class="mm-faq__a"><div><p>Bring any contracts, letters, notices, or court papers linked to your case. A short timeline of events also helps.</p></div></div>
+      </div>
+      <div class="mm-faq__item">
+        <button class="mm-faq__q" type="button">How are legal fees calculated?</button>
+        <div class="mm-faq__a"><div><p>Fees depend on the type and size of the matter. We give a written estimate before any work starts.</p></div></div>
+      </div>
+      <div class="mm-faq__item">
+        <button class="mm-faq__q" type="button">Can you help with a matter outside the listed areas?</button>
+        <div class="mm-faq__a"><div><p>Yes. We work with a trusted network of specialists and can refer you to the right lawyer when needed.</p></div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Testimonial -->
-  <section class="testimonial">
+  <section class="testimonial" data-mm-section-counter data-mm-section-name="Clients">
     <blockquote class="reveal">
       Sterling &amp; Associates represented me with exceptional professionalism and achieved a far better outcome than I ever expected.
     </blockquote>

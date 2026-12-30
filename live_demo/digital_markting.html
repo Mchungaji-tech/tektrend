@@ -523,8 +523,8 @@
   </style>
   <!-- MM Motion Engine — award-style scroll & hover motion -->
   <script>window.MM_OPTIONS = { accent: '#2a9d8f' };</script>
-  <link rel="stylesheet" href="enhance.css">
-  <script src="enhance.js"></script>
+  <link rel="stylesheet" href="enhance.css?v=3">
+  <script src="enhance.js?v=3"></script>
 </head>
 <body>
 
@@ -560,7 +560,7 @@
     </div>
 
     <div class="hero-image">
-      <div class="image-placeholder reveal-scale">
+      <div class="image-placeholder" data-mm-mask>
         <div class="grid-overlay"></div>
         <i class="fas fa-chart-simple big-icon"></i>
         <div class="badge-float top-right">
@@ -578,29 +578,29 @@
   <div class="mm-strip mm-marquee" data-mm-duration="24"><span>SEO<i>✦</i>Paid Media<i>✦</i>Lifecycle Email<i>✦</i>CRO<i>✦</i>Analytics<i>✦</i></span></div>
 
   <!-- Services -->
-  <section class="services">
+  <section class="services" data-mm-section-counter data-mm-section-name="Services">
     <div class="section-header reveal">
       <span class="sub"><i class="fas fa-star"></i> What We Do</span>
       <h2>Full‑service <span>marketing</span></h2>
       <p>From strategy to execution — we deliver results across every channel.</p>
     </div>
-    <div class="services-grid">
-      <div class="service-card reveal">
+    <div class="services-grid" data-mm-reveal>
+      <div class="service-card" data-mm-tilt data-mm-tilt-max="7">
         <div class="icon"><i class="fas fa-google"></i></div>
         <h4>Search Engine Optimization</h4>
         <p>Organic growth strategies that drive traffic and conversions.</p>
       </div>
-      <div class="service-card reveal">
+      <div class="service-card" data-mm-tilt data-mm-tilt-max="7">
         <div class="icon"><i class="fas fa-ad"></i></div>
         <h4>Paid Advertising</h4>
         <p>PPC, social ads, and retargeting campaigns with measurable ROI.</p>
       </div>
-      <div class="service-card reveal">
+      <div class="service-card" data-mm-tilt data-mm-tilt-max="7">
         <div class="icon"><i class="fas fa-envelope"></i></div>
         <h4>Email Marketing</h4>
         <p>Nurture campaigns that convert leads into loyal customers.</p>
       </div>
-      <div class="service-card reveal">
+      <div class="service-card" data-mm-tilt data-mm-tilt-max="7">
         <div class="icon"><i class="fas fa-chart-bar"></i></div>
         <h4>Analytics &amp; Insights</h4>
         <p>Data‑driven decisions with real‑time dashboards and reporting.</p>
@@ -609,7 +609,7 @@
   </section>
 
   <!-- Results -->
-  <section class="results">
+  <section class="results" data-mm-section-counter data-mm-section-name="Results">
     <div class="results-grid">
       <div class="result-item reveal-scale">
         <div class="number">$12M+</div>
@@ -630,12 +630,31 @@
     </div>
   </section>
 
-  <!-- Testimonial -->
-  <section class="testimonial">
-    <blockquote class="reveal">
-      Nexus Digital transformed our online presence. Within 3 months, our leads tripled and our cost per acquisition dropped by 40%.
-    </blockquote>
-    <div class="author">— <strong>James Miller</strong> · CEO, TechFlow Solutions</div>
+  <!-- Testimonials slider -->
+  <section class="testimonial" data-mm-section-counter data-mm-section-name="Testimonials">
+    <div data-mm-slider data-mm-autoplay="5500" style="max-width: 900px; margin: 0 auto;">
+      <div class="mm-slider__viewport">
+        <div class="mm-slider__track" data-mm-slider-track>
+          <div class="mm-slider__slide">
+            <blockquote>Nexus Digital transformed our online presence. Within 3 months, our leads tripled and our cost per acquisition dropped by 40%.</blockquote>
+            <div class="author">— <strong>James Miller</strong> · CEO, TechFlow Solutions</div>
+          </div>
+          <div class="mm-slider__slide">
+            <blockquote>They report on what matters. Every campaign comes with clear numbers, clear next steps, and no vanity metrics.</blockquote>
+            <div class="author">— <strong>Amina Yusuf</strong> · Founder, Sana Skincare</div>
+          </div>
+          <div class="mm-slider__slide">
+            <blockquote>We doubled qualified demo bookings in one quarter. The team feels like an extension of our own marketing desk.</blockquote>
+            <div class="author">— <strong>Daniel Osei</strong> · Head of Growth, Kobo Logistics</div>
+          </div>
+        </div>
+      </div>
+      <div class="mm-slider__controls">
+        <button type="button" data-mm-slider-prev aria-label="Previous testimonial">Prev</button>
+        <div data-mm-slider-dots></div>
+        <button type="button" data-mm-slider-next aria-label="Next testimonial">Next</button>
+      </div>
+    </div>
   </section>
 
   <!-- Footer -->
