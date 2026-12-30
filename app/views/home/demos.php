@@ -860,6 +860,7 @@ $canonicalUrl = url('/live-demos');
 
       <form action="<?= eurl('/live-demos/request') ?>" method="POST">
         <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
+        <?= BotChallenge::field('request') ?>
         <input type="hidden" name="action_type" value="request_system">
 
         <div class="akar-form-group">
@@ -915,6 +916,7 @@ $canonicalUrl = url('/live-demos');
 
       <form action="<?= eurl('/checkout/initiate') ?>" method="POST" id="demoPaystackForm">
         <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
+        <?= BotChallenge::field('checkout') ?>
         <input type="hidden" name="item_type" value="portfolio_demo">
         <input type="hidden" name="item_id" id="buyModalItemIdInput" value="">
         <input type="hidden" name="item_title" id="buyModalItemTitleInput" value="">
@@ -1046,5 +1048,6 @@ $canonicalUrl = url('/live-demos');
 
   <!-- Platform Engine JS -->
   <script src="<?= eurl('/assets/js/main.js?v=' . @filemtime(BASE_PATH . '/assets/js/main.js')) ?>"></script>
+  <script src="<?= eurl('/assets/js/bot-challenge.js?v=' . @filemtime(BASE_PATH . '/assets/js/bot-challenge.js')) ?>"></script>
 </body>
 </html>

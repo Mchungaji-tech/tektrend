@@ -51,6 +51,12 @@ class CheckoutController extends Controller {
     public function initiate() {
         $this->verifyCsrf();
 
+        $botError = BotChallenge::verify('checkout');
+        if ($botError !== null) {
+            $this->respondError($botError, 429);
+            return;
+        }
+
         $name = trim($_POST['name'] ?? '');
         $email = strtolower(trim($_POST['email'] ?? ''));
         $phone = trim($_POST['phone'] ?? '');
@@ -162,6 +168,7 @@ class CheckoutController extends Controller {
             $response = $this->curlPost('https://api.paystack.co/transaction/initialize', $payload, $secretKey);
 
             if (!empty($response['status']) && !empty($response['data']['authorization_url'])) {
+                BotChallenge::consume();
                 if ($this->isAjax()) {
                     $this->json([
                         'success'           => true,
@@ -186,6 +193,7 @@ class CheckoutController extends Controller {
 
         // --- Demo / Sandbox Fallback (when PAYSTACK_SECRET_KEY is empty in local dev) ---
         // Allows testing the complete end-to-end checkout flow without live credentials
+        BotChallenge::consume();
         if ($this->isAjax()) {
             $this->json([
                 'success'           => true,
@@ -448,22 +456,33 @@ class CheckoutController extends Controller {
             exit('Could not prepare archive for download.');
         }
 
-        // Add commercial license certificate
+        // Add full ownership license certificate with a unique licence ID for this purchase
+        $licenseId = 'TT-' . strtoupper(substr(hash('sha256', $order['paystack_reference'] . '|' . $order['id'] . '|' . $order['customer_email']), 0, 12));
         $licenseTxt = "====================================================================\n" .
-                      " TEKTREND SOFTWARES · COMMERCIAL SOFTWARE LICENSE CERTIFICATE\n" .
+                      " TEKTREND SOFTWARES · FULL OWNERSHIP SOFTWARE LICENCE\n" .
+                      " (Copyright Assignment on Full Payment)\n" .
                       "====================================================================\n\n" .
+                      "Licence ID:      " . $licenseId . "\n" .
                       "Issued To:       " . $order['customer_name'] . "\n" .
                       "Email:           " . $order['customer_email'] . "\n" .
                       "Product:         " . $order['item_title'] . "\n" .
                       "Transaction Ref: " . $order['paystack_reference'] . "\n" .
                       "Amount Paid:     " . $order['currency'] . " " . number_format($order['amount'], 2) . "\n" .
                       "Date Issued:     " . ($order['paid_at'] ?: date('Y-m-d H:i:s')) . "\n\n" .
-                      "LICENSE TERMS:\n" .
-                      "1. Grants the licensee a perpetual, worldwide commercial license to deploy,\n" .
-                      "   customize, and operate this source code for unlimited client projects.\n" .
-                      "2. Includes clean MVC structure, HTML5/CSS3 assets, and full database schemas.\n" .
-                      "3. Source code verified and authenticated by Tektrend Softwares Eldoret, Kenya.\n" .
-                      "   Support & Engineering Inquiries: tektrend.softwares@gmail.com\n" .
+                      "LICENCE TERMS:\n" .
+                      "1. On full payment, Tektrend Softwares assigns to the Buyer the copyright\n" .
+                      "   and full ownership of this copy of the source code.\n" .
+                      "2. The Buyer may use, modify, deploy, and sell products built from this\n" .
+                      "   code, for unlimited projects, with no time limit.\n" .
+                      "3. The Buyer may not resell, redistribute, publish, or share the source\n" .
+                      "   code itself as a template, starter kit, or codebase.\n" .
+                      "4. This copy carries a unique Licence ID tied to this purchase.\n" .
+                      "   Keep it together with the source files.\n" .
+                      "5. Support and updates are not included unless agreed separately.\n" .
+                      "   The code is provided \"as is\", without warranty. Tektrend Softwares\n" .
+                      "   is not liable for any loss from its use.\n" .
+                      "6. Issued by Tektrend Softwares, Eldoret, Kenya.\n" .
+                      "   Contact: tektrend.softwares@gmail.com\n" .
                       "====================================================================\n";
         $zip->addFromString('LICENSE.txt', $licenseTxt);
 

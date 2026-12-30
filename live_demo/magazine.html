@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verve · Modern Blog & Magazine</title>
+  <title>Verve · Modern Blog &amp; Magazine</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * {
       margin: 0;
@@ -13,270 +15,557 @@
       box-sizing: border-box;
     }
 
+    /* Dark is the default mode for this page. */
+    :root {
+      --bg: #0f0d0a;
+      --bg-alt: #15120e;
+      --fg: #f4eee3;
+      --muted: rgba(244, 238, 227, 0.76);
+      --muted-soft: rgba(244, 238, 227, 0.62);
+      --muted-faint: rgba(244, 238, 227, 0.58);
+      --border: rgba(244, 238, 227, 0.1);
+      --border-soft: rgba(244, 238, 227, 0.06);
+      --nav-bg: rgba(15, 13, 10, 0.82);
+      --card: rgba(244, 238, 227, 0.04);
+      --accent: #e0a33a;
+      --accent-strong: #f0b955;
+      --accent-tint: rgba(224, 163, 58, 0.14);
+      --accent-tint-strong: rgba(224, 163, 58, 0.22);
+      --on-accent: #17110a;
+      --cta-bg: #211709;
+      --hero-overlay: rgba(15, 13, 10, 0.42);
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+    html.light {
+      --bg: #fbf7ef;
+      --bg-alt: #f4eee1;
+      --fg: #1e1811;
+      --muted: rgba(30, 24, 17, 0.76);
+      --muted-soft: rgba(30, 24, 17, 0.68);
+      --muted-faint: rgba(30, 24, 17, 0.66);
+      --border: rgba(30, 24, 17, 0.14);
+      --border-soft: rgba(30, 24, 17, 0.08);
+      --nav-bg: rgba(251, 247, 239, 0.86);
+      --card: rgba(30, 24, 17, 0.03);
+      --accent: #8f5a12;
+      --accent-strong: #744709;
+      --accent-tint: rgba(176, 114, 27, 0.12);
+      --accent-tint-strong: rgba(176, 114, 27, 0.2);
+      --on-accent: #fffaf1;
+      --cta-bg: #f1e4cc;
+      --hero-overlay: rgba(251, 247, 239, 0.38);
+      --shadow: rgba(60, 42, 18, 0.14);
+    }
+
     body {
       font-family: 'Inter', sans-serif;
-      overflow: hidden;
-      height: 100vh;
-      width: 100vw;
-      background: #0a0a0a;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', serif;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(1200px, calc(100% - 3rem));
+      margin: 0 auto;
     }
 
-    /* --- Full Page Background Image --- */
-    .hero {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100vw;
-      height: 100vh;
-      background: url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 0;
-    }
-
-    /* --- Overlay for readability --- */
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(10, 10, 10, 0.35);
-      z-index: 1;
-      backdrop-filter: blur(2px);
-    }
-
-    /* --- Navigation (transparent, floating) --- */
+    /* --- Navigation --- */
     .navbar {
-      position: fixed;
+      position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
-      padding: 1.5rem 4rem;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .navbar-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 100;
-      background: rgba(10, 10, 10, 0.5);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      gap: 1rem;
+      padding: 1.1rem 0;
     }
-
     .logo {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Fraunces', serif;
       font-size: 1.6rem;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -0.5px;
+      font-weight: 900;
+      color: var(--fg);
+      letter-spacing: -0.02em;
     }
     .logo span {
       font-weight: 300;
-      color: rgba(255, 255, 255, 0.3);
+      color: var(--muted-faint);
+      font-style: italic;
     }
-
     .nav-links {
       display: flex;
-      gap: 2.5rem;
+      gap: 2rem;
       list-style: none;
       align-items: center;
+      flex-wrap: wrap;
     }
     .nav-links a {
-      color: rgba(255, 255, 255, 0.6);
+      color: var(--muted);
       text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      transition: 0.3s;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      transition: color 0.3s;
       text-transform: uppercase;
     }
-    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover { color: var(--accent); }
 
     .nav-cta {
-      background: #fff;
-      color: #0a0a0a !important;
-      padding: 0.5rem 2rem;
+      background: var(--accent);
+      color: var(--on-accent) !important;
+      padding: 0.5rem 1.6rem;
       border-radius: 60px;
-      transition: 0.3s;
-      text-transform: uppercase;
+      transition: background 0.3s, transform 0.3s;
       font-size: 0.7rem !important;
-      letter-spacing: 1px !important;
+      letter-spacing: 0.1em !important;
       font-weight: 700 !important;
     }
     .nav-cta:hover {
-      background: rgba(255, 255, 255, 0.85);
+      background: var(--accent-strong);
       transform: scale(1.02);
     }
 
-    /* --- Hero Content (centered) --- */
-    .hero-content {
+    .theme-toggle {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: color 0.3s, border-color 0.3s;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* --- Masthead hero --- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
+      opacity: 0.34;
+      z-index: 0;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--hero-overlay), var(--bg) 92%);
+      z-index: 1;
+    }
+    .hero-inner {
       position: relative;
       z-index: 2;
-      text-align: center;
-      max-width: 800px;
-      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: end;
+      padding: 4.5rem 0 3.5rem;
     }
-
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted-soft);
+      font-size: 0.78rem;
+      margin-bottom: 2.4rem;
+      transition: color 0.3s;
+    }
+    .back-link:hover { color: var(--accent); }
     .hero-tag {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 0.3rem 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--accent-tint);
+      border: 1px solid var(--accent-tint-strong);
+      padding: 0.3rem 1.1rem;
       border-radius: 60px;
-      font-size: 0.65rem;
-      letter-spacing: 2px;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.5);
+      color: var(--accent-strong);
       margin-bottom: 1.5rem;
-      backdrop-filter: blur(4px);
+      font-weight: 600;
     }
-
     .hero-content h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3.5rem, 10vw, 6.5rem);
+      font-size: clamp(3rem, 7.5vw, 5.6rem);
       font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      color: #fff;
-      text-shadow: 0 4px 40px rgba(0, 0, 0, 0.15);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+      max-width: 13ch;
     }
-
     .hero-content h1 .highlight {
       font-style: italic;
       font-weight: 400;
-      color: rgba(255, 255, 255, 0.7);
+      color: var(--accent);
     }
-
-    .hero-content p {
-      font-size: 1.15rem;
-      color: rgba(255, 255, 255, 0.6);
-      line-height: 1.8;
-      max-width: 500px;
-      margin: 1.5rem auto 2.5rem;
-      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    .hero-content > p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 46ch;
+      margin: 1.4rem 0 2rem;
       font-weight: 300;
     }
-
     .hero-buttons {
       display: flex;
-      gap: 1rem;
-      justify-content: center;
+      gap: 0.9rem;
       flex-wrap: wrap;
     }
-
     .btn-primary {
-      background: #fff;
-      color: #0a0a0a;
-      padding: 0.9rem 2.8rem;
+      background: var(--accent);
+      color: var(--on-accent);
+      padding: 0.85rem 2.2rem;
       border-radius: 60px;
-      text-decoration: none;
       font-weight: 700;
-      font-size: 0.85rem;
-      transition: 0.3s;
+      font-size: 0.8rem;
+      transition: background 0.3s, transform 0.3s;
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      border: none;
-      cursor: pointer;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
     .btn-primary:hover {
       transform: scale(1.02);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--accent-strong);
     }
-
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #fff;
-      padding: 0.9rem 2.8rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      padding: 0.85rem 2.2rem;
       border-radius: 60px;
-      text-decoration: none;
       font-weight: 600;
-      font-size: 0.85rem;
-      transition: 0.3s;
-      backdrop-filter: blur(4px);
+      font-size: 0.8rem;
+      transition: border-color 0.3s, background 0.3s;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.06em;
     }
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.15);
+      background: var(--accent-tint);
+      border-color: var(--accent-tint-strong);
     }
 
-    /* --- Small info bar at bottom --- */
     .hero-info {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      gap: 3rem;
-      z-index: 2;
-      flex-wrap: wrap;
-      padding: 0 2rem;
+      display: grid;
+      gap: 0.9rem;
+      align-self: end;
+      padding-bottom: 0.4rem;
     }
-    .hero-info .info-item {
-      color: rgba(255, 255, 255, 0.3);
-      font-size: 0.75rem;
-      letter-spacing: 0.5px;
+    .info-item {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.8rem;
+      padding: 0.85rem 1rem;
+      border-left: 2px solid var(--accent);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      border-radius: 0 10px 10px 0;
     }
-    .hero-info .info-item i {
-      color: rgba(255, 255, 255, 0.15);
+    .info-item i { color: var(--accent); }
+    .info-item strong {
+      color: var(--fg);
+      font-weight: 600;
+      display: block;
+      font-size: 0.85rem;
     }
 
-    /* --- Back Link --- */
-    .back-link {
-      position: fixed;
-      top: 5.5rem;
-      left: 4rem;
-      z-index: 101;
-      color: rgba(255, 255, 255, 0.3);
-      text-decoration: none;
-      font-size: 0.8rem;
-      transition: 0.3s;
-      display: flex;
+    /* --- Editorial lead --- */
+    .lead {
+      padding: 3.5rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2.5rem;
+    }
+    .kicker {
+      display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
     }
-    .back-link:hover { color: #fff; }
+    .kicker::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .lead-media {
+      overflow: hidden;
+      border-radius: 4px;
+      aspect-ratio: 16 / 9;
+      margin-bottom: 1.5rem;
+      background: var(--bg-alt);
+    }
+    .lead-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lead h2 {
+      font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.9rem;
+      font-weight: 900;
+    }
+    .lead-dek {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 58ch;
+      margin-bottom: 1rem;
+    }
+    .byline {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.78rem;
+      color: var(--muted-soft);
+    }
+    .byline strong { color: var(--fg); font-weight: 600; }
+    .byline .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--muted-faint);
+    }
+
+    .latest {
+      border-left: 1px solid var(--border);
+      padding-left: 2rem;
+    }
+    .latest-head {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted-soft);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .latest-head span { color: var(--accent); }
+    .latest-list { list-style: none; }
+    .latest-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border-soft);
+    }
+    .latest-item:first-child { border-top: none; padding-top: 0; }
+    .latest-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .latest-item h3 {
+      font-size: 1.02rem;
+      line-height: 1.25;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .latest-item p {
+      font-size: 0.78rem;
+      color: var(--muted-soft);
+    }
+
+    /* --- Articles multi-column grid --- */
+    .stories {
+      padding: 4rem 0;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.4rem;
+    }
+    .section-top h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .section-top p {
+      color: var(--muted);
+      max-width: 44ch;
+      font-size: 0.92rem;
+    }
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 0;
+      row-gap: 0;
+    }
+    .story {
+      padding: 0 1.8rem;
+      border-left: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      padding-bottom: 1.8rem;
+    }
+    .story:nth-child(3n + 1) {
+      border-left: none;
+      padding-left: 0;
+    }
+    .story:nth-child(-n + 3) {
+      border-top: none;
+      padding-top: 0;
+    }
+    .story:nth-child(3n) { padding-right: 0; }
+    .story-kicker {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .story h3 {
+      font-size: 1.32rem;
+      line-height: 1.16;
+      font-weight: 700;
+      margin: 0.55rem 0 0.6rem;
+      letter-spacing: -0.01em;
+    }
+    .story p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+    }
+    .story-meta {
+      font-size: 0.72rem;
+      color: var(--muted-faint);
+      letter-spacing: 0.04em;
+    }
+
+    /* --- Dispatches: flowing editorial columns --- */
+    .dispatches {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .dispatches h2 {
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+    .dispatches .sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 2rem;
+    }
+    .dispatches-cols {
+      columns: 3;
+      column-gap: 2.5rem;
+      column-rule: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .dispatches-cols p {
+      margin-bottom: 1.1rem;
+      break-inside: avoid;
+    }
+    .dispatches-cols p:first-child::first-letter {
+      font-family: 'Fraunces', serif;
+      float: left;
+      font-size: 3.6rem;
+      line-height: 0.82;
+      font-weight: 900;
+      color: var(--accent);
+      padding: 0.1rem 0.55rem 0 0;
+    }
+    .dispatches-cols strong { color: var(--fg); font-weight: 600; }
+
+    /* --- Subscribe band --- */
+    .subscribe {
+      padding: 4rem 0;
+      background: var(--cta-bg);
+    }
+    .subscribe-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding: 2.2rem 2.4rem;
+      border: 1px solid var(--accent-tint-strong);
+      border-radius: 8px;
+      background: linear-gradient(120deg, var(--accent-tint), transparent 70%);
+    }
+    .subscribe-box h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+    .subscribe-box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 48ch;
+    }
+
+    /* --- Footer --- */
     .tektrend-footer {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 120;
+      position: relative;
+      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
       flex-wrap: wrap;
-      padding: 1rem 1.4rem;
-      background: rgba(10, 10, 10, 0.76);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
-      color: rgba(255, 255, 255, 0.72);
+      padding: 1.2rem 2rem;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      color: var(--muted);
       font-size: 0.82rem;
     }
     .tektrend-footer__brand a,
     .tektrend-footer__links a {
-      color: #fff;
+      color: var(--accent);
       text-decoration: none;
     }
     .tektrend-footer__links {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.1rem;
     }
     .tektrend-footer__links a {
       display: inline-flex;
@@ -284,70 +573,235 @@
       gap: 0.45rem;
     }
     .tektrend-footer__brand a:hover,
-    .tektrend-footer__links a:hover { color: rgba(255, 255, 255, 0.82); }
+    .tektrend-footer__links a:hover { color: var(--accent-strong); }
 
     /* --- Responsive --- */
     @media (max-width: 1024px) {
-      .navbar { padding: 1rem 1.5rem; flex-wrap: wrap; gap: 0.8rem; }
-      .nav-links { gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
-      .back-link { top: 5rem; left: 1.5rem; }
-      .hero-info { gap: 1.5rem; bottom: 1.5rem; }
+      .navbar-inner { flex-wrap: wrap; gap: 0.8rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero-inner { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0 2.5rem; }
+      .hero-info { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lead-grid { grid-template-columns: 1fr; }
+      .latest { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+      .stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .story:nth-child(3n + 1) { border-left: 1px solid var(--border); padding-left: 1.8rem; }
+      .story:nth-child(3n) { padding-right: 1.8rem; }
+      .story:nth-child(2n + 1) { border-left: none; padding-left: 0; }
+      .story:nth-child(-n + 2) { border-top: none; padding-top: 0; }
+      .story:nth-child(3) { border-top: 1px solid var(--border); }
+      .dispatches-cols { columns: 2; }
     }
 
-    @media (max-width: 600px) {
-      .navbar { padding: 0.8rem 1.2rem; }
-      .nav-links a { font-size: 0.7rem; }
-      .nav-cta { padding: 0.3rem 1.2rem; font-size: 0.6rem !important; }
-      .hero-content h1 { font-size: 2.8rem; }
-      .hero-content p { font-size: 1rem; }
-      .btn-primary, .btn-secondary { padding: 0.7rem 1.8rem; font-size: 0.75rem; }
-      .back-link { top: 4.5rem; left: 1.2rem; font-size: 0.7rem; }
-      .hero-info { gap: 1rem; bottom: 1rem; }
-      .hero-info .info-item { font-size: 0.6rem; }
-      .tektrend-footer { padding: 1rem; flex-direction: column; text-align: center; }
+    @media (max-width: 680px) {
+      .wrap { width: min(1200px, calc(100% - 2rem)); }
+      .nav-links a { font-size: 0.68rem; }
+      .nav-cta { padding: 0.35rem 1.1rem; font-size: 0.62rem !important; }
+      .hero-content h1 { font-size: 2.7rem; }
+      .hero-content > p { font-size: 0.98rem; }
+      .btn-primary, .btn-secondary { padding: 0.7rem 1.6rem; font-size: 0.72rem; }
+      .hero-info { grid-template-columns: 1fr; }
+      .stories-grid { grid-template-columns: 1fr; }
+      .story,
+      .story:nth-child(3n + 1),
+      .story:nth-child(2n + 1),
+      .story:nth-child(3n) {
+        border-left: none;
+        padding-left: 0;
+        padding-right: 0;
+        border-top: 1px solid var(--border);
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+      }
+      .story:first-child { border-top: none; padding-top: 0; }
+      .dispatches-cols { columns: 1; }
+      .subscribe-box { padding: 1.6rem 1.4rem; }
+      .tektrend-footer { padding: 1.3rem; flex-direction: column; text-align: center; }
       .tektrend-footer__links { justify-content: center; }
     }
   </style>
+  <script>
+    (function(){
+      var key='magazine_theme';
+      var saved=localStorage.getItem(key);
+      var mode=saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.classList.add(mode);
+    })();
+  </script>
   <!-- MM Motion Engine — award-style scroll & hover motion -->
-  <script>window.MM_OPTIONS = { accent: '#f5f5f5', smooth: false };</script>
+  <script>window.MM_OPTIONS = { accent: '#e0a33a', smooth: false };</script>
   <link rel="stylesheet" href="enhance.css?v=3">
   <script src="enhance.js?v=3"></script>
 </head>
 <body>
 
-  <!-- Full Page Background Image -->
-  <section class="hero">
-    <!-- Navigation -->
-    <nav class="navbar">
-      <div class="logo">Verve <span>Magazine</span></div>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="wrap navbar-inner">
+      <a class="logo" href="../live_demo.html">Verve <span>Magazine</span></a>
       <ul class="nav-links">
-        <li><a href="#">Culture</a></li>
-        <li><a href="#">Design</a></li>
-        <li><a href="#">Tech</a></li>
-        <li><a href="#">Lifestyle</a></li>
-        <li><a href="#" class="nav-cta">Subscribe</a></li>
+        <li><a href="#stories">Culture</a></li>
+        <li><a href="#stories">Design</a></li>
+        <li><a href="#stories">Tech</a></li>
+        <li><a href="#dispatches">Lifestyle</a></li>
+        <li><a href="#subscribe" class="nav-cta">Subscribe</a></li>
       </ul>
-    </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode"><i class="fas fa-sun"></i></button>
+    </div>
+  </nav>
 
-    <!-- Back to Portfolio -->
-    <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back</a>
-
-    <!-- Centered Content -->
-    <div class="hero-content">
-      <span class="hero-tag"><i class="fas fa-newspaper"></i> Published Daily</span>
-      <h1>Stories that <span class="highlight">matter</span></h1>
-      <p>Deep dives into culture, design, technology, and the ideas shaping our world.</p>
-      <div class="hero-buttons">
-        <a href="#" class="btn-primary"><i class="fas fa-book-open"></i> Start Reading</a>
-        <a href="#" class="btn-secondary">Explore Topics</a>
+  <!-- Masthead -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-content">
+        <a href="../live_demo.html" class="back-link"><i class="fas fa-arrow-left"></i> Back</a>
+        <span class="hero-tag"><i class="fas fa-newspaper"></i> Issue 42 · Published Daily</span>
+        <h1>Stories that <span class="highlight">matter</span></h1>
+        <p>Deep dives into culture, design, technology, and the ideas shaping our world.</p>
+        <div class="hero-buttons">
+          <a href="#stories" class="btn-primary"><i class="fas fa-book-open"></i> Start Reading</a>
+          <a href="#dispatches" class="btn-secondary">Explore Topics</a>
+        </div>
+      </div>
+      <div class="hero-info">
+        <div class="info-item"><i class="fas fa-clock"></i><span><strong>Daily editions</strong>New stories every morning</span></div>
+        <div class="info-item"><i class="fas fa-globe"></i><span><strong>120+ countries</strong>Readers around the world</span></div>
+        <div class="info-item"><i class="fas fa-pen-fancy"></i><span><strong>200+ contributors</strong>Writers, critics and makers</span></div>
       </div>
     </div>
+  </header>
 
-    <!-- Bottom Info -->
-    <div class="hero-info">
-      <span class="info-item"><i class="fas fa-clock"></i> Daily editions</span>
-      <span class="info-item"><i class="fas fa-globe"></i> 120+ countries</span>
-      <span class="info-item"><i class="fas fa-pen-fancy"></i> 200+ contributors</span>
+  <!-- Lead story -->
+  <section class="lead" id="lead">
+    <div class="wrap lead-grid">
+      <article data-mm-reveal>
+        <span class="kicker">Cover Story</span>
+        <div class="lead-media" data-mm-mask>
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=1600&auto=format&fit=crop" alt="Writing desk with notebook and coffee" />
+        </div>
+        <h2>The quiet return of print thinking</h2>
+        <p class="lead-dek">Slow layouts, long reads and honest typography are back. A new wave of independent magazines shows how a page can still hold attention without a single pop-up.</p>
+        <div class="byline">
+          <strong>Amara Njoroge</strong>
+          <span class="dot"></span>
+          <span>6 min read</span>
+          <span class="dot"></span>
+          <span>Design</span>
+        </div>
+      </article>
+      <aside class="latest" data-mm-reveal="right">
+        <div class="latest-head">Latest Stories <span>→</span></div>
+        <ul class="latest-list">
+          <li class="latest-item">
+            <span class="latest-num">01</span>
+            <div>
+              <h3>Why small studios win on craft</h3>
+              <p>Culture · 5 min read</p>
+            </div>
+          </li>
+          <li class="latest-item">
+            <span class="latest-num">02</span>
+            <div>
+              <h3>The new rules of everyday type</h3>
+              <p>Design · 4 min read</p>
+            </div>
+          </li>
+          <li class="latest-item">
+            <span class="latest-num">03</span>
+            <div>
+              <h3>AI tools that respect the reader</h3>
+              <p>Tech · 7 min read</p>
+            </div>
+          </li>
+          <li class="latest-item">
+            <span class="latest-num">04</span>
+            <div>
+              <h3>A slower morning, by design</h3>
+              <p>Lifestyle · 3 min read</p>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Stories grid -->
+  <section class="stories" id="stories">
+    <div class="wrap">
+      <div class="section-top" data-mm-reveal>
+        <div>
+          <span class="kicker">This Week</span>
+          <h2>Fresh from the desk</h2>
+        </div>
+        <p>Six new pieces from our contributors across culture, design and technology.</p>
+      </div>
+      <div class="stories-grid" data-mm-reveal data-mm-stagger>
+        <article class="story">
+          <span class="story-kicker">Culture</span>
+          <h3>Why small studios win on craft</h3>
+          <p>Independent teams are trading scale for detail, and readers notice the difference.</p>
+          <div class="story-meta">Amara Njoroge · 5 min read</div>
+        </article>
+        <article class="story">
+          <span class="story-kicker">Design</span>
+          <h3>The new rules of everyday type</h3>
+          <p>How a younger generation of designers mixes serif headlines with plain, useful text.</p>
+          <div class="story-meta">Liam Otieno · 4 min read</div>
+        </article>
+        <article class="story">
+          <span class="story-kicker">Tech</span>
+          <h3>AI tools that respect the reader</h3>
+          <p>A look at writing tools that help without filling the page with noise.</p>
+          <div class="story-meta">Sofia Mwangi · 7 min read</div>
+        </article>
+        <article class="story">
+          <span class="story-kicker">Lifestyle</span>
+          <h3>A slower morning, by design</h3>
+          <p>Designers share the small routines that keep their heads clear before the inbox opens.</p>
+          <div class="story-meta">Noah Kimani · 3 min read</div>
+        </article>
+        <article class="story">
+          <span class="story-kicker">Culture</span>
+          <h3>Community libraries are full again</h3>
+          <p>Reading rooms are turning into shared living rooms. Here is why that matters.</p>
+          <div class="story-meta">Grace Achieng · 6 min read</div>
+        </article>
+        <article class="story">
+          <span class="story-kicker">Design</span>
+          <h3>Grids, gutters and good taste</h3>
+          <p>A short field guide to column layouts that feel calm instead of crowded.</p>
+          <div class="story-meta">Liam Otieno · 5 min read</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dispatches: flowing columns -->
+  <section class="dispatches" id="dispatches">
+    <div class="wrap">
+      <span class="kicker">Dispatches</span>
+      <h2>Notes from the week</h2>
+      <p class="sub">A short column of ideas, links and quiet observations from our editors.</p>
+      <div class="dispatches-cols" data-mm-reveal>
+        <p>The best magazines do not shout. They set a page, measure the space, and let one good headline do the work. That old discipline is back in style, thanks to readers who are tired of noise.</p>
+        <p>This week we spent time with three small studios. All of them print less, write longer, and choose <strong>one typeface family</strong> instead of five. The result is calmer work and faster pages.</p>
+        <p>We also tested a stack of AI writing tools. The useful ones share a simple trait: they suggest, they do not replace. They tidy a sentence and then step back out of the way.</p>
+        <p>On the culture desk, a story about community libraries drew more replies than any piece this year. Readers sent photos of reading rooms, shared tables and long waiting lists.</p>
+        <p>Next week: a report on paper stock, a talk with a book designer, and a short guide to setting pull quotes that actually pull. Until then, read slowly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscribe -->
+  <section class="subscribe" id="subscribe">
+    <div class="wrap">
+      <div class="subscribe-box" data-mm-reveal>
+        <div>
+          <h2>The weekly edition, in your inbox</h2>
+          <p>One email each Friday with our best story, a short dispatch and what we are reading.</p>
+        </div>
+        <a class="btn-primary" href="#"><i class="fas fa-envelope"></i> Subscribe Free</a>
+      </div>
     </div>
   </section>
 
@@ -360,5 +814,26 @@
     </div>
   </footer>
 
+  <script>
+    (function(){
+      var key='magazine_theme';
+      function apply(mode){
+        document.documentElement.classList.remove('light','dark');
+        document.documentElement.classList.add(mode);
+        var btn=document.getElementById('themeToggle');
+        if(btn) btn.innerHTML = mode==='dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      }
+      var saved=localStorage.getItem(key);
+      var initial=saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      apply(initial);
+      var btn=document.getElementById('themeToggle');
+      if(btn) btn.addEventListener('click', function(){
+        var now=document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        var next=now==='dark' ? 'light' : 'dark';
+        apply(next);
+        localStorage.setItem(key, next);
+      });
+    })();
+  </script>
 </body>
 </html>

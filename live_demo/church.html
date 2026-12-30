@@ -6,23 +6,62 @@
   <title>Church Website Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f7f1e8;
+      --fg: #2f2a24;
+      --muted: rgba(62, 48, 33, 0.74);
+      --muted-soft: rgba(62, 48, 33, 0.6);
+      --border: rgba(92, 74, 53, 0.12);
+      --border-soft: rgba(92, 74, 53, 0.08);
+      --card: rgba(255, 250, 244, 0.84);
+      --nav-bg: rgba(255, 250, 244, 0.78);
+      --accent: #b78648;
+      --accent-text: #8a6436;
+      --accent-tint: rgba(183, 134, 72, 0.12);
+      --accent-tint-strong: rgba(183, 134, 72, 0.16);
+      --section-bg: #fffaf4;
+      --cta-bg: #f4eadb;
+      --hero-overlay: rgba(247, 241, 232, 0.88);
+      --hero-overlay-2: rgba(245, 236, 224, 0.72);
+      --shadow: rgba(78, 61, 43, 0.08);
+    }
+    html.dark {
+      --bg: #1a1612;
+      --fg: #f0e8dc;
+      --muted: rgba(240, 232, 220, 0.74);
+      --muted-soft: rgba(240, 232, 220, 0.6);
+      --border: rgba(240, 232, 220, 0.12);
+      --border-soft: rgba(240, 232, 220, 0.08);
+      --card: rgba(40, 32, 24, 0.84);
+      --nav-bg: rgba(26, 22, 18, 0.78);
+      --accent: #d4a56a;
+      --accent-text: #e0bc8a;
+      --accent-tint: rgba(212, 165, 106, 0.14);
+      --accent-tint-strong: rgba(212, 165, 106, 0.18);
+      --section-bg: #221c16;
+      --cta-bg: #2a221a;
+      --hero-overlay: rgba(26, 22, 18, 0.88);
+      --hero-overlay-2: rgba(34, 28, 22, 0.72);
+      --shadow: rgba(0, 0, 0, 0.3);
+    }
     body {
-      font-family: 'Inter', sans-serif;
-      background: #f7f1e8;
-      color: #2f2a24;
+      font-family: 'Lato', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
       line-height: 1.6;
     }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
     a { color: inherit; text-decoration: none; }
 
     .hero {
       min-height: 100vh;
       position: relative;
       background:
-        linear-gradient(135deg, rgba(247, 241, 232, 0.88), rgba(245, 236, 224, 0.72)),
+        linear-gradient(135deg, var(--hero-overlay), var(--hero-overlay-2)),
         url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
       display: flex;
       align-items: center;
@@ -31,7 +70,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at top right, rgba(183, 134, 72, 0.18), transparent 35%);
+      background: radial-gradient(circle at top right, var(--accent-tint-strong), transparent 35%);
     }
     .container {
       width: min(1180px, calc(100% - 2rem));
@@ -53,11 +92,11 @@
       justify-content: space-between;
       gap: 1rem;
       padding: 0.9rem 1.2rem;
-      border: 1px solid rgba(92, 74, 53, 0.10);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      background: rgba(255, 250, 244, 0.78);
+      background: var(--nav-bg);
       backdrop-filter: blur(14px);
-      box-shadow: 0 12px 34px rgba(78, 61, 43, 0.08);
+      box-shadow: 0 12px 34px var(--shadow);
     }
     .brand {
       display: flex;
@@ -73,33 +112,52 @@
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      background: rgba(183, 134, 72, 0.14);
-      color: #b78648;
+      background: var(--accent-tint);
+      color: var(--accent);
     }
     .nav-links {
       display: flex;
       gap: 1.2rem;
-      color: rgba(56, 45, 34, 0.82);
+      color: var(--muted);
       font-size: 0.95rem;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
+    .theme-toggle {
+      width: 3.6rem; height: 3.6rem;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--nav-bg);
+      color: var(--fg);
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      transition: background .3s, color .3s, border-color .3s;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.9fr;
+      grid-template-columns: 1fr;
       gap: 2rem;
       align-items: center;
       padding: 8rem 0 4rem;
+      text-align: center;
     }
+    .hero-copy { margin: 0 auto; }
+    .hero-copy p { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .stats { margin: 0 auto; }
+    .hero-card { max-width: 520px; margin: 0 auto; text-align: left; }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
       padding: 0.45rem 0.9rem;
       border-radius: 999px;
-      background: rgba(183, 134, 72, 0.12);
-      border: 1px solid rgba(183, 134, 72, 0.18);
-      color: #8a6436;
+      background: var(--accent-tint);
+      border: 1px solid var(--accent-tint-strong);
+      color: var(--accent-text);
       font-size: 0.88rem;
       margin-bottom: 1.1rem;
     }
@@ -112,7 +170,7 @@
     }
     .hero-copy p {
       max-width: 58ch;
-      color: rgba(62, 48, 33, 0.82);
+      color: var(--muted);
       font-size: 1.05rem;
       margin-bottom: 1.6rem;
     }
@@ -133,16 +191,16 @@
       transition: 0.25s ease;
     }
     .btn-primary {
-      background: #b78648;
-      color: #fffaf4;
+      background: var(--accent);
+      color: #1a1612;
     }
-    .btn-primary:hover { background: #9b6e35; }
+    .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
     .btn-secondary {
-      border-color: rgba(92, 74, 53, 0.16);
-      background: rgba(255, 250, 244, 0.54);
-      color: #433427;
+      border-color: var(--border);
+      background: var(--card);
+      color: var(--fg);
     }
-    .btn-secondary:hover { background: rgba(255, 250, 244, 0.84); }
+    .btn-secondary:hover { background: var(--nav-bg); }
 
     .stats {
       display: grid;
@@ -153,9 +211,9 @@
     .stat {
       padding: 1rem 1.1rem;
       border-radius: 20px;
-      background: rgba(255, 250, 244, 0.72);
-      border: 1px solid rgba(92, 74, 53, 0.10);
-      box-shadow: 0 12px 30px rgba(78, 61, 43, 0.06);
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px var(--shadow);
     }
     .stat strong {
       display: block;
@@ -163,16 +221,16 @@
       margin-bottom: 0.2rem;
     }
     .stat span {
-      color: rgba(62, 48, 33, 0.74);
+      color: var(--muted-soft);
       font-size: 0.92rem;
     }
 
     .hero-card {
       padding: 1.6rem;
       border-radius: 28px;
-      background: rgba(255, 250, 244, 0.84);
-      border: 1px solid rgba(92, 74, 53, 0.10);
-      box-shadow: 0 30px 70px rgba(78, 61, 43, 0.10);
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 70px var(--shadow);
       backdrop-filter: blur(12px);
     }
     .hero-card h2 {
@@ -191,10 +249,10 @@
       gap: 1rem;
       padding: 0.95rem 1rem;
       border-radius: 18px;
-      background: rgba(247, 241, 232, 0.82);
+      background: var(--card);
     }
     .service-item span:last-child {
-      color: #8a6436;
+      color: var(--accent-text);
       font-weight: 600;
       white-space: nowrap;
     }
@@ -207,14 +265,14 @@
       padding: 0.45rem 0.8rem;
       border-radius: 999px;
       font-size: 0.82rem;
-      background: rgba(183, 134, 72, 0.12);
-      border: 1px solid rgba(183, 134, 72, 0.16);
-      color: #8a6436;
+      background: var(--accent-tint);
+      border: 1px solid var(--accent-tint-strong);
+      color: var(--accent-text);
     }
 
     section {
       padding: 5.5rem 0;
-      background: #fffaf4;
+      background: var(--section-bg);
     }
     .section-head {
       display: flex;
@@ -229,7 +287,7 @@
     }
     .section-head p {
       max-width: 52ch;
-      color: rgba(62, 48, 33, 0.72);
+      color: var(--muted);
     }
 
     .cards {
@@ -240,13 +298,13 @@
     .card {
       padding: 1.5rem;
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(247,241,232,0.9));
-      border: 1px solid rgba(92, 74, 53, 0.10);
-      box-shadow: 0 14px 36px rgba(78, 61, 43, 0.06);
+      background: linear-gradient(180deg, var(--card), var(--bg));
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px var(--shadow);
     }
     .card i {
       font-size: 1.2rem;
-      color: #b78648;
+      color: var(--accent);
       margin-bottom: 1rem;
     }
     .card h3 {
@@ -254,18 +312,18 @@
       margin-bottom: 0.5rem;
     }
     .card p {
-      color: rgba(62, 48, 33, 0.72);
+      color: var(--muted);
     }
 
     .cta {
       padding: 4.5rem 0 6rem;
-      background: #f4eadb;
+      background: var(--cta-bg);
     }
     .cta-box {
       padding: 2rem;
       border-radius: 28px;
-      background: linear-gradient(135deg, rgba(183,134,72,0.16), rgba(255,255,255,0.65));
-      border: 1px solid rgba(92, 74, 53, 0.10);
+      background: linear-gradient(135deg, var(--accent-tint-strong), var(--card));
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -273,7 +331,7 @@
       flex-wrap: wrap;
     }
     .cta-box p {
-      color: rgba(62, 48, 33, 0.76);
+      color: var(--muted);
       max-width: 60ch;
     }
 
@@ -348,8 +406,16 @@
       }
     }
   </style>
+  <script>
+    (function(){
+      var key='church_theme';
+      var saved=localStorage.getItem(key);
+      var mode=saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.classList.add(mode);
+    })();
+  </script>
   <!-- MM Motion Engine — award-style scroll & hover motion -->
-  <script>window.MM_OPTIONS = { accent: '#8a6436' };</script>
+  <script>window.MM_OPTIONS = { accent: '#b78648' };</script>
   <link rel="stylesheet" href="enhance.css?v=3">
   <script src="enhance.js?v=3"></script>
 </head>
@@ -362,6 +428,7 @@
             <i class="fas fa-church"></i>
             <span>Grace Community</span>
           </a>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode"><i class="fas fa-moon"></i></button>
           <div class="nav-links">
             <a href="#ministries">Ministries</a>
             <a href="#welcome">Welcome</a>
@@ -528,5 +595,27 @@
     <a href="../index.html"><i class="fas fa-briefcase"></i> Portfolio</a>
   </div>
 </footer>
+  <script>
+    (function(){
+      var key='church_theme';
+      function apply(mode){
+        document.documentElement.classList.remove('light','dark');
+        document.documentElement.classList.add(mode);
+        var btn=document.getElementById('themeToggle');
+        if(btn) btn.innerHTML = mode==='dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      }
+      var saved=localStorage.getItem(key);
+      var initial=saved || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      if(!saved){ initial = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      apply(initial);
+      var btn=document.getElementById('themeToggle');
+      if(btn) btn.addEventListener('click', function(){
+        var now=document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        var next=now==='dark' ? 'light' : 'dark';
+        apply(next);
+        localStorage.setItem(key,next);
+      });
+    })();
+  </script>
 </body>
 </html>

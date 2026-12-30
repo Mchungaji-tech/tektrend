@@ -73,6 +73,17 @@ class PortfolioController extends Controller {
         $license = trim($_POST['license'] ?? 'Standard Turnkey Code');
         $notes = trim($_POST['notes'] ?? '');
 
+        $botError = BotChallenge::verify('request');
+        if ($botError !== null) {
+            if ($this->isAjax()) {
+                $this->json(['success' => false, 'message' => $botError], 429);
+                return;
+            }
+            $this->session->flash('error', $botError);
+            redirect('/live-demos');
+            return;
+        }
+
         if (empty($name) || empty($email)) {
             if ($this->isAjax()) {
                 $this->json(['success' => false, 'message' => 'Please provide both your name and email address.'], 400);
@@ -105,6 +116,7 @@ class PortfolioController extends Controller {
             ? "Your template purchase order for '$templateTitle' has been received! Our engineering team will contact you shortly with the turnkey source code package."
             : "Your custom system request for '$templateTitle' has been submitted! Our solutions architect will contact you shortly.";
 
+        BotChallenge::consume();
         if ($this->isAjax()) {
             $this->json(['success' => true, 'message' => $message]);
             return;

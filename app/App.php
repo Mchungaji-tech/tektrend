@@ -100,6 +100,10 @@ class App {
         $this->router->get('/faq', 'HomeController@faq');
         $this->router->get('/faqs', 'HomeController@faq');
 
+        // Public email unsubscribe (signed link per subscriber)
+        $this->router->get('/unsubscribe', 'EmailController@unsubscribe');
+        $this->router->get('/unsubscribe/{token}', 'EmailController@unsubscribe');
+
         // Dashboard
         $this->router->get('/dashboard', 'DashboardController@index', ['staff']);
         $this->router->get('/dashboard/stats', 'DashboardController@stats', ['staff']);

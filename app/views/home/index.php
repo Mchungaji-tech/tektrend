@@ -292,6 +292,14 @@ if (!empty($portfolioDemos)) {
   ?>
 </head>
 <body id="top">
+  <?php $flashSuccess = flash('success'); $flashError = flash('error'); ?>
+  <?php if ($flashSuccess || $flashError): ?>
+    <div role="alert" id="pageFlashAlert" style="position: fixed; top: 10rem; left: 50%; transform: translateX(-50%); z-index: 100010; width: min(68rem, calc(100% - 3rem)); padding: 1.5rem 4.5rem 1.5rem 2rem; border-radius: 1.4rem; background: #161616; font-size: 1.4rem; font-weight: 600; line-height: 1.5; box-shadow: 0 18px 50px rgba(0,0,0,0.55); <?= $flashError ? 'border: 1px solid rgba(239,68,68,0.6); color: #fca5a5;' : 'border: 1px solid rgba(34,197,94,0.6); color: #86efac;' ?>">
+      <i class="fas <?= $flashError ? 'fa-triangle-exclamation' : 'fa-circle-check' ?>" style="margin-right: 0.8rem;"></i>
+      <?= sanitize($flashError ?: $flashSuccess) ?>
+      <button type="button" aria-label="Close alert" onclick="this.parentNode.remove()" style="position: absolute; top: 50%; right: 1.2rem; transform: translateY(-50%); background: none; border: none; color: inherit; font-size: 2rem; line-height: 1; cursor: pointer;">&times;</button>
+    </div>
+  <?php endif; ?>
   <!-- FLUID MAGNETIC CURSOR (Akaru Elastic Blob) -->
   <div class="akar-cursor" id="akarCursor">
     <span class="akar-cursor-badge">VIEW</span>
@@ -943,6 +951,7 @@ if (!empty($portfolioDemos)) {
       <p style="color: rgba(255,255,255,0.65); font-size: 1.4rem; margin-bottom: 2.5rem;"><?= sanitize(cms('consult_modal_subtitle', 'Select your preferred slot to receive an instant secure video meeting room link & calendar invite.')) ?></p>
 
       <form action="<?= eurl('/book-consultation') ?>" method="POST">
+        <?= BotChallenge::field('consultation') ?>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
           <div>
             <label style="font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.6); display: block; margin-bottom: 0.6rem;">Full Name *</label>
@@ -1052,5 +1061,6 @@ if (!empty($portfolioDemos)) {
 
   <!-- Platform Engine JS -->
   <script src="<?= eurl('/assets/js/main.js?v=' . @filemtime(BASE_PATH . '/assets/js/main.js')) ?>"></script>
+  <script src="<?= eurl('/assets/js/bot-challenge.js?v=' . @filemtime(BASE_PATH . '/assets/js/bot-challenge.js')) ?>"></script>
 </body>
 </html>

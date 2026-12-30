@@ -50,12 +50,19 @@
 
         <div class="form-group">
             <label class="required">HTML Content Body</label>
-            <textarea name="content_html" class="form-control" rows="8" placeholder="<h2>Welcome to Tek Trend</h2><p>Our latest technical innovations and live demos are available...</p>"></textarea>
+            <textarea name="content_html" class="form-control" rows="8" placeholder="<h2>Welcome to Tek Trend</h2><p>Hello {{first_name}}, our latest technical innovations and live demos are available...</p>"></textarea>
+            <small style="display: block; margin-top: 0.4rem; color: var(--text-muted); font-size: 0.8rem;">
+                Optional placeholders: <code>{{first_name}}</code> and <code>{{unsubscribe_url}}</code>.
+                Each recipient gets a unique signed unsubscribe link. If you do not include <code>{{unsubscribe_url}}</code>, an unsubscribe footer with that link is added automatically.
+            </small>
         </div>
 
         <div class="form-group">
             <label>Plain-Text Fallback</label>
-            <textarea name="content_text" class="form-control" rows="4" placeholder="Plain text version for email clients that do not render HTML..."></textarea>
+            <textarea name="content_text" class="form-control" rows="4" placeholder="Plain text version for email clients that do not render HTML. The unsubscribe link is added automatically if missing."></textarea>
+            <small style="display: block; margin-top: 0.4rem; color: var(--text-muted); font-size: 0.8rem;">
+                Supports <code>{{first_name}}</code> and <code>{{unsubscribe_url}}</code>. An unsubscribe footer is added automatically if missing.
+            </small>
         </div>
 
         <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem;">

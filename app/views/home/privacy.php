@@ -179,7 +179,7 @@ $companyAddress = $settings['company_address'] ?? 'Tek Cyber, Roadblock, Eldoret
       </p>
       <ul>
         <li><strong>Featured Client Projects (Live External Domains):</strong> Projects showcased with external domains (such as real client websites) are exclusive proprietary assets commissioned and owned by their respective organizations. <strong>These projects are strictly NOT FOR SALE</strong> and are featured solely as portfolio case studies of our engineering capability.</li>
-        <li><strong>Turnkey Software Templates (Local Demonstrations):</strong> Software packages marked "For Sale" in our store are proprietary turnkey prototypes authored by Tektrend Softwares. Purchasing these grants you a commercial license to deploy, customize, and operate the codebase under our standard commercial software license.</li>
+        <li><strong>Turnkey Software Templates (Local Demonstrations):</strong> Software packages marked "For Sale" in our store are proprietary turnkey prototypes authored by Tektrend Softwares. On full payment, purchasing these assigns you full ownership of your copy under our Full Ownership Licence: you may deploy, modify, and sell products built from the code, but you may not resell or share the source code itself as a template.</li>
       </ul>
     </div>
 

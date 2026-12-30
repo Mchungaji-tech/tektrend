@@ -126,5 +126,6 @@
             });
         }, 5000);
     </script>
+    <script src="<?= eurl('/assets/js/bot-challenge.js?v=' . @filemtime(BASE_PATH . '/assets/js/bot-challenge.js')) ?>"></script>
 </body>
 </html>

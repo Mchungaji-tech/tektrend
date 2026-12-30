@@ -120,6 +120,7 @@ $commissionRate = (float)($partner['commission_rate'] ?? 10.00);
 
         <form action="<?= eurl('/live-demos/request') ?>" method="POST">
             <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
+            <?= BotChallenge::field('request') ?>
             <input type="hidden" name="action_type" value="buy_template">
 
             <div class="form-group">

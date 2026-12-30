@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sterling &amp; Associates · Law Firm</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
   <style>
     * {
       margin: 0;
@@ -13,17 +13,79 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --bg: #f7f5f2;
+      --fg: #1a1a2e;
+      --card: #ffffff;
+      --surface-alt: #f7f5f2;
+      --muted: rgba(26, 26, 46, 0.7);
+      --muted-soft: rgba(26, 26, 46, 0.62);
+      --muted-faint: rgba(26, 26, 46, 0.66);
+      --border: rgba(26, 26, 46, 0.05);
+      --border-strong: rgba(26, 26, 46, 0.04);
+      --shadow: rgba(26, 26, 46, 0.03);
+      --shadow-hover: rgba(26, 26, 46, 0.08);
+      --accent: #866418;
+      --accent-hover: #99731f;
+      --accent-tint: rgba(184, 148, 60, 0.12);
+      --accent-tint-strong: rgba(184, 148, 60, 0.2);
+      --accent-soft: rgba(184, 148, 60, 0.07);
+      --accent-border: rgba(184, 148, 60, 0.12);
+      --accent-glow: rgba(184, 148, 60, 0.04);
+      --on-accent: #fffaf2;
+      --on-dark: #f7f5f2;
+      --on-dark-quote: rgba(247, 245, 242, 0.88);
+      --on-dark-muted: rgba(247, 245, 242, 0.76);
+      --on-dark-soft: rgba(247, 245, 242, 0.68);
+      --on-dark-faint: rgba(247, 245, 242, 0.64);
+      --on-dark-ghost: rgba(247, 245, 242, 0.58);
+      --on-dark-line: rgba(247, 245, 242, 0.08);
+      --nav-bg: rgba(26, 26, 46, 0.95);
+      --dark-section: #1a1a2e;
+      --dark-gradient: linear-gradient(135deg, #1a1a2e 0%, #252540 50%, #1a1a2e 100%);
+    }
+    html.dark {
+      --bg: #14141f;
+      --fg: #f2f0ec;
+      --card: #1e1e30;
+      --surface-alt: #1a1a2b;
+      --muted: rgba(242, 240, 236, 0.74);
+      --muted-soft: rgba(242, 240, 236, 0.64);
+      --muted-faint: rgba(242, 240, 236, 0.58);
+      --border: rgba(242, 240, 236, 0.09);
+      --border-strong: rgba(242, 240, 236, 0.07);
+      --shadow: rgba(0, 0, 0, 0.3);
+      --shadow-hover: rgba(0, 0, 0, 0.45);
+      --accent: #d4a84a;
+      --accent-hover: #e6bd63;
+      --accent-tint: rgba(212, 168, 74, 0.15);
+      --accent-tint-strong: rgba(212, 168, 74, 0.22);
+      --accent-soft: rgba(212, 168, 74, 0.09);
+      --accent-border: rgba(212, 168, 74, 0.18);
+      --accent-glow: rgba(212, 168, 74, 0.06);
+      --on-accent: #1a1a2e;
+      --on-dark: #f7f5f2;
+      --on-dark-quote: rgba(247, 245, 242, 0.9);
+      --on-dark-muted: rgba(247, 245, 242, 0.78);
+      --on-dark-soft: rgba(247, 245, 242, 0.68);
+      --on-dark-faint: rgba(247, 245, 242, 0.64);
+      --on-dark-ghost: rgba(247, 245, 242, 0.58);
+      --on-dark-line: rgba(247, 245, 242, 0.1);
+      --nav-bg: rgba(20, 20, 31, 0.95);
+      --dark-section: #101019;
+      --dark-gradient: linear-gradient(135deg, #101019 0%, #1c1c30 50%, #101019 100%);
+    }
     body {
-      background: #f7f5f2;
-      color: #1a1a2e;
-      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Source Serif 4', serif;
       overflow-x: hidden;
     }
 
     /* --- Scrollbar --- */
     ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #f7f5f2; }
-    ::-webkit-scrollbar-thumb { background: #b8943c; border-radius: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
 
     /* --- Scroll Animations --- */
     .reveal {
@@ -74,9 +136,9 @@
       justify-content: space-between;
       align-items: center;
       z-index: 100;
-      background: rgba(26, 26, 46, 0.95);
+      background: var(--nav-bg);
       backdrop-filter: blur(14px);
-      border-bottom: 2px solid rgba(184, 148, 60, 0.15);
+      border-bottom: 2px solid var(--accent-tint-strong);
       transition: 0.3s;
     }
 
@@ -84,11 +146,11 @@
       font-family: 'Playfair Display', serif;
       font-size: 1.6rem;
       font-weight: 800;
-      color: #f7f5f2;
+      color: var(--on-dark);
       letter-spacing: -0.5px;
     }
     .logo span {
-      color: #b8943c;
+      color: var(--accent);
     }
 
     .nav-links {
@@ -98,7 +160,7 @@
       align-items: center;
     }
     .nav-links a {
-      color: rgba(247, 245, 242, 0.6);
+      color: var(--on-dark-muted);
       text-decoration: none;
       font-size: 0.8rem;
       font-weight: 500;
@@ -106,11 +168,11 @@
       transition: 0.3s;
       text-transform: uppercase;
     }
-    .nav-links a:hover { color: #b8943c; }
+    .nav-links a:hover { color: var(--accent); }
 
     .nav-cta {
-      background: #b8943c;
-      color: #1a1a2e !important;
+      background: var(--accent);
+      color: var(--on-accent) !important;
       padding: 0.5rem 2rem;
       border-radius: 60px;
       transition: 0.3s;
@@ -120,9 +182,17 @@
       font-weight: 700 !important;
     }
     .nav-cta:hover {
-      background: #d4a84a;
-      color: #1a1a2e !important;
+      background: var(--accent-hover);
+      color: var(--on-accent) !important;
     }
+    .theme-toggle {
+      width: 2.5rem; height: 2.5rem; border-radius: 50%;
+      border: 1px solid var(--on-dark-line);
+      background: transparent; color: var(--on-dark);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; transition: border-color .3s, color .3s;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
 
     /* --- Hero --- */
     .hero {
@@ -131,7 +201,7 @@
       align-items: center;
       padding: 8rem 4rem 4rem;
       position: relative;
-      background: linear-gradient(135deg, #1a1a2e 0%, #252540 50%, #1a1a2e 100%);
+      background: var(--dark-gradient);
       overflow: hidden;
     }
 
@@ -142,7 +212,7 @@
       right: -10%;
       width: 700px;
       height: 700px;
-      background: radial-gradient(circle, rgba(184, 148, 60, 0.04) 0%, transparent 70%);
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
       border-radius: 50%;
       pointer-events: none;
     }
@@ -154,7 +224,7 @@
       left: -10%;
       width: 500px;
       height: 500px;
-      background: radial-gradient(circle, rgba(184, 148, 60, 0.03) 0%, transparent 70%);
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
       border-radius: 50%;
       pointer-events: none;
     }
@@ -167,14 +237,14 @@
 
     .hero-tag {
       display: inline-block;
-      background: rgba(184, 148, 60, 0.12);
-      border: 1px solid rgba(184, 148, 60, 0.15);
+      background: var(--accent-tint);
+      border: 1px solid var(--accent-tint-strong);
       padding: 0.3rem 1.5rem;
       border-radius: 60px;
       font-size: 0.65rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #b8943c;
+      color: var(--accent);
       margin-bottom: 1.5rem;
     }
 
@@ -184,11 +254,11 @@
       font-weight: 900;
       line-height: 1.05;
       letter-spacing: -0.02em;
-      color: #f7f5f2;
+      color: var(--on-dark);
     }
 
     .hero h1 .highlight {
-      color: #b8943c;
+      color: var(--accent);
       position: relative;
     }
 
@@ -199,13 +269,13 @@
       left: 0;
       right: 0;
       height: 4px;
-      background: rgba(184, 148, 60, 0.2);
+      background: var(--accent-tint-strong);
       border-radius: 10px;
     }
 
     .hero p {
       font-size: 1.1rem;
-      color: rgba(247, 245, 242, 0.5);
+      color: var(--on-dark-muted);
       line-height: 1.8;
       max-width: 500px;
       margin: 1.5rem 0 2.5rem;
@@ -218,8 +288,8 @@
     }
 
     .btn-primary {
-      background: #b8943c;
-      color: #1a1a2e;
+      background: var(--accent);
+      color: var(--on-accent);
       padding: 0.9rem 2.8rem;
       border-radius: 60px;
       text-decoration: none;
@@ -235,15 +305,15 @@
       text-transform: uppercase;
     }
     .btn-primary:hover {
-      background: #d4a84a;
+      background: var(--accent-hover);
       transform: scale(1.02);
-      box-shadow: 0 10px 30px rgba(184, 148, 60, 0.2);
+      box-shadow: 0 10px 30px var(--accent-tint-strong);
     }
 
     .btn-secondary {
-      background: rgba(247, 245, 242, 0.05);
-      border: 1px solid rgba(247, 245, 242, 0.08);
-      color: rgba(247, 245, 242, 0.6);
+      background: var(--on-dark-line);
+      border: 1px solid var(--on-dark-line);
+      color: var(--on-dark-muted);
       padding: 0.9rem 2.8rem;
       border-radius: 60px;
       text-decoration: none;
@@ -254,8 +324,8 @@
       letter-spacing: 0.5px;
     }
     .btn-secondary:hover {
-      background: rgba(247, 245, 242, 0.08);
-      color: #f7f5f2;
+      background: var(--on-dark-line);
+      color: var(--on-dark);
     }
 
     .hero-stats {
@@ -263,18 +333,18 @@
       gap: 3rem;
       margin-top: 3rem;
       padding-top: 2rem;
-      border-top: 1px solid rgba(247, 245, 242, 0.04);
+      border-top: 1px solid var(--on-dark-line);
       flex-wrap: wrap;
     }
     .stat-item .number {
       font-family: 'Playfair Display', serif;
       font-size: 2.2rem;
       font-weight: 900;
-      color: #b8943c;
+      color: var(--accent);
     }
     .stat-item .label {
       font-size: 0.8rem;
-      color: rgba(247, 245, 242, 0.3);
+      color: var(--on-dark-faint);
       text-transform: uppercase;
       letter-spacing: 1px;
       margin-top: 0.2rem;
@@ -295,9 +365,9 @@
       width: 100%;
       max-width: 500px;
       height: 420px;
-      background: linear-gradient(145deg, rgba(184, 148, 60, 0.04), rgba(184, 148, 60, 0.01));
+      background: linear-gradient(145deg, var(--accent-glow), var(--accent-glow));
       border-radius: 30px;
-      border: 1px solid rgba(184, 148, 60, 0.06);
+      border: 1px solid var(--accent-soft);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -313,25 +383,25 @@
       right: 0;
       bottom: 0;
       background-image:
-        linear-gradient(rgba(184, 148, 60, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(184, 148, 60, 0.02) 1px, transparent 1px);
+        linear-gradient(var(--accent-glow) 1px, transparent 1px),
+        linear-gradient(90deg, var(--accent-glow) 1px, transparent 1px);
       background-size: 40px 40px;
       pointer-events: none;
     }
 
     .image-placeholder .big-icon {
       font-size: 5rem;
-      color: rgba(184, 148, 60, 0.12);
+      color: var(--accent-tint);
       z-index: 1;
     }
 
     .image-placeholder .badge-float {
       position: absolute;
-      background: rgba(26, 26, 46, 0.85);
+      background: var(--nav-bg);
       backdrop-filter: blur(8px);
       padding: 0.8rem 1.2rem;
       border-radius: 12px;
-      border: 1px solid rgba(184, 148, 60, 0.08);
+      border: 1px solid var(--accent-border);
       display: flex;
       align-items: center;
       gap: 0.8rem;
@@ -347,25 +417,25 @@
     }
     .badge-float .badge-icon {
       font-size: 1.2rem;
-      color: #b8943c;
+      color: var(--accent);
     }
     .badge-float .badge-text {
       font-size: 0.8rem;
       font-weight: 500;
-      color: #f7f5f2;
+      color: var(--on-dark);
     }
     .badge-float .badge-text small {
       display: block;
       font-weight: 300;
-      color: rgba(247, 245, 242, 0.4);
+      color: var(--on-dark-soft);
       font-size: 0.65rem;
     }
 
     /* --- Practice Areas --- */
     .practice-areas {
       padding: 5rem 4rem;
-      background: #f7f5f2;
-      border-top: 1px solid rgba(26, 26, 46, 0.04);
+      background: var(--bg);
+      border-top: 1px solid var(--border);
     }
 
     .section-header {
@@ -374,7 +444,7 @@
       margin: 0 auto 3.5rem;
     }
     .section-header .sub {
-      color: #b8943c;
+      color: var(--accent);
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 2px;
@@ -384,44 +454,49 @@
       font-family: 'Playfair Display', serif;
       font-size: 2.8rem;
       font-weight: 800;
-      color: #1a1a2e;
+      color: var(--fg);
       margin: 0.5rem 0;
     }
-    .section-header h2 span { color: #b8943c; }
+    .section-header h2 span { color: var(--accent); }
     .section-header p {
-      color: rgba(26, 26, 46, 0.5);
+      color: var(--muted);
       font-size: 1rem;
       line-height: 1.7;
     }
 
     .areas-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 2rem;
-      max-width: 1200px;
+      display: block;
+      columns: 3;
+      column-gap: 2.5rem;
+      column-rule: 1px solid var(--border);
+      max-width: 1150px;
       margin: 0 auto;
     }
 
     .area-card {
-      background: #fff;
+      display: inline-block;
+      width: 100%;
+      break-inside: avoid;
+      margin-bottom: 2rem;
+      background: var(--card);
       border-radius: 24px;
       padding: 2.5rem 2rem;
-      border: 1px solid rgba(26, 26, 46, 0.04);
+      border: 1px solid var(--border);
       transition: 0.4s;
       text-align: center;
-      box-shadow: 0 4px 20px rgba(26, 26, 46, 0.02);
+      box-shadow: 0 4px 20px var(--shadow);
     }
     .area-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(26, 26, 46, 0.06);
-      border-color: rgba(184, 148, 60, 0.15);
+      box-shadow: 0 20px 40px var(--shadow-hover);
+      border-color: var(--accent-tint-strong);
     }
     .area-card .icon {
       font-size: 2.2rem;
-      color: #b8943c;
+      color: var(--accent);
       margin-bottom: 1rem;
       display: inline-block;
-      background: rgba(184, 148, 60, 0.06);
+      background: var(--accent-soft);
       width: 65px;
       height: 65px;
       line-height: 65px;
@@ -431,11 +506,11 @@
       font-family: 'Playfair Display', serif;
       font-weight: 700;
       font-size: 1.2rem;
-      color: #1a1a2e;
+      color: var(--fg);
       margin-bottom: 0.4rem;
     }
     .area-card p {
-      color: rgba(26, 26, 46, 0.5);
+      color: var(--muted);
       font-size: 0.9rem;
       line-height: 1.6;
     }
@@ -443,58 +518,63 @@
     /* --- Attorney Profiles --- */
     .attorneys {
       padding: 5rem 4rem;
-      background: #fff;
-      border-top: 1px solid rgba(26, 26, 46, 0.04);
+      background: var(--card);
+      border-top: 1px solid var(--border);
     }
 
     .attorney-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 2.5rem;
-      max-width: 1200px;
+      display: block;
+      columns: 2;
+      column-gap: 2.5rem;
+      column-rule: 1px solid var(--border);
+      max-width: 1000px;
       margin: 0 auto;
     }
 
     .attorney-card {
+      display: inline-block;
+      width: 100%;
+      break-inside: avoid;
+      margin-bottom: 2rem;
       text-align: center;
       transition: 0.3s;
       padding: 1.5rem;
       border-radius: 24px;
-      background: #f7f5f2;
-      border: 1px solid rgba(26, 26, 46, 0.03);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
     }
     .attorney-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(184, 148, 60, 0.1);
+      border-color: var(--accent-border);
     }
     .attorney-card .avatar {
       width: 120px;
       height: 120px;
       border-radius: 60px;
       margin: 0 auto 1rem;
-      background: linear-gradient(135deg, rgba(184, 148, 60, 0.08), rgba(184, 148, 60, 0.02));
-      border: 2px solid rgba(184, 148, 60, 0.06);
+      background: linear-gradient(135deg, var(--accent-border), var(--accent-glow));
+      border: 2px solid var(--accent-soft);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 3rem;
-      color: rgba(184, 148, 60, 0.15);
+      color: var(--accent-tint-strong);
     }
     .attorney-card h4 {
       font-family: 'Playfair Display', serif;
       font-weight: 700;
       font-size: 1.2rem;
-      color: #1a1a2e;
+      color: var(--fg);
     }
     .attorney-card .title {
       font-size: 0.8rem;
-      color: #b8943c;
+      color: var(--accent);
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
     .attorney-card p {
-      color: rgba(26, 26, 46, 0.4);
+      color: var(--muted-soft);
       font-size: 0.85rem;
       line-height: 1.6;
       margin-top: 0.5rem;
@@ -503,14 +583,14 @@
     /* --- Testimonial --- */
     .testimonial {
       padding: 5rem 4rem;
-      background: #1a1a2e;
-      border-top: 1px solid rgba(247, 245, 242, 0.03);
+      background: var(--dark-section);
+      border-top: 1px solid var(--on-dark-line);
     }
     .testimonial blockquote {
       font-family: 'Playfair Display', serif;
       font-size: 1.8rem;
       font-weight: 400;
-      color: rgba(247, 245, 242, 0.7);
+      color: var(--on-dark-quote);
       max-width: 750px;
       margin: 0 auto;
       text-align: center;
@@ -520,7 +600,7 @@
     .testimonial blockquote::before {
       content: '"';
       font-size: 4rem;
-      color: #b8943c;
+      color: var(--accent);
       opacity: 0.2;
       display: block;
       margin-bottom: -1rem;
@@ -529,39 +609,39 @@
       text-align: center;
       margin-top: 1.5rem;
       font-size: 0.9rem;
-      color: rgba(247, 245, 242, 0.3);
+      color: var(--on-dark-faint);
     }
-    .testimonial .author strong { color: #b8943c; font-weight: 600; }
+    .testimonial .author strong { color: var(--accent); font-weight: 600; }
 
     /* --- Footer --- */
     .footer {
       padding: 2.5rem 4rem;
-      background: #1a1a2e;
+      background: var(--dark-section);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 1.5rem;
-      color: rgba(247, 245, 242, 0.15);
+      color: var(--on-dark-ghost);
       font-size: 0.8rem;
-      border-top: 1px solid rgba(247, 245, 242, 0.03);
+      border-top: 1px solid var(--on-dark-line);
     }
     .footer a {
-      color: rgba(247, 245, 242, 0.15);
+      color: var(--on-dark-ghost);
       text-decoration: none;
       transition: 0.3s;
       margin-left: 1.5rem;
     }
-    .footer a:hover { color: #b8943c; }
+    .footer a:hover { color: var(--accent); }
 
     .back-link {
       display: inline-block;
       margin: 1.5rem 4rem 0;
-      color: rgba(26, 26, 46, 0.2);
+      color: var(--muted-faint);
       text-decoration: none;
       font-size: 0.85rem;
       transition: 0.3s;
     }
-    .back-link:hover { color: #b8943c; }
+    .back-link:hover { color: var(--accent); }
 
     /* --- Responsive --- */
     @media (max-width: 1024px) {
@@ -584,18 +664,30 @@
       .footer a { margin: 0 0.8rem; }
       .back-link { margin: 0 1.5rem 1rem; }
       .section-header h2 { font-size: 2.2rem; }
+      .areas-grid { columns: 2; }
+      .attorney-grid { columns: 2; }
     }
 
     @media (max-width: 600px) {
       .hero h1 { font-size: 2.5rem; }
       .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
       .stat-item .number { font-size: 1.6rem; }
-      .areas-grid { grid-template-columns: 1fr; }
-      .attorney-grid { grid-template-columns: 1fr; }
+      .areas-grid { columns: 1; }
+      .attorney-grid { columns: 1; }
       .testimonial blockquote { font-size: 1.3rem; }
       .badge-float.top-right, .badge-float.bottom-left { display: none; }
     }
+    /* Gold text on the dark nav and dark testimonial band needs the lighter gold in light mode */
+    html:not(.dark) .logo span,
+    html:not(.dark) .author strong { color: #d4a84a; }
   </style>
+  <script>
+    (function(){
+      var saved=localStorage.getItem('law_firm_theme');
+      var mode=saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if(mode==='dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
   <!-- MM Motion Engine — award-style scroll & hover motion -->
   <script>window.MM_OPTIONS = { accent: '#b8943c' };</script>
   <link rel="stylesheet" href="enhance.css?v=3">
@@ -606,6 +698,7 @@
   <!-- Navigation -->
   <nav class="navbar">
     <div class="logo">Sterling <span>&amp;</span> Associates</div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode"><i class="fas fa-moon"></i></button>
     <ul class="nav-links">
       <li><a href="#">Practice Areas</a></li>
       <li><a href="#">Attorneys</a></li>
@@ -803,5 +896,26 @@
     })();
   </script>
 
+  <script>
+    (function(){
+      var key='law_firm_theme';
+      function apply(mode){
+        document.documentElement.classList.toggle('dark', mode==='dark');
+        var btn=document.getElementById('themeToggle');
+        if(btn) btn.innerHTML = mode==='dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      }
+      var saved=localStorage.getItem(key);
+      var initial=saved || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      if(!saved){ initial = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      apply(initial);
+      var btn=document.getElementById('themeToggle');
+      if(btn) btn.addEventListener('click', function(){
+        var now=document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        var next=now==='dark' ? 'light' : 'dark';
+        apply(next);
+        localStorage.setItem(key, next);
+      });
+    })();
+  </script>
 </body>
 </html>

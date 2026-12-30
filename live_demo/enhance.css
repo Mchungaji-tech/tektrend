@@ -268,24 +268,26 @@ html.mm-loaded .mm-hero-rise:nth-child(3) { animation-delay: .24s; }
 
 /* ---------- Image mask reveal ---------- */
 [data-mm-mask] {
-  clip-path: inset(0 0 0 0);
+  clip-path: inset(0 0 100% 0);
   transition: clip-path 1.25s cubic-bezier(.77, 0, .18, 1);
   will-change: clip-path;
 }
+[data-mm-mask].mm-in { clip-path: inset(0 0 0 0); }
 [data-mm-mask].mm-mask-init { clip-path: inset(0 0 100% 0); }
 [data-mm-mask].mm-mask-init.mm-in { clip-path: inset(0 0 0 0); }
 [data-mm-mask].mm-mask-init > img,
-[data-mm-mask].mm-mask-init img[data-mm-mask] {
+[data-mm-mask].mm-mask-init img[data-mm-mask],
+[data-mm-mask] > img,
+img[data-mm-mask] {
   transform: scale(1.14);
   transition: transform 1.7s cubic-bezier(.23, 1, .32, 1);
 }
+[data-mm-mask].mm-in > img,
 [data-mm-mask].mm-mask-init.mm-in > img,
-[data-mm-mask].mm-mask-init.mm-in img[data-mm-mask] { transform: scale(1); }
-img[data-mm-mask].mm-mask-init {
-  transform: scale(1.14);
-  transition: transform 1.7s cubic-bezier(.23, 1, .32, 1);
+[data-mm-mask].mm-in img[data-mm-mask],
+img[data-mm-mask].mm-in {
+  transform: scale(1);
 }
-img[data-mm-mask].mm-mask-init.mm-in { transform: scale(1); }
 
 /* ---------- Sticky headings ---------- */
 .mm-sticky {
@@ -547,7 +549,9 @@ img[data-mm-mask].mm-mask-init.mm-in { transform: scale(1); }
   [data-mm-mask], [data-mm-mask].mm-mask-init { clip-path: none !important; }
   [data-mm-mask].mm-mask-init > img,
   [data-mm-mask].mm-mask-init img[data-mm-mask],
-  img[data-mm-mask].mm-mask-init { transform: none !important; transition: none !important; }
+  img[data-mm-mask].mm-mask-init,
+  [data-mm-mask] > img,
+  img[data-mm-mask] { transform: none !important; transition: none !important; }
   .mm-faq__a, .mm-faq__q::after,
   .mm-slider__track, .mm-carousel__track { transition: none !important; }
   [data-mm-tilt]::after { display: none !important; }

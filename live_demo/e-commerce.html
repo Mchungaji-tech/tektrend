@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nova · E‑commerce Brand</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet" />
   <style>
     * {
       margin: 0;
@@ -13,17 +13,69 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --bg: #f5f3f0;
+      --fg: #1a1a1a;
+      --muted: rgba(26, 26, 26, 0.72);
+      --muted-soft: rgba(26, 26, 26, 0.68);
+      --border: rgba(26, 26, 26, 0.06);
+      --card: #ffffff;
+      --nav-bg: rgba(245, 243, 240, 0.92);
+      --accent: #7d5d30;
+      --accent-light: #96713f;
+      --accent-tint: rgba(212, 165, 116, 0.12);
+      --accent-tint-strong: rgba(212, 165, 116, 0.15);
+      --surface: rgba(26, 26, 26, 0.04);
+      --shadow: rgba(26, 26, 26, 0.03);
+      --shadow-hover: rgba(26, 26, 26, 0.07);
+      --hero-overlay-1: rgba(245, 243, 240, 0.85);
+      --hero-overlay-2: rgba(245, 243, 240, 0.4);
+      --btn-bg: #1a1a1a;
+      --btn-fg: #f5f3f0;
+      --dark-section: #1a1a1a;
+      --on-dark: #f5f3f0;
+      --on-dark-muted: rgba(245, 243, 240, 0.72);
+      --on-dark-soft: rgba(245, 243, 240, 0.62);
+      --on-dark-border: rgba(245, 243, 240, 0.06);
+      --on-dark-surface: rgba(255, 255, 255, 0.04);
+    }
+    html.dark {
+      --bg: #141312;
+      --fg: #f2ede6;
+      --muted: rgba(242, 237, 230, 0.7);
+      --muted-soft: rgba(242, 237, 230, 0.6);
+      --border: rgba(242, 237, 230, 0.09);
+      --card: #1e1c1a;
+      --nav-bg: rgba(20, 19, 18, 0.92);
+      --accent: #d4a574;
+      --accent-light: #e0b88a;
+      --accent-tint: rgba(212, 165, 116, 0.14);
+      --accent-tint-strong: rgba(212, 165, 116, 0.2);
+      --surface: rgba(242, 237, 230, 0.05);
+      --shadow: rgba(0, 0, 0, 0.3);
+      --shadow-hover: rgba(0, 0, 0, 0.45);
+      --hero-overlay-1: rgba(20, 19, 18, 0.85);
+      --hero-overlay-2: rgba(20, 19, 18, 0.45);
+      --btn-bg: #f2ede6;
+      --btn-fg: #141312;
+      --dark-section: #0e0d0c;
+      --on-dark: #f2ede6;
+      --on-dark-muted: rgba(242, 237, 230, 0.68);
+      --on-dark-soft: rgba(242, 237, 230, 0.58);
+      --on-dark-border: rgba(242, 237, 230, 0.09);
+      --on-dark-surface: rgba(242, 237, 230, 0.06);
+    }
     body {
-      font-family: 'Inter', sans-serif;
-      background: #f5f3f0;
-      color: #1a1a1a;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
       overflow-x: hidden;
     }
 
     /* --- Scrollbar --- */
     ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #f5f3f0; }
-    ::-webkit-scrollbar-thumb { background: #d4a574; border-radius: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
 
     /* --- Scroll Animations --- */
     .reveal {
@@ -74,18 +126,18 @@
       justify-content: space-between;
       align-items: center;
       z-index: 100;
-      background: rgba(245, 243, 240, 0.92);
+      background: var(--nav-bg);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(26, 26, 26, 0.04);
+      border-bottom: 1px solid var(--border);
     }
 
     .logo {
       font-size: 1.5rem;
       font-weight: 900;
       letter-spacing: -0.5px;
-      color: #1a1a1a;
+      color: var(--fg);
     }
-    .logo span { color: #d4a574; }
+    .logo span { color: var(--accent); }
 
     .nav-links {
       display: flex;
@@ -94,7 +146,7 @@
       align-items: center;
     }
     .nav-links a {
-      color: rgba(26, 26, 26, 0.5);
+      color: var(--muted);
       text-decoration: none;
       font-size: 0.8rem;
       font-weight: 500;
@@ -102,7 +154,7 @@
       transition: 0.3s;
       text-transform: uppercase;
     }
-    .nav-links a:hover { color: #1a1a1a; }
+    .nav-links a:hover { color: var(--fg); }
 
     .nav-icons {
       display: flex;
@@ -110,21 +162,53 @@
       align-items: center;
     }
     .nav-icons a {
-      color: rgba(26, 26, 26, 0.4);
+      color: var(--muted);
       text-decoration: none;
       font-size: 1.1rem;
       transition: 0.3s;
     }
-    .nav-icons a:hover { color: #1a1a1a; }
+    .nav-icons a:hover { color: var(--fg); }
     .nav-icons .cart {
       position: relative;
+    }
+    .theme-toggle {
+      width: 2.4rem; height: 2.4rem;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.95rem;
+      transition: border-color .3s, color .3s;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    /* Carousel controls */
+    .products [data-mm-carousel-prev],
+    .products [data-mm-carousel-next] {
+      background: var(--accent-tint);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 0.6rem 1.4rem;
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: background .3s, color .3s, border-color .3s;
+    }
+    .products [data-mm-carousel-prev]:hover,
+    .products [data-mm-carousel-next]:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--btn-fg);
     }
     .nav-icons .cart .badge {
       position: absolute;
       top: -6px;
       right: -8px;
-      background: #d4a574;
-      color: #fff;
+      background: var(--accent);
+      color: var(--btn-fg);
       font-size: 0.55rem;
       font-weight: 700;
       width: 18px;
@@ -152,7 +236,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: linear-gradient(135deg, rgba(245, 243, 240, 0.85) 0%, rgba(245, 243, 240, 0.4) 100%);
+      background: linear-gradient(135deg, var(--hero-overlay-1) 0%, var(--hero-overlay-2) 100%);
       z-index: 1;
     }
 
@@ -164,14 +248,14 @@
 
     .hero-tag {
       display: inline-block;
-      background: rgba(212, 165, 116, 0.12);
-      border: 1px solid rgba(212, 165, 116, 0.15);
+      background: var(--accent-tint);
+      border: 1px solid var(--accent-tint-strong);
       padding: 0.3rem 1.5rem;
       border-radius: 60px;
       font-size: 0.65rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #d4a574;
+      color: var(--accent);
       margin-bottom: 1.5rem;
     }
 
@@ -180,16 +264,16 @@
       font-weight: 900;
       line-height: 1.05;
       letter-spacing: -0.02em;
-      color: #1a1a1a;
+      color: var(--fg);
     }
 
     .hero h1 .highlight {
-      color: #d4a574;
+      color: var(--accent);
     }
 
     .hero p {
       font-size: 1.1rem;
-      color: rgba(26, 26, 26, 0.5);
+      color: var(--muted);
       line-height: 1.8;
       max-width: 450px;
       margin: 1.5rem 0 2.5rem;
@@ -202,8 +286,8 @@
     }
 
     .btn-primary {
-      background: #1a1a1a;
-      color: #f5f3f0;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
       padding: 0.9rem 2.8rem;
       border-radius: 60px;
       text-decoration: none;
@@ -219,14 +303,14 @@
       letter-spacing: 0.5px;
     }
     .btn-primary:hover {
-      background: #d4a574;
+      background: var(--accent);
       transform: scale(1.02);
     }
 
     .btn-secondary {
-      background: rgba(26, 26, 26, 0.04);
-      border: 1px solid rgba(26, 26, 26, 0.06);
-      color: #1a1a1a;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--fg);
       padding: 0.9rem 2.8rem;
       border-radius: 60px;
       text-decoration: none;
@@ -237,7 +321,7 @@
       letter-spacing: 0.5px;
     }
     .btn-secondary:hover {
-      background: rgba(26, 26, 26, 0.06);
+      background: var(--border);
     }
 
     /* --- Back Link --- */
@@ -246,7 +330,7 @@
       top: 5.5rem;
       left: 4rem;
       z-index: 101;
-      color: rgba(26, 26, 26, 0.2);
+      color: var(--muted-soft);
       text-decoration: none;
       font-size: 0.8rem;
       transition: 0.3s;
@@ -254,7 +338,7 @@
       align-items: center;
       gap: 0.5rem;
     }
-    .back-link:hover { color: #1a1a1a; }
+    .back-link:hover { color: var(--fg); }
 
     /* --- Category Section --- */
     .categories {
@@ -269,7 +353,7 @@
       margin: 0 auto 3rem;
     }
     .section-header .sub {
-      color: #d4a574;
+      color: var(--accent);
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 2px;
@@ -278,12 +362,12 @@
     .section-header h2 {
       font-size: 2.5rem;
       font-weight: 800;
-      color: #1a1a1a;
+      color: var(--fg);
       margin: 0.5rem 0;
     }
-    .section-header h2 span { color: #d4a574; }
+    .section-header h2 span { color: var(--accent); }
     .section-header p {
-      color: rgba(26, 26, 26, 0.4);
+      color: var(--muted);
       font-size: 1rem;
       line-height: 1.7;
     }
@@ -295,32 +379,32 @@
     }
 
     .category-card {
-      background: #fff;
+      background: var(--card);
       border-radius: 24px;
       padding: 2rem 1.5rem;
       text-align: center;
-      border: 1px solid rgba(26, 26, 26, 0.03);
+      border: 1px solid var(--border);
       transition: 0.4s;
-      box-shadow: 0 4px 20px rgba(26, 26, 26, 0.02);
+      box-shadow: 0 4px 20px var(--shadow);
     }
     .category-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(26, 26, 26, 0.04);
-      border-color: rgba(212, 165, 116, 0.1);
+      box-shadow: 0 20px 40px var(--shadow-hover);
+      border-color: var(--accent-tint);
     }
     .category-card .icon {
       font-size: 2.5rem;
-      color: #d4a574;
+      color: var(--accent);
       margin-bottom: 0.8rem;
       display: block;
     }
     .category-card h4 {
       font-weight: 700;
       font-size: 1rem;
-      color: #1a1a1a;
+      color: var(--fg);
     }
     .category-card p {
-      color: rgba(26, 26, 26, 0.3);
+      color: var(--muted-soft);
       font-size: 0.8rem;
       margin-top: 0.2rem;
     }
@@ -339,55 +423,55 @@
     }
 
     .product-card {
-      background: #fff;
+      background: var(--card);
       border-radius: 24px;
       padding: 1.5rem;
-      border: 1px solid rgba(26, 26, 26, 0.03);
+      border: 1px solid var(--border);
       transition: 0.4s;
-      box-shadow: 0 4px 20px rgba(26, 26, 26, 0.02);
+      box-shadow: 0 4px 20px var(--shadow);
       text-align: center;
     }
     .product-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(26, 26, 26, 0.06);
-      border-color: rgba(212, 165, 116, 0.1);
+      box-shadow: 0 20px 40px var(--shadow-hover);
+      border-color: var(--accent-tint);
     }
     .product-card .image {
       aspect-ratio: 1;
-      background: #f5f3f0;
+      background: var(--bg);
       border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 3rem;
-      color: rgba(26, 26, 26, 0.04);
+      color: var(--border);
       margin-bottom: 1rem;
     }
     .product-card .image .product-icon {
       font-size: 3.5rem;
-      color: rgba(212, 165, 116, 0.15);
+      color: var(--accent-tint-strong);
     }
     .product-card h4 {
       font-weight: 700;
       font-size: 1.1rem;
-      color: #1a1a1a;
+      color: var(--fg);
       margin-bottom: 0.3rem;
     }
     .product-card .desc {
-      color: rgba(26, 26, 26, 0.4);
+      color: var(--muted);
       font-size: 0.85rem;
       margin-bottom: 0.8rem;
     }
     .product-card .price {
       font-weight: 700;
       font-size: 1.2rem;
-      color: #d4a574;
+      color: var(--accent);
     }
     .product-card .add-btn {
       display: inline-block;
       margin-top: 1rem;
-      background: #1a1a1a;
-      color: #f5f3f0;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
       padding: 0.5rem 2rem;
       border-radius: 60px;
       text-decoration: none;
@@ -400,13 +484,13 @@
       cursor: pointer;
     }
     .product-card .add-btn:hover {
-      background: #d4a574;
+      background: var(--accent);
     }
 
     /* --- Newsletter --- */
     .newsletter {
       padding: 5rem 4rem;
-      background: #1a1a1a;
+      background: var(--dark-section);
       text-align: center;
     }
 
@@ -415,7 +499,7 @@
       margin: 0 auto;
     }
     .newsletter-content .sub {
-      color: #d4a574;
+      color: var(--accent);
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 2px;
@@ -424,11 +508,11 @@
     .newsletter-content h2 {
       font-size: 2.2rem;
       font-weight: 800;
-      color: #f5f3f0;
+      color: var(--on-dark);
       margin: 0.5rem 0 1rem;
     }
     .newsletter-content p {
-      color: rgba(245, 243, 240, 0.4);
+      color: var(--on-dark-muted);
       font-size: 1rem;
       line-height: 1.7;
       margin-bottom: 1.5rem;
@@ -440,11 +524,11 @@
       flex-wrap: wrap;
     }
     .newsletter-form input {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: var(--on-dark-surface);
+      border: 1px solid var(--on-dark-border);
       padding: 0.9rem 1.5rem;
       border-radius: 60px;
-      color: #f5f3f0;
+      color: var(--on-dark);
       font-size: 0.9rem;
       width: 300px;
       max-width: 100%;
@@ -452,14 +536,14 @@
       transition: 0.3s;
     }
     .newsletter-form input::placeholder {
-      color: rgba(245, 243, 240, 0.2);
+      color: var(--on-dark-soft);
     }
     .newsletter-form input:focus {
-      border-color: #d4a574;
+      border-color: var(--accent);
     }
     .newsletter-form button {
-      background: #d4a574;
-      color: #1a1a1a;
+      background: var(--accent);
+      color: var(--btn-fg);
       padding: 0.9rem 2.5rem;
       border-radius: 60px;
       border: none;
@@ -471,29 +555,29 @@
       letter-spacing: 0.5px;
     }
     .newsletter-form button:hover {
-      background: #e0b88a;
+      background: var(--accent-light);
       transform: scale(1.02);
     }
 
     /* --- Footer --- */
     .footer {
       padding: 2.5rem 4rem;
-      background: #1a1a1a;
-      border-top: 1px solid rgba(245, 243, 240, 0.03);
+      background: var(--dark-section);
+      border-top: 1px solid var(--on-dark-border);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 1.5rem;
-      color: rgba(245, 243, 240, 0.15);
+      color: var(--on-dark-soft);
       font-size: 0.8rem;
     }
     .footer a {
-      color: rgba(245, 243, 240, 0.15);
+      color: var(--on-dark-soft);
       text-decoration: none;
       transition: 0.3s;
       margin-left: 1.5rem;
     }
-    .footer a:hover { color: #d4a574; }
+    .footer a:hover { color: var(--accent); }
 
     /* --- Responsive --- */
     @media (max-width: 1024px) {
@@ -522,6 +606,13 @@
       .back-link { display: none; }
     }
   </style>
+  <script>
+    (function(){
+      var saved=localStorage.getItem('ecommerce_theme');
+      var mode=saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if(mode==='dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
   <!-- MM Motion Engine — award-style scroll & hover motion -->
   <script>window.MM_OPTIONS = { accent: '#d4a574' };</script>
   <link rel="stylesheet" href="enhance.css?v=3">
@@ -540,6 +631,7 @@
       <li><a href="#">Contact</a></li>
     </ul>
     <div class="nav-icons">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode"><i class="fas fa-moon"></i></button>
       <a href="#"><i class="fas fa-search"></i></a>
       <a href="#" class="cart">
         <i class="fas fa-shopping-bag"></i>
@@ -662,7 +754,7 @@
   <section class="newsletter">
     <div class="newsletter-content reveal">
       <span class="sub"><i class="fas fa-envelope"></i> Stay in touch</span>
-      <h2>Join the <span style="color: #d4a574;">community</span></h2>
+      <h2>Join the <span style="color: var(--accent);">community</span></h2>
       <p>Subscribe for exclusive drops, early access, and 10% off your first order.</p>
       <div class="newsletter-form">
         <input type="email" placeholder="Enter your email" />
@@ -710,5 +802,26 @@
     })();
   </script>
 
+  <script>
+    (function(){
+      var key='ecommerce_theme';
+      function apply(mode){
+        document.documentElement.classList.toggle('dark', mode==='dark');
+        var btn=document.getElementById('themeToggle');
+        if(btn) btn.innerHTML = mode==='dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      }
+      var saved=localStorage.getItem(key);
+      var initial=saved || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      if(!saved){ initial = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      apply(initial);
+      var btn=document.getElementById('themeToggle');
+      if(btn) btn.addEventListener('click', function(){
+        var now=document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        var next=now==='dark' ? 'light' : 'dark';
+        apply(next);
+        localStorage.setItem(key,next);
+      });
+    })();
+  </script>
 </body>
 </html>

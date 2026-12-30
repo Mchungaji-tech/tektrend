@@ -25,9 +25,27 @@
         <div class="card-header">
             <h3 class="card-title">Rendered HTML Preview</h3>
         </div>
-        <div style="background: var(--bg-card-subtle); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); color: var(--text-main); min-height: 200px;">
-            <?= $campaign['content_html'] ?? '<p>No HTML body content specified.</p>' ?>
-        </div>
+        <?php if (!empty($previewSubscriber)): ?>
+            <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 0.75rem;">
+                Preview for <strong><?= sanitize($previewSubscriber['email']) ?></strong>. Each recipient gets their own signed unsubscribe link footer.
+            </p>
+            <div style="background: var(--bg-card-subtle); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); color: var(--text-main); min-height: 200px;">
+                <?= EmailController::renderCampaignHtml($campaign, $previewSubscriber) ?>
+            </div>
+        <?php else: ?>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.75rem;">
+                No active subscribers yet. Add a subscriber to preview the unsubscribe link, or use <code>{{unsubscribe_url}}</code> in the HTML body. A footer with the unsubscribe link is added automatically when a campaign is sent.
+            </p>
+            <div style="background: var(--bg-card-subtle); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); color: var(--text-main); min-height: 120px;">
+                <?= $campaign['content_html'] ?? '<p>No HTML body content specified.</p>' ?>
+            </div>
+        <?php endif; ?>
+        <?php if (!empty($previewSubscriber)): ?>
+            <div style="margin-top: 1rem; padding: 0.9rem 1.2rem; border-radius: var(--radius-md); border: 1px dashed var(--border); font-size: 0.82rem; color: var(--text-muted);">
+                <strong style="color: var(--text-main);">Unsubscribe link in this campaign:</strong>
+                <a href="<?= sanitize(EmailController::unsubscribeUrl($previewSubscriber['id'], $previewSubscriber['email'])) ?>" target="_blank" rel="noopener" style="color: var(--primary); word-break: break-all;"><?= sanitize(EmailController::unsubscribeUrl($previewSubscriber['id'], $previewSubscriber['email'])) ?></a>
+            </div>
+        <?php endif; ?>
     </div>
 
     <div class="card">

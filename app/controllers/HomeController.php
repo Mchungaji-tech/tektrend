@@ -98,6 +98,13 @@ class HomeController extends Controller {
         $preferredTime = trim($_POST['preferred_time'] ?? '10:00 AM');
         $notes = trim($_POST['notes'] ?? '');
 
+        $botError = BotChallenge::verify('consultation');
+        if ($botError !== null) {
+            $this->session->flash('error', $botError);
+            redirect('/#consultation');
+            return;
+        }
+
         if (empty($name) || empty($email)) {
             $this->session->flash('error', 'Please provide your name and email address to book a consultation.');
             redirect('/#consultation');
@@ -127,6 +134,7 @@ class HomeController extends Controller {
             [$name, $email, $phone, $company, "Booked video consultation for $serviceType. Meet link: " . ($meetingLink ?: 'pending') . ". Notes: $notes", $preferredDate . ' ' . date('H:i:s', strtotime($preferredTime))]
         );
 
+        BotChallenge::consume();
         $joinMsg = $meetingLink ? "Join link: $meetingLink" : 'Your Google Meet link will be emailed once the session is confirmed.';
         $this->session->flash('success', "🎉 Your consultation is booked for $preferredDate at $preferredTime! Booking code: $meetingId. $joinMsg");
         redirect('/#consultation');
